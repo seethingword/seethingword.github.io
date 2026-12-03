@@ -283,6 +283,51 @@
     color: var(--text-main);
   }
 
+  /* SNIPPET / COPY BOXES */
+  .snippet-box {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #05070a;
+    border-radius: 0 6px 6px 0;
+    padding: 12px 15px;
+    font-family: monospace;
+    font-size: 0.88rem;
+    white-space: pre-wrap;
+    line-height: 1.5;
+    color: #1a1a1a;
+    margin: 10px 0 15px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .snippet-content {
+    flex: 1;
+  }
+
+  .inline-copy-btn {
+    background-color: #05070a;
+    color: var(--accent);
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.2s;
+  }
+
+  .inline-copy-btn:hover {
+    background-color: #1a222d;
+  }
+
+  .inline-copy-btn.copied {
+    background-color: #10b981;
+    color: #ffffff;
+  }
+
   /* CALLOUTS & WARNINGS */
   .callout {
     background-color: #fff9e6;
@@ -437,27 +482,6 @@
     justify-content: flex-end;
   }
 
-  .copy-btn {
-    background-color: #05070a;
-    color: var(--accent);
-    border: none;
-    padding: 6px 14px;
-    border-radius: 5px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background-color 0.2s;
-  }
-
-  .copy-btn:hover {
-    background-color: #1a222d;
-  }
-
-  .copy-btn.copied {
-    background-color: #10b981;
-    color: #ffffff;
-  }
-
   /* FOOTER */
   .doc-footer {
     margin-top: 60px;
@@ -512,7 +536,7 @@
   }
 
   @media print {
-    nav#sidebar, .mobile-topbar, .doc-actions, .template-actions, .sidebar-search {
+    nav#sidebar, .mobile-topbar, .doc-actions, .template-actions, .inline-copy-btn, .sidebar-search {
       display: none !important;
     }
     main {
@@ -647,11 +671,16 @@
             <li><strong>C. General Escalation from Intake</strong>
               <ul>
                 <li>Destination Emails: <code>Angela.Flynn@sedgwick.com</code>, <code>Lawanda.Foston@sedgwick.com</code>, <code>Kaylynn.Lawson@sedgwick.com</code>, &amp; <code>Kathleen.Roan@sedgwick.com</code></li>
-                <li>Subject Line Format: <code>&lt;CLAIM#&gt; - &lt;EE_NAME&gt;</code></li>
-                <li>Body Format:<br>
-                  Store #: &lt;###&gt; - &lt;City, State&gt;<br>
-                  Date: &lt;MM/DD/YYYY&gt;<br>
-                  Reason for Escalation: &lt;Detailed Reason&gt;
+                <li>Subject Line Format: <span id="esc-subj">&lt;CLAIM#&gt; - &lt;EE_NAME&gt;</span>
+                  <button class="inline-copy-btn" onclick="copySnippet('esc-subj', this)">Copy Format</button>
+                </li>
+                <li>Body Format:
+                  <div class="snippet-box">
+                    <div class="snippet-content" id="esc-body">Store #: &lt;###&gt; - &lt;City, State&gt;
+Date: &lt;MM/DD/YYYY&gt;
+Reason for Escalation: &lt;Detailed Reason&gt;</div>
+                    <button class="inline-copy-btn" onclick="copySnippet('esc-body', this)">Copy</button>
+                  </div>
                 </li>
               </ul>
             </li>
@@ -819,7 +848,12 @@
             <li><strong>Step 3 [Identify Request]:</strong> Ask the caller specifically what information or assistance they need.</li>
             <li><strong>Step 4 [Lookup Claim &amp; Determine Pathway]:</strong>
               <ul>
-                <li><em>If Examiner Assigned:</em> Give caller examiner's First Name &amp; Direct Phone Number. Message examiner: <code>'Hey &lt;NAME&gt;, I have &lt;CallerName&gt; from &lt;OfficeName&gt; on the phone looking for &lt;ReasonForCall&gt;. Case #: &lt;Claim#&gt;. Please give them a call when possible. Thanks!'</code></li>
+                <li><em>If Examiner Assigned:</em> Give caller examiner's First Name &amp; Direct Phone Number. Message examiner:
+                  <div class="snippet-box">
+                    <div class="snippet-content" id="lor-msg">Hey &lt;NAME&gt;, I have &lt;CallerName&gt; from &lt;OfficeName&gt; on the phone looking for &lt;ReasonForCall&gt;. Case #: &lt;Claim#&gt;. Please give them a call when possible. Thanks!</div>
+                    <button class="inline-copy-btn" onclick="copySnippet('lor-msg', this)">Copy</button>
+                  </div>
+                </li>
                 <li><em>If NO Examiner Assigned:</em> Inform caller no examiner is assigned yet, but they will reach out once assigned. Input ALL caller/law office information into the ALERT box.</li>
                 <li><em>If NO Claim Available/Made:</em> Request attorney send a Letter of Representation (LOR) to <code>KrogerClaimMail@sedgwick.com</code> or fax to <code>1-877-498-8441</code>.</li>
               </ul>
@@ -871,7 +905,12 @@
           <ul>
             <li><strong>Address Re-Verification Mandate:</strong> EVERY TIME a gift card is offered and accepted, verify the customer's full name and complete mailing address before submitting. This prevents returned/delayed mail and duplicate customer calls.</li>
             <li><strong>SMART File Processing (Template 332907):</strong> Add Template 332907 → Search → Green Down Arrow → Check Mark → Merge → OK → Update.</li>
-            <li><strong>Word Form Completion &amp; Share:</strong> Open Word document → Enter gift card amount offered → Review letter for accuracy → File → Share → Send as Word Document → Address Email to 'GL' → CC 'ACS SIR INTAKE' → Subject: <code>'GIFT CARD REQUEST AND AMOUNT'</code> → Send &amp; Exit Word.</li>
+            <li><strong>Word Form Completion &amp; Share:</strong> Open Word document → Enter gift card amount offered → Review letter for accuracy → File → Share → Send as Word Document → Address Email to 'GL' → CC 'ACS SIR INTAKE' → Subject:
+              <div class="snippet-box">
+                <div class="snippet-content" id="gc-subj">GIFT CARD REQUEST AND AMOUNT</div>
+                <button class="inline-copy-btn" onclick="copySnippet('gc-subj', this)">Copy</button>
+              </div>
+            </li>
             <li><strong>MCF Video Coding Rule (Misc. Fields 085 / 144):</strong> Complete MCF coding BEFORE setting diary entry:
               <ul>
                 <li><strong>MCF 085 (Video Captured/Sent):</strong> Fill if C1 note states video was captured or bulk footage was sent. Enter note date.</li>
@@ -901,12 +940,23 @@
             <li><strong>Step 5:</strong> Once EE is on phone, say: <em>'Alright &lt;EEName&gt;, I'm going to get you over to a triage nurse now. Please hold one moment.'</em></li>
             <li><strong>Step 6:</strong> In Genesys Agent Workspace: Click blue 'Connect to Clinical' button.</li>
             <li><strong>Step 7:</strong> Keypad Actions: Press '1' on keypad at first auto prompt, then press '2' at second prompt.</li>
-            <li><strong>Step 8:</strong> Nurse Hand-Off: Say <em>'Hi, this is &lt;YourName&gt; from Sedgwick. I have &lt;EEName&gt; on the line needing to speak to a nurse.'</em></li>
+            <li><strong>Step 8:</strong> Nurse Hand-Off:
+              <div class="snippet-box">
+                <div class="snippet-content" id="nurse-handoff">Hi, this is &lt;YourName&gt; from Sedgwick. I have &lt;EEName&gt; on the line needing to speak to a nurse.</div>
+                <button class="inline-copy-btn" onclick="copySnippet('nurse-handoff', this)">Copy</button>
+              </div>
+            </li>
             <li><strong>Step 9:</strong> Transfer Execution: Once nurse confirms system info, click 'Transfer' button in Genesys workspace toolbar.</li>
           </ul>
 
           <div class="callout special">
-            <p><strong>🔄 Reconnect Protocol (If EE initially declined but returns):</strong> Get claim # from EE/Manager → Click 'Connect to Clinical' → Keypad 1 then 1 → State to nurse: <code>'Hi, this is &lt;YourName&gt; from Sedgwick. I have &lt;EEName&gt; on the line needing to speak to a nurse. They declined initially but want to speak to one now.'</code> → Provide claim # → Click Transfer.</p>
+            <p><strong>🔄 Reconnect Protocol (If EE initially declined but returns):</strong> Get claim # from EE/Manager → Click 'Connect to Clinical' → Keypad 1 then 1 → State to nurse:
+              <div class="snippet-box" style="margin-top: 8px;">
+                <div class="snippet-content" id="reconnect-msg">Hi, this is &lt;YourName&gt; from Sedgwick. I have &lt;EEName&gt; on the line needing to speak to a nurse. They declined initially but want to speak to one now.</div>
+                <button class="inline-copy-btn" onclick="copySnippet('reconnect-msg', this)">Copy</button>
+              </div>
+              → Provide claim # → Click Transfer.
+            </p>
           </div>
         </section>
 
@@ -948,7 +998,12 @@
             <li><strong>Shortened / Nickname Verification:</strong> Does their name sound like it's been shortened? Ask if the name provided is their full name. (For example, caller says 'Mo', but their legal name in the system is 'Morgan').</li>
             <li><strong>Spelling Cross-Check:</strong> Verify spelling, try phonetic spelling, and repeat it back if needed.</li>
             <li><strong>Selecting Multiple Records / Record Priority:</strong> SOME employees may have two records in the HR Feed. The system has been adjusted to push the most recent record to the TOP of the list; choose that one as it has the most up-to-date information.</li>
-            <li><strong>Manual Entry Last Resort Protocol:</strong> Only enter manually as a LAST RESORT. If you have searched in every other way and had no luck, manually enter the associate, and put a note in the comments that: <em>'EE could not be located in HR-Feed.'</em></li>
+            <li><strong>Manual Entry Last Resort Protocol:</strong> Only enter manually as a LAST RESORT. If you have searched in every other way and had no luck, manually enter the associate, and put a note in the comments that:
+              <div class="snippet-box">
+                <div class="snippet-content" id="manual-note">EE could not be located in HR-Feed.</div>
+                <button class="inline-copy-btn" onclick="copySnippet('manual-note', this)">Copy</button>
+              </div>
+            </li>
           </ul>
 
           <h3>Protocol When A Store Location Is Not In The System</h3>
@@ -980,7 +1035,10 @@
           </ul>
 
           <h3>Standardized Voicemail Greeting Template</h3>
-          <div class="template-content" style="font-family: inherit;">"Hello, you've reached the desk of [Your Name] at Sedgwick. My normal business hours are [Start Time] to [End Time] Eastern Time. Please leave a message with your name and number and I will call you when I am available. Thank you and have a great day!"</div>
+          <div class="snippet-box">
+            <div class="snippet-content" id="vm-greeting">"Hello, you've reached the desk of [Your Name] at Sedgwick. My normal business hours are [Start Time] to [End Time] Eastern Time. Please leave a message with your name and number and I will call you when I am available. Thank you and have a great day!"</div>
+            <button class="inline-copy-btn" onclick="copySnippet('vm-greeting', this)">Copy</button>
+          </div>
         </section>
 
         <!-- SECTION 11 -->
@@ -1092,7 +1150,7 @@ HAS THE INCIDENT BEEN RESOLVED:
 IS YES, HOW:
 ADDITIONAL INFORMATION:</div>
               <div class="template-actions">
-                <button class="copy-btn" onclick="copyText(this)">Copy Template</button>
+                <button class="inline-copy-btn" onclick="copyTemplateText(this)">Copy Template</button>
               </div>
             </div>
 
@@ -1120,7 +1178,7 @@ Injury and symptoms:
 TX sought, if so when, where, diagnosis:
 Medical bills: EXPLAINED NMPP</div>
               <div class="template-actions">
-                <button class="copy-btn" onclick="copyText(this)">Copy Template</button>
+                <button class="inline-copy-btn" onclick="copyTemplateText(this)">Copy Template</button>
               </div>
             </div>
 
@@ -1144,7 +1202,7 @@ Remarks by witness:
 TX sought, if so when, where, diagnosis: 
 Medical bills: EXPLAINED NMPP</div>
               <div class="template-actions">
-                <button class="copy-btn" onclick="copyText(this)">Copy Template</button>
+                <button class="inline-copy-btn" onclick="copyTemplateText(this)">Copy Template</button>
               </div>
             </div>
 
@@ -1169,7 +1227,7 @@ What type of treatment and duration:
 * Do you have any ongoing or prior bodily injury claims in the past from a slip/trip fall or motor vehicle accident?
 * Do you have any ongoing or prior workers compensation claims?</div>
               <div class="template-actions">
-                <button class="copy-btn" onclick="copyText(this)">Copy Template</button>
+                <button class="inline-copy-btn" onclick="copyTemplateText(this)">Copy Template</button>
               </div>
             </div>
 
@@ -1197,7 +1255,7 @@ Explain investigation process and request two estimates, current registration an
 * Do you have any ongoing or prior bodily injury claims in the past from a slip/trip fall or motor vehicle accident?
 * Do you have any ongoing or prior workers compensation claims?</div>
               <div class="template-actions">
-                <button class="copy-btn" onclick="copyText(this)">Copy Template</button>
+                <button class="inline-copy-btn" onclick="copyTemplateText(this)">Copy Template</button>
               </div>
             </div>
 
@@ -1216,7 +1274,7 @@ EV:
 Reserve:
 Takeover reason:</div>
               <div class="template-actions">
-                <button class="copy-btn" onclick="copyText(this)">Copy Template</button>
+                <button class="inline-copy-btn" onclick="copyTemplateText(this)">Copy Template</button>
               </div>
             </div>
 
@@ -1242,8 +1300,26 @@ Takeover reason:</div>
       sidebar.classList.toggle('open');
     }
 
-    // Copy to Clipboard Function with Feedback
-    function copyText(buttonElement) {
+    // Copy Inline Snippet Function
+    function copySnippet(elementId, buttonElement) {
+      const textToCopy = document.getElementById(elementId).innerText;
+      
+      navigator.clipboard.writeText(textToCopy).then(() => {
+        const originalText = buttonElement.innerText;
+        buttonElement.innerText = "Copied!";
+        buttonElement.classList.add("copied");
+        
+        setTimeout(() => {
+          buttonElement.innerText = originalText;
+          buttonElement.classList.remove("copied");
+        }, 1500);
+      }).catch(err => {
+        alert("Failed to copy text: " + err);
+      });
+    }
+
+    // Copy Template Card Function
+    function copyTemplateText(buttonElement) {
       const card = buttonElement.closest('.template-card');
       const textToCopy = card.querySelector('.template-content').innerText;
       
