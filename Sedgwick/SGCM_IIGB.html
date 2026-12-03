@@ -197,6 +197,10 @@
         <span class="nav-num shrink-0 w-5 h-5 rounded-md bg-sedgwick-800 text-slate-300 font-bold flex items-center justify-center text-[11px] mt-0.5">11</span>
         <span class="leading-snug">Master Contact Directory &amp; Physical Addresses</span>
       </a>
+      <a href="#section-12" data-keywords="quick copy call note templates pharmacy slip and fall other injury child fell from cart bascart takeover claim juris notes" onclick="handleNavClick()" class="nav-link flex items-start gap-2.5 px-3 py-2.5 rounded-lg border-l-4 border-transparent text-xs font-medium text-slate-300 hover:bg-sedgwick-800/70 hover:text-white transition-colors">
+        <span class="nav-num shrink-0 w-5 h-5 rounded-md bg-sedgwick-800 text-slate-300 font-bold flex items-center justify-center text-[11px] mt-0.5">12</span>
+        <span class="leading-snug">Quick-Copy Call &amp; Note Templates</span>
+      </a>
     </nav>
 
     <!-- Sidebar Footer Info -->
@@ -362,6 +366,14 @@
               <div>
                 <h3 class="text-sm font-bold text-slate-900 group-hover:text-sedgwick-700">Section 11: Master Contact Directory &amp; Physical Addresses</h3>
                 <p class="text-xs text-slate-600 mt-1"><span class="font-semibold text-slate-700">Keywords:</span> mySedgwick, Reception, IT Support, Fax Lines, Mailing Addresses</p>
+              </div>
+            </a>
+
+            <a href="#section-12" class="group p-4 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-sedgwick-50 hover:border-sedgwick-400 transition-all flex items-start gap-3.5">
+              <span class="w-7 h-7 rounded-lg bg-sedgwick-900 text-white font-bold text-xs flex items-center justify-center shrink-0 group-hover:bg-sedgwick-600 transition-colors">12</span>
+              <div>
+                <h3 class="text-sm font-bold text-slate-900 group-hover:text-sedgwick-700">Section 12: Quick-Copy Call &amp; Note Templates</h3>
+                <p class="text-xs text-slate-600 mt-1"><span class="font-semibold text-slate-700">Keywords:</span> Pharmacy Call, Slip &amp; Fall, Other Injury, Child Fell From Cart, Bascart, Takeover Claim</p>
               </div>
             </a>
           </div>
@@ -1538,6 +1550,260 @@ Reason for Escalation: &lt;Detailed Reason&gt;</pre>
         </div>
       </section>
 
+      <!-- ===================================================================== -->
+      <!-- SECTION 12: QUICK-COPY CALL & NOTE TEMPLATES                          -->
+      <!-- ===================================================================== -->
+      <section id="section-12" class="scroll-mt-24 bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+        <div class="bg-gradient-to-r from-sedgwick-900 to-sedgwick-800 px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-sky-400 text-sedgwick-950 font-extrabold text-sm flex items-center justify-center shadow-xs">12</span>
+            <div>
+              <h2 class="text-lg sm:text-xl font-bold text-white">Quick-Copy Call &amp; Note Templates</h2>
+              <p class="text-xs text-sky-200">Click Copy on any template for clean line-break formatting ready to paste directly into JURIS notes</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button
+              id="toggle-edit-templates-btn"
+              onclick="toggleTemplateEditMode()"
+              class="px-3 py-1.5 rounded-lg bg-sedgwick-950/80 hover:bg-sedgwick-700 text-sky-200 hover:text-white text-xs font-semibold border border-sedgwick-700 transition-colors cursor-pointer"
+              title="Toggle inline note drafting mode"
+            >
+              Mode: Read-Only Copy
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick-Filter & Jump Bar -->
+        <div class="px-6 py-3.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center gap-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500 mr-1">Filter:</span>
+          <button onclick="filterTemplates('all', this)" class="tpl-filter-btn active px-3 py-1.5 rounded-lg text-xs font-semibold bg-sedgwick-900 text-white shadow-2xs transition-colors cursor-pointer">
+            All Templates (6)
+          </button>
+          <button onclick="filterTemplates('pharmacy', this)" class="tpl-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 hover:bg-sedgwick-50 border border-slate-300 transition-colors cursor-pointer">
+            1. Pharmacy Call
+          </button>
+          <button onclick="filterTemplates('slip-fall', this)" class="tpl-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 hover:bg-sedgwick-50 border border-slate-300 transition-colors cursor-pointer">
+            2. Slip &amp; Fall
+          </button>
+          <button onclick="filterTemplates('other-injury', this)" class="tpl-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 hover:bg-sedgwick-50 border border-slate-300 transition-colors cursor-pointer">
+            3. Any Other Injury
+          </button>
+          <button onclick="filterTemplates('child-cart', this)" class="tpl-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 hover:bg-sedgwick-50 border border-slate-300 transition-colors cursor-pointer">
+            4. CM Child Fell From Cart
+          </button>
+          <button onclick="filterTemplates('bascart', this)" class="tpl-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 hover:bg-sedgwick-50 border border-slate-300 transition-colors cursor-pointer">
+            5. CM Bascart
+          </button>
+          <button onclick="filterTemplates('takeover', this)" class="tpl-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 hover:bg-sedgwick-50 border border-slate-300 transition-colors cursor-pointer">
+            6. Takeover Claim
+          </button>
+        </div>
+
+        <!-- Templates Grid -->
+        <div id="templates-grid" class="p-6 grid grid-cols-1 lg:grid-cols-2 gap-5">
+
+          <!-- Template 1: Pharmacy 1st & 2nd Call -->
+          <div data-template-cat="pharmacy" class="template-card rounded-xl border border-slate-200 bg-white shadow-2xs flex flex-col overflow-hidden">
+            <div class="px-4 py-3 bg-sedgwick-50 border-b border-slate-200 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="w-6 h-6 rounded-md bg-sedgwick-900 text-white text-xs font-bold flex items-center justify-center">1</span>
+                <div>
+                  <h3 class="text-sm font-bold text-slate-900">Pharmacy 1st &amp; 2nd Call</h3>
+                  <span class="text-[11px] font-medium text-sedgwick-700">Follow-Up / Pharmacist Verification</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button onclick="resetTemplate(this)" class="tpl-reset-btn hidden px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white hover:bg-slate-100 text-slate-600 border border-slate-300 transition-colors cursor-pointer" title="Reset template text">Reset</button>
+                <button onclick="copyTemplateBlock(this, 'Pharmacy 1st & 2nd Call')" class="copy-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-sedgwick-600 hover:bg-sedgwick-700 text-white text-xs font-bold shadow-2xs transition-colors cursor-pointer min-w-[88px] justify-center">
+                  Copy
+                </button>
+              </div>
+            </div>
+            <div class="p-4 flex-1 bg-slate-50/50">
+              <pre class="template-statement font-mono text-xs text-slate-800 whitespace-pre-wrap leading-relaxed bg-white p-3.5 rounded-xl border border-slate-200 focus:outline-none focus:border-sedgwick-600 focus:ring-2 focus:ring-sedgwick-600/20">&lt;TIME&gt; - PHARMACIST &lt;NAME&gt;
+HAS THE INCIDENT BEEN RESOLVED: 
+IS YES, HOW:
+ADDITIONAL INFORMATION:</pre>
+            </div>
+          </div>
+
+          <!-- Template 2: Slip and Fall -->
+          <div data-template-cat="slip-fall" class="template-card rounded-xl border border-slate-200 bg-white shadow-2xs flex flex-col overflow-hidden">
+            <div class="px-4 py-3 bg-sedgwick-50 border-b border-slate-200 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="w-6 h-6 rounded-md bg-sedgwick-900 text-white text-xs font-bold flex items-center justify-center">2</span>
+                <div>
+                  <h3 class="text-sm font-bold text-slate-900">Slip and Fall</h3>
+                  <span class="text-[11px] font-medium text-sedgwick-700">General Liability — Bodily Injury Statement</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button onclick="resetTemplate(this)" class="tpl-reset-btn hidden px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white hover:bg-slate-100 text-slate-600 border border-slate-300 transition-colors cursor-pointer" title="Reset template text">Reset</button>
+                <button onclick="copyTemplateBlock(this, 'Slip and Fall')" class="copy-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-sedgwick-600 hover:bg-sedgwick-700 text-white text-xs font-bold shadow-2xs transition-colors cursor-pointer min-w-[88px] justify-center">
+                  Copy
+                </button>
+              </div>
+            </div>
+            <div class="p-4 flex-1 bg-slate-50/50">
+              <pre class="template-statement font-mono text-xs text-slate-800 whitespace-pre-wrap leading-relaxed bg-white p-3.5 rounded-xl border border-slate-200 focus:outline-none focus:border-sedgwick-600 focus:ring-2 focus:ring-sedgwick-600/20">Confirm name and address: 
+Confirm phone number: 
+Date, time and location of accident: 
+Actions prior to accident - walking, running, looking at floor or upward: 
+Describe in own words what happened: 
+How did you fall - forward, backward, sideways, etc: 
+Cause of fall: 
+What part of your body hit the floor/object? 
+Shoes - rubber, flip flops, height of heels, type of shoe: 
+Were objects being carried or pushed: 
+Witness to accident: 
+Remarks by witness: 
+Assistance rendered: 
+Injury and symptoms: 
+TX sought, if so when, where, diagnosis:
+Medical bills: EXPLAINED NMPP</pre>
+            </div>
+          </div>
+
+          <!-- Template 3: Any Other Type of Injury -->
+          <div data-template-cat="other-injury" class="template-card rounded-xl border border-slate-200 bg-white shadow-2xs flex flex-col overflow-hidden">
+            <div class="px-4 py-3 bg-sedgwick-50 border-b border-slate-200 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="w-6 h-6 rounded-md bg-sedgwick-900 text-white text-xs font-bold flex items-center justify-center">3</span>
+                <div>
+                  <h3 class="text-sm font-bold text-slate-900">Any Other Type of Injury</h3>
+                  <span class="text-[11px] font-medium text-sedgwick-700">General Liability — Non-Slip/Fall Statement</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button onclick="resetTemplate(this)" class="tpl-reset-btn hidden px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white hover:bg-slate-100 text-slate-600 border border-slate-300 transition-colors cursor-pointer" title="Reset template text">Reset</button>
+                <button onclick="copyTemplateBlock(this, 'Any Other Type of Injury')" class="copy-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-sedgwick-600 hover:bg-sedgwick-700 text-white text-xs font-bold shadow-2xs transition-colors cursor-pointer min-w-[88px] justify-center">
+                  Copy
+                </button>
+              </div>
+            </div>
+            <div class="p-4 flex-1 bg-slate-50/50">
+              <pre class="template-statement font-mono text-xs text-slate-800 whitespace-pre-wrap leading-relaxed bg-white p-3.5 rounded-xl border border-slate-200 focus:outline-none focus:border-sedgwick-600 focus:ring-2 focus:ring-sedgwick-600/20">Confirm name and address: 
+Confirm phone number: 
+Date, time and location of accident: 
+Actions prior to accident - walking, running, looking at floor or upward: 
+Describe in own words what happened:
+Cause of injury: 
+What happened after incident: 
+What injury was sustained: 
+Witness to accident: 
+Remarks by witness: 
+TX sought, if so when, where, diagnosis: 
+Medical bills: EXPLAINED NMPP</pre>
+            </div>
+          </div>
+
+          <!-- Template 4: CM Child Fell From Cart -->
+          <div data-template-cat="child-cart" class="template-card rounded-xl border border-slate-200 bg-white shadow-2xs flex flex-col overflow-hidden">
+            <div class="px-4 py-3 bg-sedgwick-50 border-b border-slate-200 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="w-6 h-6 rounded-md bg-sedgwick-900 text-white text-xs font-bold flex items-center justify-center">4</span>
+                <div>
+                  <h3 class="text-sm font-bold text-slate-900">CM Child Fell From Cart</h3>
+                  <span class="text-[11px] font-medium text-sedgwick-700">Minor / Cart Incident Investigation</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button onclick="resetTemplate(this)" class="tpl-reset-btn hidden px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white hover:bg-slate-100 text-slate-600 border border-slate-300 transition-colors cursor-pointer" title="Reset template text">Reset</button>
+                <button onclick="copyTemplateBlock(this, 'CM Child Fell From Cart')" class="copy-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-sedgwick-600 hover:bg-sedgwick-700 text-white text-xs font-bold shadow-2xs transition-colors cursor-pointer min-w-[88px] justify-center">
+                  Copy
+                </button>
+              </div>
+            </div>
+            <div class="p-4 flex-1 bg-slate-50/50">
+              <pre class="template-statement font-mono text-xs text-slate-800 whitespace-pre-wrap leading-relaxed bg-white p-3.5 rounded-xl border border-slate-200 focus:outline-none focus:border-sedgwick-600 focus:ring-2 focus:ring-sedgwick-600/20">Confirm name and address:  
+Confirm age and social security number if applicable:  
+Description of the incident:  
+Describe how incident occurred:  
+Was the child appropriately positioned in the cart:  
+Was the child strapped in the cart? If yes, was the strap functioning properly?  If they were not, did you attempt to use another cart:  
+Any other factors that would have caused the child to fall? Bump, reaching, standing in cart:  
+Who was pushing the cart? Adult, minor, sibling:  
+Is the parent or guardian making a claim for compensation:  
+Date of first medical treatment:  
+Name, address of doctor and diagnosis:  
+What type of treatment and duration:  
+* Do you have any ongoing or prior bodily injury claims in the past from a slip/trip fall or motor vehicle accident?
+* Do you have any ongoing or prior workers compensation claims?</pre>
+            </div>
+          </div>
+
+          <!-- Template 5: CM Bascart -->
+          <div data-template-cat="bascart" class="template-card rounded-xl border border-slate-200 bg-white shadow-2xs flex flex-col overflow-hidden">
+            <div class="px-4 py-3 bg-sedgwick-50 border-b border-slate-200 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="w-6 h-6 rounded-md bg-sedgwick-900 text-white text-xs font-bold flex items-center justify-center">5</span>
+                <div>
+                  <h3 class="text-sm font-bold text-slate-900">CM Bascart</h3>
+                  <span class="text-[11px] font-medium text-sedgwick-700">Customer Vehicle / Grocery Cart Damage</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button onclick="resetTemplate(this)" class="tpl-reset-btn hidden px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white hover:bg-slate-100 text-slate-600 border border-slate-300 transition-colors cursor-pointer" title="Reset template text">Reset</button>
+                <button onclick="copyTemplateBlock(this, 'CM Bascart')" class="copy-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-sedgwick-600 hover:bg-sedgwick-700 text-white text-xs font-bold shadow-2xs transition-colors cursor-pointer min-w-[88px] justify-center">
+                  Copy
+                </button>
+              </div>
+            </div>
+            <div class="p-4 flex-1 bg-slate-50/50">
+              <pre class="template-statement font-mono text-xs text-slate-800 whitespace-pre-wrap leading-relaxed bg-white p-3.5 rounded-xl border border-slate-200 focus:outline-none focus:border-sedgwick-600 focus:ring-2 focus:ring-sedgwick-600/20">Confirm name and address:  
+Confirm phone number:  
+Description of incident:  
+Was an employee involved:  
+Where was the vehicle located in the lot:  
+Was the vehicle moved before the incident was reported:  
+What are the damages? Dent, Scratch, Broken, How large, Location of damage:  
+When was the incident reported:  
+Were there any witnesses:  
+Were any photos taken of the damage:  
+Make, model, year of vehicle:  
+Is the vehicle owned or leased:  
+In whose name is the vehicle registered:  
+Weather conditions:  
+Explain investigation process and request two estimates, current registration and proof of ownership only if Kroger employee is involved.
+  * Do you have any ongoing or prior bodily injury claims in the past from a slip/trip fall or motor vehicle accident?
+  * Do you have any ongoing or prior workers compensation claims?</pre>
+            </div>
+          </div>
+
+          <!-- Template 6: Takeover Claim -->
+          <div data-template-cat="takeover" class="template-card rounded-xl border border-slate-200 bg-white shadow-2xs flex flex-col overflow-hidden">
+            <div class="px-4 py-3 bg-sedgwick-50 border-b border-slate-200 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="w-6 h-6 rounded-md bg-sedgwick-900 text-white text-xs font-bold flex items-center justify-center">6</span>
+                <div>
+                  <h3 class="text-sm font-bold text-slate-900">Takeover Claim</h3>
+                  <span class="text-[11px] font-medium text-sedgwick-700">Division Takeover Note Summary</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button onclick="resetTemplate(this)" class="tpl-reset-btn hidden px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white hover:bg-slate-100 text-slate-600 border border-slate-300 transition-colors cursor-pointer" title="Reset template text">Reset</button>
+                <button onclick="copyTemplateBlock(this, 'Takeover Claim')" class="copy-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-sedgwick-600 hover:bg-sedgwick-700 text-white text-xs font-bold shadow-2xs transition-colors cursor-pointer min-w-[88px] justify-center">
+                  Copy
+                </button>
+              </div>
+            </div>
+            <div class="p-4 flex-1 bg-slate-50/50">
+              <pre class="template-statement font-mono text-xs text-slate-800 whitespace-pre-wrap leading-relaxed bg-white p-3.5 rounded-xl border border-slate-200 focus:outline-none focus:border-sedgwick-600 focus:ring-2 focus:ring-sedgwick-600/20">Requesting DIV takeover:
+CN contact:
+CM contact:
+Evidence:
+ISO:
+EV:
+Reserve:
+Takeover reason:</pre>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
     </main>
 
     <!-- Corporate Footer -->
@@ -1635,14 +1901,97 @@ Reason for Escalation: &lt;Detailed Reason&gt;</pre>
       });
     }
 
-    // Global document search & highlight
-    function removeHighlights(root) {
-      const marks = root.querySelectorAll('mark.search-highlight');
-      marks.forEach(mark => {
-        const parent = mark.parentNode;
-        parent.replaceChild(document.createTextNode(mark.textContent), mark);
-        parent.normalize();
+    // Section 12: Quick-Copy Call & Note Templates logic
+    let templatesEditable = false;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('#templates-grid .template-statement').forEach(pre => {
+        pre.dataset.originalText = pre.textContent;
       });
+    });
+
+    function copyTemplateBlock(buttonElement, templateName) {
+      const card = buttonElement.closest('.template-card');
+      const statementEl = card.querySelector('.template-statement');
+      const textToCopy = statementEl.textContent;
+
+      const textarea = document.createElement('textarea');
+      textarea.value = textToCopy;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+
+      try {
+        document.execCommand('copy');
+        const originalLabel = buttonElement.textContent.trim();
+        buttonElement.textContent = 'Copied!';
+        buttonElement.classList.remove('bg-sedgwick-600', 'hover:bg-sedgwick-700');
+        buttonElement.classList.add('bg-emerald-600', 'hover:bg-emerald-700');
+        showToast(`Copied "${templateName}" template`);
+
+        setTimeout(() => {
+          buttonElement.textContent = originalLabel;
+          buttonElement.classList.remove('bg-emerald-600', 'hover:bg-emerald-700');
+          buttonElement.classList.add('bg-sedgwick-600', 'hover:bg-sedgwick-700');
+        }, 1600);
+      } catch (err) {
+        showToast('Unable to copy template');
+      }
+
+      document.body.removeChild(textarea);
+    }
+
+    function filterTemplates(category, activeBtn) {
+      document.querySelectorAll('.tpl-filter-btn').forEach(btn => {
+        btn.classList.remove('active', 'bg-sedgwick-900', 'text-white', 'shadow-2xs');
+        btn.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-300');
+      });
+
+      activeBtn.classList.add('active', 'bg-sedgwick-900', 'text-white', 'shadow-2xs');
+      activeBtn.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-300');
+
+      document.querySelectorAll('#templates-grid .template-card').forEach(card => {
+        const cat = card.getAttribute('data-template-cat');
+        card.style.display = (category === 'all' || cat === category) ? 'flex' : 'none';
+      });
+    }
+
+    function toggleTemplateEditMode() {
+      templatesEditable = !templatesEditable;
+      const modeBtn = document.getElementById('toggle-edit-templates-btn');
+      const statements = document.querySelectorAll('#templates-grid .template-statement');
+      const resetBtns = document.querySelectorAll('#templates-grid .tpl-reset-btn');
+
+      if (templatesEditable) {
+        modeBtn.textContent = 'Mode: Live Note Drafting (Editable)';
+        modeBtn.classList.remove('bg-sedgwick-950/80', 'text-sky-200');
+        modeBtn.classList.add('bg-emerald-600', 'text-white', 'border-emerald-500');
+        statements.forEach(pre => {
+          pre.setAttribute('contenteditable', 'true');
+          pre.classList.add('ring-1', 'ring-sky-300', 'bg-sky-50/20');
+        });
+        resetBtns.forEach(btn => btn.classList.remove('hidden'));
+        showToast('Inline note drafting enabled — click any template to type notes');
+      } else {
+        modeBtn.textContent = 'Mode: Read-Only Copy';
+        modeBtn.classList.add('bg-sedgwick-950/80', 'text-sky-200');
+        modeBtn.classList.remove('bg-emerald-600', 'text-white', 'border-emerald-500');
+        statements.forEach(pre => {
+          pre.removeAttribute('contenteditable');
+          pre.classList.remove('ring-1', 'ring-sky-300', 'bg-sky-50/20');
+        });
+        resetBtns.forEach(btn => btn.classList.add('hidden'));
+      }
+    }
+
+    function resetTemplate(buttonElement) {
+      const card = buttonElement.closest('.template-card');
+      const statementEl = card.querySelector('.template-statement');
+      if (statementEl.dataset.originalText !== undefined) {
+        statementEl.textContent = statementEl.dataset.originalText;
+        showToast('Template restored to original blank text');
+      }
     }
 
     function handleGlobalSearch(query) {
