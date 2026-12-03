@@ -17,10 +17,10 @@
           },
           colors: {
             sedgwick: {
-              950: '#000000',
-              900: '#000000',
-              800: '#121212',
-              700: '#1f1f1f',
+              950: '#14181f',
+              900: '#1c222b',
+              800: '#262f3b',
+              700: '#333f4f',
               600: '#00f584',
               500: '#00c96c',
               100: '#d1fae5',
@@ -38,18 +38,18 @@
       height: 6px;
     }
     ::-webkit-scrollbar-track {
-      background: #f4f5f6;
+      background: #f3f5f8;
     }
     ::-webkit-scrollbar-thumb {
-      background: #a3a3a3;
+      background: #94a3b8;
       border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #000000;
+      background: #1c222b;
     }
 
     .nav-link.active {
-      background-color: #141414;
+      background-color: #262f3b;
       color: #ffffff;
       border-left-color: #00f584;
     }
@@ -86,7 +86,7 @@
       section {
         break-inside: avoid-page;
         box-shadow: none !important;
-        border: 1px solid #000000 !important;
+        border: 1px solid #1c222b !important;
         margin-bottom: 1.5rem !important;
       }
       header {
@@ -100,18 +100,15 @@
         color: #000000 !important;
       }
       #header-logo-light {
-        display: none !important;
-      }
-      #print-logo-tagline {
         display: block !important;
       }
     }
   </style>
 </head>
-<body class="bg-[#f4f5f6] text-black font-sans antialiased selection:bg-[#00f584] selection:text-black">
+<body class="bg-[#f3f5f8] text-[#14181f] font-sans antialiased selection:bg-[#00f584] selection:text-black">
 
   <!-- Toast Notification for Clipboard Feedback -->
-  <div id="copy-toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 bg-black text-white text-sm font-medium px-4 py-3 rounded-xl shadow-xl border border-[#00f584] transition-all duration-200">
+  <div id="copy-toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 bg-[#1c222b] text-white text-sm font-medium px-4 py-3 rounded-xl shadow-xl border border-[#00f584] transition-all duration-200">
     <svg class="w-4 h-4 text-[#00f584] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
     </svg>
@@ -119,12 +116,12 @@
   </div>
 
   <!-- Mobile Sidebar Backdrop -->
-  <div id="mobile-backdrop" onclick="toggleSidebar(false)" class="fixed inset-0 bg-black/75 backdrop-blur-xs z-30 hidden lg:hidden"></div>
+  <div id="mobile-backdrop" onclick="toggleSidebar(false)" class="fixed inset-0 bg-[#14181f]/75 backdrop-blur-xs z-30 hidden lg:hidden"></div>
 
   <!-- Fixed Left-Hand Sidebar Navigation -->
-  <aside id="sidebar" class="fixed top-0 left-0 bottom-0 w-80 bg-black text-neutral-200 z-40 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out flex flex-col border-r border-neutral-800 shadow-2xl">
-    <!-- Brand Header in Sidebar -->
-    <div class="p-5 bg-black border-b border-neutral-800 flex items-center justify-between gap-3">
+  <aside id="sidebar" class="fixed top-0 left-0 bottom-0 w-80 bg-[#1c222b] text-slate-200 z-40 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out flex flex-col border-r border-[#333f4f] shadow-2xl">
+    <!-- Crisp White Brand Card in Sidebar so dark Sedgwick wordmark + #00f584 arrows pop cleanly -->
+    <div class="p-4 bg-white border-b-2 border-[#00f584] flex items-center justify-between gap-3">
       <div class="min-w-0">
         <img
           src="https://www.sedgwick.com/wp-content/uploads/2026/01/sedgwick-logo-light.png"
@@ -134,13 +131,13 @@
         />
         <div id="sidebar-logo-fallback" class="hidden flex items-center gap-2.5">
           <div class="w-9 h-9 rounded-xl bg-[#00f584] flex items-center justify-center text-black font-extrabold text-lg">S</div>
-          <span class="text-base font-extrabold tracking-tight text-white">sedgwick</span>
+          <span class="text-base font-extrabold tracking-tight text-black">sedgwick</span>
         </div>
-        <div class="text-[11px] font-semibold tracking-wider uppercase text-[#00f584] mt-2">
+        <div class="inline-block px-2 py-0.5 rounded bg-black text-[#00f584] text-[10px] font-extrabold tracking-wider uppercase mt-2">
           Service Center Intake Guide
         </div>
       </div>
-      <button onclick="toggleSidebar(false)" class="lg:hidden p-2 rounded-lg text-neutral-400 hover:text-white hover:bg-neutral-900" aria-label="Close navigation">
+      <button onclick="toggleSidebar(false)" class="lg:hidden p-2 rounded-lg text-slate-600 hover:text-black hover:bg-slate-100" aria-label="Close navigation">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
         </svg>
@@ -148,10 +145,10 @@
     </div>
 
     <!-- Sidebar Quick Section Filter -->
-    <div class="p-3.5 border-b border-neutral-800 bg-[#0a0a0a]">
+    <div class="p-3.5 border-b border-[#333f4f] bg-[#14181f]">
       <label for="sidebar-filter" class="sr-only">Filter sections</label>
       <div class="relative">
-        <svg class="w-4 h-4 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
         </svg>
         <input
@@ -159,9 +156,9 @@
           type="text"
           placeholder="Filter sections or keywords..."
           oninput="filterNavigation(this.value)"
-          class="w-full bg-neutral-950 text-sm text-white placeholder-neutral-500 pl-9 pr-8 py-2 rounded-lg border border-neutral-800 focus:outline-none focus:border-[#00f584] focus:ring-1 focus:ring-[#00f584]"
+          class="w-full bg-[#262f3b] text-sm text-white placeholder-slate-400 pl-9 pr-8 py-2 rounded-lg border border-[#333f4f] focus:outline-none focus:border-[#00f584] focus:ring-1 focus:ring-[#00f584]"
         />
-        <button id="sidebar-filter-clear" onclick="clearSidebarFilter()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-[#00f584]" title="Clear filter">
+        <button id="sidebar-filter-clear" onclick="clearSidebarFilter()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#00f584]" title="Clear filter">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
           </svg>
@@ -171,58 +168,58 @@
 
     <!-- Navigation Links -->
     <nav id="sidebar-nav" class="flex-1 overflow-y-auto py-3 px-2.5 space-y-1" aria-label="Operational Guide Sections">
-      <a href="#section-1" data-keywords="quick navigation index outline locate topics procedures" onclick="handleNavClick()" class="nav-link active flex items-start gap-2.5 px-3 py-2.5 rounded-lg border-l-4 border-transparent text-xs font-medium text-neutral-300 hover:bg-neutral-900 hover:text-white transition-colors">
-        <span class="nav-num shrink-0 w-5 h-5 rounded-md bg-neutral-900 text-neutral-300 font-bold flex items-center justify-center text-[11px] mt-0.5">1</span>
+      <a href="#section-1" data-keywords="quick navigation index outline locate topics procedures" onclick="handleNavClick()" class="nav-link active flex items-start gap-2.5 px-3 py-2.5 rounded-lg border-l-4 border-transparent text-xs font-medium text-slate-300 hover:bg-[#262f3b] hover:text-white transition-colors">
+        <span class="nav-num shrink-0 w-5 h-5 rounded-md bg-[#262f3b] text-slate-300 font-bold flex items-center justify-center text-[11px] mt-0.5">1</span>
         <span class="leading-snug">Quick Navigation Index</span>
       </a>
-      <a href="#section-2" data-keywords="mandatory incident escalations product claim exception amputations ambulance lors attorneys escalation emails kroger harris teeter general jade kameron yazmyne brianna nmpp pre-existing" onclick="handleNavClick()" class="nav-link flex items-start gap-2.5 px-3 py-2.5 rounded-lg border-l-4 border-transparent text-xs font-medium text-neutral-300 hover:bg-neutral-900 hover:text-white transition-colors">
-        <span class="nav-num shrink-0 w-5 h-5 rounded-md bg-neutral-900 text-neutral-300 font-bold flex items-center justify-center text-[11px] mt-0.5">2</span>
+      <a href="#section-2" data-keywords="mandatory incident escalations product claim exception amputations ambulance lors attorneys escalation emails kroger harris teeter general jade kameron yazmyne brianna nmpp pre-existing" onclick="handleNavClick()" class="nav-link flex items-start gap-2.5 px-3 py-2.5 rounded-lg border-l-4 border-transparent text-xs font-medium text-slate-300 hover:bg-[#262f3b] hover:text-white transition-colors">
+        <span class="nav-num shrink-0 w-5 h-5 rounded-md bg-[#262f3b] text-slate-300 font-bold flex items-center justify-center text-[11px] mt-0.5">2</span>
         <span class="leading-snug">Mandatory Incident Escalations &amp; Product Claim Rules</span>
       </a>
-      <a href="#section-3" data-keywords="claim classifications line-of-business rules auto liability al general liability gl pharmacy bascart carts product liability property pr workers compensation wc do not use" onclick="handleNavClick()" class="nav-link flex items-start gap-2.5 px-3 py-2.5 rounded-lg border-l-4 border-transparent text-xs font-medium text-neutral-300 hover:bg-neutral-900 hover:text-white transition-colors">
-        <span class="nav-num shrink-0 w-5 h-5 rounded-md bg-neutral-900 text-neutral-300 font-bold flex items-center justify-center text-[11px] mt-0.5">3</span>
+      <a href="#section-3" data-keywords="claim classifications line-of-business rules auto liability al general liability gl pharmacy bascart carts product liability property pr workers compensation wc do not use" onclick="handleNavClick()" class="nav-link flex items-start gap-2.5 px-3 py-2.5 rounded-lg border-l-4 border-transparent text-xs font-medium text-slate-300 hover:bg-[#262f3b] hover:text-white transition-colors">
+        <span class="nav-num shrink-0 w-5 h-5 rounded-md bg-[#262f3b] text-slate-300 font-bold flex items-center justify-center text-[11px] mt-0.5">3</span>
         <span class="leading-snug">Claim Classifications &amp; Line-of-Business Rules</span>
       </a>
-      <a href="#section-4" data-keywords="claim coding matrix questionable claim protocols source cause nature body part coding kroger logic harris teeter logic bascart validity" onclick="handleNavClick()" class="nav-link flex items-start gap-2.5 px-3 py-2.5 rounded-lg border-l-4 border-transparent text-xs font-medium text-neutral-300 hover:bg-neutral-900 hover:text-white transition-colors">
-        <span class="nav-num shrink-0 w-5 h-5 rounded-md bg-neutral-900 text-neutral-300 font-bold flex items-center justify-center text-[11px] mt-0.5">4</span>
+      <a href="#section-4" data-keywords="claim coding matrix questionable claim protocols source cause nature body part coding kroger logic harris teeter logic bascart validity" onclick="handleNavClick()" class="nav-link flex items-start gap-2.5 px-3 py-2.5 rounded-lg border-l-4 border-transparent text-xs font-medium text-slate-300 hover:bg-[#262f3b] hover:text-white transition-colors">
+        <span class="nav-num shrink-0 w-5 h-5 rounded-md bg-[#262f3b] text-slate-300 font-bold flex items-center justify-center text-[11px] mt-0.5">4</span>
         <span class="leading-snug">Claim Coding Matrix &amp; Questionable Claim Rules</span>
       </a>
-      <a href="#section-5" data-keywords="lawyers letter of representation lor protocols attorney phone calls legal office info examiner messaging alert box krogerclaimmail" onclick="handleNavClick()" class="nav-link flex items-start gap-2.5 px-3 py-2.5 rounded-lg border-l-4 border-transparent text-xs font-medium text-neutral-300 hover:bg-neutral-900 hover:text-white transition-colors">
-        <span class="nav-num shrink-0 w-5 h-5 rounded-md bg-neutral-900 text-neutral-300 font-bold flex items-center justify-center text-[11px] mt-0.5">5</span>
+      <a href="#section-5" data-keywords="lawyers letter of representation lor protocols attorney phone calls legal office info examiner messaging alert box krogerclaimmail" onclick="handleNavClick()" class="nav-link flex items-start gap-2.5 px-3 py-2.5 rounded-lg border-l-4 border-transparent text-xs font-medium text-slate-300 hover:bg-[#262f3b] hover:text-white transition-colors">
+        <span class="nav-num shrink-0 w-5 h-5 rounded-md bg-[#262f3b] text-slate-300 font-bold flex items-center justify-center text-[11px] mt-0.5">5</span>
         <span class="leading-snug">Lawyers &amp; Letter of Representation (LOR) Protocols</span>
       </a>
-      <a href="#section-6" data-keywords="pharmacy claims handling procedures store call protocol store-resolved settlements medication status cn cm note pharmacist" onclick="handleNavClick()" class="nav-link flex items-start gap-2.5 px-3 py-2.5 rounded-lg border-l-4 border-transparent text-xs font-medium text-neutral-300 hover:bg-neutral-900 hover:text-white transition-colors">
-        <span class="nav-num shrink-0 w-5 h-5 rounded-md bg-neutral-900 text-neutral-300 font-bold flex items-center justify-center text-[11px] mt-0.5">6</span>
+      <a href="#section-6" data-keywords="pharmacy claims handling procedures store call protocol store-resolved settlements medication status cn cm note pharmacist" onclick="handleNavClick()" class="nav-link flex items-start gap-2.5 px-3 py-2.5 rounded-lg border-l-4 border-transparent text-xs font-medium text-slate-300 hover:bg-[#262f3b] hover:text-white transition-colors">
+        <span class="nav-num shrink-0 w-5 h-5 rounded-md bg-[#262f3b] text-slate-300 font-bold flex items-center justify-center text-[11px] mt-0.5">6</span>
         <span class="leading-snug">Pharmacy Claims Handling Procedures</span>
       </a>
-      <a href="#section-7" data-keywords="smart mail system gift card processing protocols 330112 330136 331938 332907 address re-verification mcf 085 144 diary lawanda foston" onclick="handleNavClick()" class="nav-link flex items-start gap-2.5 px-3 py-2.5 rounded-lg border-l-4 border-transparent text-xs font-medium text-neutral-300 hover:bg-neutral-900 hover:text-white transition-colors">
-        <span class="nav-num shrink-0 w-5 h-5 rounded-md bg-neutral-900 text-neutral-300 font-bold flex items-center justify-center text-[11px] mt-0.5">7</span>
+      <a href="#section-7" data-keywords="smart mail system gift card processing protocols 330112 330136 331938 332907 address re-verification mcf 085 144 diary lawanda foston" onclick="handleNavClick()" class="nav-link flex items-start gap-2.5 px-3 py-2.5 rounded-lg border-l-4 border-transparent text-xs font-medium text-slate-300 hover:bg-[#262f3b] hover:text-white transition-colors">
+        <span class="nav-num shrink-0 w-5 h-5 rounded-md bg-[#262f3b] text-slate-300 font-bold flex items-center justify-center text-[11px] mt-0.5">7</span>
         <span class="leading-snug">SMART Mail System &amp; Gift Card Processing Protocols</span>
       </a>
-      <a href="#section-8" data-keywords="workers compensation triage protocols oneteam nursing genesys transfer steps clinical connect reconnect protocol" onclick="handleNavClick()" class="nav-link flex items-start gap-2.5 px-3 py-2.5 rounded-lg border-l-4 border-transparent text-xs font-medium text-neutral-300 hover:bg-neutral-900 hover:text-white transition-colors">
-        <span class="nav-num shrink-0 w-5 h-5 rounded-md bg-neutral-900 text-neutral-300 font-bold flex items-center justify-center text-[11px] mt-0.5">8</span>
+      <a href="#section-8" data-keywords="workers compensation triage protocols oneteam nursing genesys transfer steps clinical connect reconnect protocol" onclick="handleNavClick()" class="nav-link flex items-start gap-2.5 px-3 py-2.5 rounded-lg border-l-4 border-transparent text-xs font-medium text-slate-300 hover:bg-[#262f3b] hover:text-white transition-colors">
+        <span class="nav-num shrink-0 w-5 h-5 rounded-md bg-[#262f3b] text-slate-300 font-bold flex items-center justify-center text-[11px] mt-0.5">8</span>
         <span class="leading-snug">Workers' Compensation Triage Protocols</span>
       </a>
-      <a href="#section-9" data-keywords="global intake employee verification lookup missing store location protocols hr-feed search homechef 0001 general office 1014 vine st" onclick="handleNavClick()" class="nav-link flex items-start gap-2.5 px-3 py-2.5 rounded-lg border-l-4 border-transparent text-xs font-medium text-neutral-300 hover:bg-neutral-900 hover:text-white transition-colors">
-        <span class="nav-num shrink-0 w-5 h-5 rounded-md bg-neutral-900 text-neutral-300 font-bold flex items-center justify-center text-[11px] mt-0.5">9</span>
+      <a href="#section-9" data-keywords="global intake employee verification lookup missing store location protocols hr-feed search homechef 0001 general office 1014 vine st" onclick="handleNavClick()" class="nav-link flex items-start gap-2.5 px-3 py-2.5 rounded-lg border-l-4 border-transparent text-xs font-medium text-slate-300 hover:bg-[#262f3b] hover:text-white transition-colors">
+        <span class="nav-num shrink-0 w-5 h-5 rounded-md bg-[#262f3b] text-slate-300 font-bold flex items-center justify-center text-[11px] mt-0.5">9</span>
         <span class="leading-snug">Global Intake Employee Verification &amp; Missing Store Protocols</span>
       </a>
-      <a href="#section-10" data-keywords="call handling audit compliance administrative voicemail rules unassigned claims minor claimant formatting sir mail box viaone juris" onclick="handleNavClick()" class="nav-link flex items-start gap-2.5 px-3 py-2.5 rounded-lg border-l-4 border-transparent text-xs font-medium text-neutral-300 hover:bg-neutral-900 hover:text-white transition-colors">
-        <span class="nav-num shrink-0 w-5 h-5 rounded-md bg-neutral-900 text-neutral-300 font-bold flex items-center justify-center text-[11px] mt-0.5">10</span>
+      <a href="#section-10" data-keywords="call handling audit compliance administrative voicemail rules unassigned claims minor claimant formatting sir mail box viaone juris" onclick="handleNavClick()" class="nav-link flex items-start gap-2.5 px-3 py-2.5 rounded-lg border-l-4 border-transparent text-xs font-medium text-slate-300 hover:bg-[#262f3b] hover:text-white transition-colors">
+        <span class="nav-num shrink-0 w-5 h-5 rounded-md bg-[#262f3b] text-slate-300 font-bold flex items-center justify-center text-[11px] mt-0.5">10</span>
         <span class="leading-snug">Call Handling, Audit Compliance &amp; Voicemail Rules</span>
       </a>
-      <a href="#section-11" data-keywords="master contact directory physical addresses mysedgwick reception it support fax lines mailing addresses smartly utilization bill review translation macys" onclick="handleNavClick()" class="nav-link flex items-start gap-2.5 px-3 py-2.5 rounded-lg border-l-4 border-transparent text-xs font-medium text-neutral-300 hover:bg-neutral-900 hover:text-white transition-colors">
-        <span class="nav-num shrink-0 w-5 h-5 rounded-md bg-neutral-900 text-neutral-300 font-bold flex items-center justify-center text-[11px] mt-0.5">11</span>
+      <a href="#section-11" data-keywords="master contact directory physical addresses mysedgwick reception it support fax lines mailing addresses smartly utilization bill review translation macys" onclick="handleNavClick()" class="nav-link flex items-start gap-2.5 px-3 py-2.5 rounded-lg border-l-4 border-transparent text-xs font-medium text-slate-300 hover:bg-[#262f3b] hover:text-white transition-colors">
+        <span class="nav-num shrink-0 w-5 h-5 rounded-md bg-[#262f3b] text-slate-300 font-bold flex items-center justify-center text-[11px] mt-0.5">11</span>
         <span class="leading-snug">Master Contact Directory &amp; Physical Addresses</span>
       </a>
-      <a href="#section-12" data-keywords="quick copy call note templates pharmacy slip and fall other injury child fell from cart bascart takeover claim juris notes" onclick="handleNavClick()" class="nav-link flex items-start gap-2.5 px-3 py-2.5 rounded-lg border-l-4 border-transparent text-xs font-medium text-neutral-300 hover:bg-neutral-900 hover:text-white transition-colors">
-        <span class="nav-num shrink-0 w-5 h-5 rounded-md bg-neutral-900 text-neutral-300 font-bold flex items-center justify-center text-[11px] mt-0.5">12</span>
+      <a href="#section-12" data-keywords="quick copy call note templates pharmacy slip and fall other injury child fell from cart bascart takeover claim juris notes" onclick="handleNavClick()" class="nav-link flex items-start gap-2.5 px-3 py-2.5 rounded-lg border-l-4 border-transparent text-xs font-medium text-slate-300 hover:bg-[#262f3b] hover:text-white transition-colors">
+        <span class="nav-num shrink-0 w-5 h-5 rounded-md bg-[#262f3b] text-slate-300 font-bold flex items-center justify-center text-[11px] mt-0.5">12</span>
         <span class="leading-snug">Quick-Copy Call &amp; Note Templates</span>
       </a>
     </nav>
 
     <!-- Sidebar Footer Info -->
-    <div class="p-4 bg-black border-t border-neutral-800 text-[11px] text-neutral-400">
+    <div class="p-4 bg-[#14181f] border-t border-[#333f4f] text-[11px] text-slate-400">
       <div class="flex items-center justify-between">
         <span>Internal Reference Portal</span>
         <span class="inline-flex items-center gap-1.5 text-[#00f584] font-semibold">
@@ -236,18 +233,18 @@
   <!-- Main Content Wrapper -->
   <div id="main-wrapper" class="lg:ml-80 min-h-screen flex flex-col">
 
-    <!-- Sticky Top Header (Pure Black #000000 with Electric Mint #00f584 Accents) -->
-    <header class="sticky top-0 z-20 bg-black text-white border-b-2 border-[#00f584] shadow-md">
+    <!-- Sticky Top Utility Header (Crisp Light Surface #ffffff so dark Sedgwick logo is 100% visible) -->
+    <header class="sticky top-0 z-20 bg-white text-[#14181f] border-b-2 border-[#00f584] shadow-sm">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3 min-w-0">
           <!-- Mobile Drawer Toggle -->
-          <button id="mobile-menu-btn" onclick="toggleSidebar(true)" class="lg:hidden p-2.5 rounded-xl bg-neutral-900 text-[#00f584] hover:bg-neutral-800 border border-neutral-800 focus:outline-none focus:ring-2 focus:ring-[#00f584]" aria-label="Open navigation menu">
+          <button id="mobile-menu-btn" onclick="toggleSidebar(true)" class="lg:hidden p-2.5 rounded-xl bg-[#1c222b] text-[#00f584] hover:bg-[#262f3b] border border-[#333f4f] focus:outline-none focus:ring-2 focus:ring-[#00f584]" aria-label="Open navigation menu">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
             </svg>
           </button>
 
-          <!-- Light Logo for Mobile/Tablet Header & Print Tagline Logo -->
+          <!-- Dark-Lettering Logo on Crisp White Top Bar -->
           <img
             id="header-logo-light"
             src="https://www.sedgwick.com/wp-content/uploads/2026/01/sedgwick-logo-light.png"
@@ -255,19 +252,13 @@
             class="lg:hidden h-7 w-auto object-contain shrink-0"
             onerror="this.style.display='none';"
           />
-          <img
-            id="print-logo-tagline"
-            src="https://www.sedgwick.com/wp-content/uploads/2025/04/LogoTagline.png"
-            alt="Sedgwick — Caring Counts"
-            class="hidden h-10 w-auto object-contain shrink-0"
-          />
 
           <div class="min-w-0">
             <div class="flex items-center gap-2">
               <span class="inline-block px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider bg-[#00f584] text-black rounded-md">SOP Manual</span>
-              <span class="text-xs font-semibold text-neutral-300 truncate">SEDGWICK CLAIMS MANAGEMENT SERVICES</span>
+              <span class="text-xs font-bold text-slate-600 truncate">SEDGWICK CLAIMS MANAGEMENT SERVICES</span>
             </div>
-            <h1 class="text-base sm:text-lg lg:text-xl font-extrabold text-white tracking-tight truncate">
+            <h1 class="text-base sm:text-lg lg:text-xl font-extrabold text-black tracking-tight truncate">
               Service Center Intake Guide &amp; Operational Reference
             </h1>
           </div>
@@ -276,7 +267,7 @@
         <!-- Global Page Search & Print Controls -->
         <div id="top-header-actions" class="flex items-center gap-2.5 w-full sm:w-auto">
           <div class="relative flex-1 sm:w-64 md:w-72">
-            <svg class="w-4 h-4 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
             </svg>
             <input
@@ -284,17 +275,17 @@
               type="text"
               placeholder="Search entire guide (e.g., 332907, LOR)..."
               oninput="handleGlobalSearch(this.value)"
-              class="w-full bg-neutral-950 text-sm text-white placeholder-neutral-500 pl-9 pr-16 py-2 rounded-xl border border-neutral-700 focus:bg-black focus:outline-none focus:border-[#00f584] focus:ring-2 focus:ring-[#00f584]/30"
+              class="w-full bg-[#f3f5f8] text-sm text-black placeholder-slate-500 pl-9 pr-16 py-2 rounded-xl border border-slate-300 focus:bg-white focus:outline-none focus:border-black focus:ring-2 focus:ring-[#00f584]/50"
             />
             <span id="search-count" class="hidden absolute right-8 top-1/2 -translate-y-1/2 text-[11px] font-bold text-black bg-[#00f584] px-1.5 py-0.5 rounded"></span>
-            <button id="global-search-clear" onclick="clearGlobalSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-[#00f584]" title="Clear search">
+            <button id="global-search-clear" onclick="clearGlobalSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-500 hover:text-black" title="Clear search">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
               </svg>
             </button>
           </div>
 
-          <button onclick="window.print()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#00f584] hover:bg-[#00c96c] text-black text-xs sm:text-sm font-bold shadow-xs transition-colors shrink-0 cursor-pointer" title="Print or Save as PDF">
+          <button onclick="window.print()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#00f584] hover:bg-[#00c96c] text-black text-xs sm:text-sm font-extrabold shadow-xs transition-colors shrink-0 cursor-pointer border border-black/10" title="Print or Save as PDF">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
             </svg>
@@ -310,104 +301,104 @@
       <!-- ===================================================================== -->
       <!-- SECTION 1: QUICK NAVIGATION INDEX                                     -->
       <!-- ===================================================================== -->
-      <section id="section-1" class="scroll-mt-24 bg-white rounded-2xl border border-neutral-300 shadow-xs overflow-hidden">
-        <div class="bg-black px-6 py-4 flex items-center justify-between border-b-2 border-[#00f584]">
+      <section id="section-1" class="scroll-mt-24 bg-white rounded-2xl border border-slate-300 shadow-xs overflow-hidden">
+        <div class="bg-[#1c222b] px-6 py-4 flex items-center justify-between border-b-2 border-[#00f584]">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-lg bg-[#00f584] text-black font-extrabold text-sm flex items-center justify-center shadow-xs">1</span>
             <div>
               <h2 class="text-lg sm:text-xl font-bold text-white">Quick Navigation Index</h2>
-              <p class="text-xs text-neutral-300">Use this outline to quickly locate specific topics and procedures throughout the document</p>
+              <p class="text-xs text-slate-300">Use this outline to quickly locate specific topics and procedures throughout the document</p>
             </div>
           </div>
         </div>
 
         <div class="p-6">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-            <a href="#section-2" class="group p-4 rounded-xl border border-neutral-200 bg-neutral-50 hover:bg-[#00f584]/10 hover:border-black transition-all flex items-start gap-3.5">
-              <span class="w-7 h-7 rounded-lg bg-black text-[#00f584] font-bold text-xs flex items-center justify-center shrink-0 group-hover:bg-[#00f584] group-hover:text-black transition-colors">02</span>
+            <a href="#section-2" class="group p-4 rounded-xl border border-slate-200 bg-[#f8fafc] hover:bg-[#00f584]/15 hover:border-[#1c222b] transition-all flex items-start gap-3.5">
+              <span class="w-7 h-7 rounded-lg bg-[#1c222b] text-[#00f584] font-bold text-xs flex items-center justify-center shrink-0 group-hover:bg-[#00f584] group-hover:text-black transition-colors">02</span>
               <div>
-                <h3 class="text-sm font-bold text-black">Section 2: Mandatory Incident Escalations &amp; Product Claim Rules</h3>
-                <p class="text-xs text-neutral-600 mt-1"><span class="font-semibold text-black">Keywords:</span> Amputations, Ambulance, LORs/Attorneys, Escalation Emails</p>
+                <h3 class="text-sm font-bold text-[#14181f]">Section 2: Mandatory Incident Escalations &amp; Product Claim Rules</h3>
+                <p class="text-xs text-slate-600 mt-1"><span class="font-semibold text-black">Keywords:</span> Amputations, Ambulance, LORs/Attorneys, Escalation Emails</p>
               </div>
             </a>
 
-            <a href="#section-3" class="group p-4 rounded-xl border border-neutral-200 bg-neutral-50 hover:bg-[#00f584]/10 hover:border-black transition-all flex items-start gap-3.5">
-              <span class="w-7 h-7 rounded-lg bg-black text-[#00f584] font-bold text-xs flex items-center justify-center shrink-0 group-hover:bg-[#00f584] group-hover:text-black transition-colors">03</span>
+            <a href="#section-3" class="group p-4 rounded-xl border border-slate-200 bg-[#f8fafc] hover:bg-[#00f584]/15 hover:border-[#1c222b] transition-all flex items-start gap-3.5">
+              <span class="w-7 h-7 rounded-lg bg-[#1c222b] text-[#00f584] font-bold text-xs flex items-center justify-center shrink-0 group-hover:bg-[#00f584] group-hover:text-black transition-colors">03</span>
               <div>
-                <h3 class="text-sm font-bold text-black">Section 3: Claim Classifications &amp; Line-of-Business Rules</h3>
-                <p class="text-xs text-neutral-600 mt-1"><span class="font-semibold text-black">Keywords:</span> Auto Liability (AL), General Liability (GL), Pharmacy, Bascart Carts</p>
+                <h3 class="text-sm font-bold text-[#14181f]">Section 3: Claim Classifications &amp; Line-of-Business Rules</h3>
+                <p class="text-xs text-slate-600 mt-1"><span class="font-semibold text-black">Keywords:</span> Auto Liability (AL), General Liability (GL), Pharmacy, Bascart Carts</p>
               </div>
             </a>
 
-            <a href="#section-4" class="group p-4 rounded-xl border border-neutral-200 bg-neutral-50 hover:bg-[#00f584]/10 hover:border-black transition-all flex items-start gap-3.5">
-              <span class="w-7 h-7 rounded-lg bg-black text-[#00f584] font-bold text-xs flex items-center justify-center shrink-0 group-hover:bg-[#00f584] group-hover:text-black transition-colors">04</span>
+            <a href="#section-4" class="group p-4 rounded-xl border border-slate-200 bg-[#f8fafc] hover:bg-[#00f584]/15 hover:border-[#1c222b] transition-all flex items-start gap-3.5">
+              <span class="w-7 h-7 rounded-lg bg-[#1c222b] text-[#00f584] font-bold text-xs flex items-center justify-center shrink-0 group-hover:bg-[#00f584] group-hover:text-black transition-colors">04</span>
               <div>
-                <h3 class="text-sm font-bold text-black">Section 4: Claim Coding Matrix &amp; Questionable Claim Protocols</h3>
-                <p class="text-xs text-neutral-600 mt-1"><span class="font-semibold text-black">Keywords:</span> Source, Cause, Nature, Body Part Coding, Questionable Claims</p>
+                <h3 class="text-sm font-bold text-[#14181f]">Section 4: Claim Coding Matrix &amp; Questionable Claim Protocols</h3>
+                <p class="text-xs text-slate-600 mt-1"><span class="font-semibold text-black">Keywords:</span> Source, Cause, Nature, Body Part Coding, Questionable Claims</p>
               </div>
             </a>
 
-            <a href="#section-5" class="group p-4 rounded-xl border border-neutral-200 bg-neutral-50 hover:bg-[#00f584]/10 hover:border-black transition-all flex items-start gap-3.5">
-              <span class="w-7 h-7 rounded-lg bg-black text-[#00f584] font-bold text-xs flex items-center justify-center shrink-0 group-hover:bg-[#00f584] group-hover:text-black transition-colors">05</span>
+            <a href="#section-5" class="group p-4 rounded-xl border border-slate-200 bg-[#f8fafc] hover:bg-[#00f584]/15 hover:border-[#1c222b] transition-all flex items-start gap-3.5">
+              <span class="w-7 h-7 rounded-lg bg-[#1c222b] text-[#00f584] font-bold text-xs flex items-center justify-center shrink-0 group-hover:bg-[#00f584] group-hover:text-black transition-colors">05</span>
               <div>
-                <h3 class="text-sm font-bold text-black">Section 5: Lawyers &amp; Letter of Representation (LOR) Protocols</h3>
-                <p class="text-xs text-neutral-600 mt-1"><span class="font-semibold text-black">Keywords:</span> Attorney Phone Calls, Legal Office Info, Examiner Messaging</p>
+                <h3 class="text-sm font-bold text-[#14181f]">Section 5: Lawyers &amp; Letter of Representation (LOR) Protocols</h3>
+                <p class="text-xs text-slate-600 mt-1"><span class="font-semibold text-black">Keywords:</span> Attorney Phone Calls, Legal Office Info, Examiner Messaging</p>
               </div>
             </a>
 
-            <a href="#section-6" class="group p-4 rounded-xl border border-neutral-200 bg-neutral-50 hover:bg-[#00f584]/10 hover:border-black transition-all flex items-start gap-3.5">
-              <span class="w-7 h-7 rounded-lg bg-black text-[#00f584] font-bold text-xs flex items-center justify-center shrink-0 group-hover:bg-[#00f584] group-hover:text-black transition-colors">06</span>
+            <a href="#section-6" class="group p-4 rounded-xl border border-slate-200 bg-[#f8fafc] hover:bg-[#00f584]/15 hover:border-[#1c222b] transition-all flex items-start gap-3.5">
+              <span class="w-7 h-7 rounded-lg bg-[#1c222b] text-[#00f584] font-bold text-xs flex items-center justify-center shrink-0 group-hover:bg-[#00f584] group-hover:text-black transition-colors">06</span>
               <div>
-                <h3 class="text-sm font-bold text-black">Section 6: Pharmacy Claims Handling Procedures</h3>
-                <p class="text-xs text-neutral-600 mt-1"><span class="font-semibold text-black">Keywords:</span> Store Call Protocol, Store-Resolved Settlements, Medication Status</p>
+                <h3 class="text-sm font-bold text-[#14181f]">Section 6: Pharmacy Claims Handling Procedures</h3>
+                <p class="text-xs text-slate-600 mt-1"><span class="font-semibold text-black">Keywords:</span> Store Call Protocol, Store-Resolved Settlements, Medication Status</p>
               </div>
             </a>
 
-            <a href="#section-7" class="group p-4 rounded-xl border border-neutral-200 bg-neutral-50 hover:bg-[#00f584]/10 hover:border-black transition-all flex items-start gap-3.5">
-              <span class="w-7 h-7 rounded-lg bg-black text-[#00f584] font-bold text-xs flex items-center justify-center shrink-0 group-hover:bg-[#00f584] group-hover:text-black transition-colors">07</span>
+            <a href="#section-7" class="group p-4 rounded-xl border border-slate-200 bg-[#f8fafc] hover:bg-[#00f584]/15 hover:border-[#1c222b] transition-all flex items-start gap-3.5">
+              <span class="w-7 h-7 rounded-lg bg-[#1c222b] text-[#00f584] font-bold text-xs flex items-center justify-center shrink-0 group-hover:bg-[#00f584] group-hover:text-black transition-colors">07</span>
               <div>
-                <h3 class="text-sm font-bold text-black">Section 7: SMART Mail System &amp; Gift Card Processing Protocols</h3>
-                <p class="text-xs text-neutral-600 mt-1"><span class="font-semibold text-black">Keywords:</span> SMART Form Codes, Gift Card Issuance, Address Re-Verification</p>
+                <h3 class="text-sm font-bold text-[#14181f]">Section 7: SMART Mail System &amp; Gift Card Processing Protocols</h3>
+                <p class="text-xs text-slate-600 mt-1"><span class="font-semibold text-black">Keywords:</span> SMART Form Codes, Gift Card Issuance, Address Re-Verification</p>
               </div>
             </a>
 
-            <a href="#section-8" class="group p-4 rounded-xl border border-neutral-200 bg-neutral-50 hover:bg-[#00f584]/10 hover:border-black transition-all flex items-start gap-3.5">
-              <span class="w-7 h-7 rounded-lg bg-black text-[#00f584] font-bold text-xs flex items-center justify-center shrink-0 group-hover:bg-[#00f584] group-hover:text-black transition-colors">08</span>
+            <a href="#section-8" class="group p-4 rounded-xl border border-slate-200 bg-[#f8fafc] hover:bg-[#00f584]/15 hover:border-[#1c222b] transition-all flex items-start gap-3.5">
+              <span class="w-7 h-7 rounded-lg bg-[#1c222b] text-[#00f584] font-bold text-xs flex items-center justify-center shrink-0 group-hover:bg-[#00f584] group-hover:text-black transition-colors">08</span>
               <div>
-                <h3 class="text-sm font-bold text-black">Section 8: Workers' Compensation Triage Protocols</h3>
-                <p class="text-xs text-neutral-600 mt-1"><span class="font-semibold text-black">Keywords:</span> OneTeam Nursing, Genesys Transfer Steps, Clinical Connect</p>
+                <h3 class="text-sm font-bold text-[#14181f]">Section 8: Workers' Compensation Triage Protocols</h3>
+                <p class="text-xs text-slate-600 mt-1"><span class="font-semibold text-black">Keywords:</span> OneTeam Nursing, Genesys Transfer Steps, Clinical Connect</p>
               </div>
             </a>
 
-            <a href="#section-9" class="group p-4 rounded-xl border border-neutral-200 bg-neutral-50 hover:bg-[#00f584]/10 hover:border-black transition-all flex items-start gap-3.5">
-              <span class="w-7 h-7 rounded-lg bg-black text-[#00f584] font-bold text-xs flex items-center justify-center shrink-0 group-hover:bg-[#00f584] group-hover:text-black transition-colors">09</span>
+            <a href="#section-9" class="group p-4 rounded-xl border border-slate-200 bg-[#f8fafc] hover:bg-[#00f584]/15 hover:border-[#1c222b] transition-all flex items-start gap-3.5">
+              <span class="w-7 h-7 rounded-lg bg-[#1c222b] text-[#00f584] font-bold text-xs flex items-center justify-center shrink-0 group-hover:bg-[#00f584] group-hover:text-black transition-colors">09</span>
               <div>
-                <h3 class="text-sm font-bold text-black">Section 9: Global Intake Employee Lookup &amp; Missing Store Location Protocols</h3>
-                <p class="text-xs text-neutral-600 mt-1"><span class="font-semibold text-black">Keywords:</span> Employee Lookup, HR-Feed Search, Missing Store Placeholder</p>
+                <h3 class="text-sm font-bold text-[#14181f]">Section 9: Global Intake Employee Lookup &amp; Missing Store Location Protocols</h3>
+                <p class="text-xs text-slate-600 mt-1"><span class="font-semibold text-black">Keywords:</span> Employee Lookup, HR-Feed Search, Missing Store Placeholder</p>
               </div>
             </a>
 
-            <a href="#section-10" class="group p-4 rounded-xl border border-neutral-200 bg-neutral-50 hover:bg-[#00f584]/10 hover:border-black transition-all flex items-start gap-3.5">
-              <span class="w-7 h-7 rounded-lg bg-black text-[#00f584] font-bold text-xs flex items-center justify-center shrink-0 group-hover:bg-[#00f584] group-hover:text-black transition-colors">10</span>
+            <a href="#section-10" class="group p-4 rounded-xl border border-slate-200 bg-[#f8fafc] hover:bg-[#00f584]/15 hover:border-[#1c222b] transition-all flex items-start gap-3.5">
+              <span class="w-7 h-7 rounded-lg bg-[#1c222b] text-[#00f584] font-bold text-xs flex items-center justify-center shrink-0 group-hover:bg-[#00f584] group-hover:text-black transition-colors">10</span>
               <div>
-                <h3 class="text-sm font-bold text-black">Section 10: Call Handling, Audit Compliance, Administrative &amp; Voicemail Rules</h3>
-                <p class="text-xs text-neutral-600 mt-1"><span class="font-semibold text-black">Keywords:</span> Unassigned Claims, Minor Claimant Formatting, Voicemail Script</p>
+                <h3 class="text-sm font-bold text-[#14181f]">Section 10: Call Handling, Audit Compliance, Administrative &amp; Voicemail Rules</h3>
+                <p class="text-xs text-slate-600 mt-1"><span class="font-semibold text-black">Keywords:</span> Unassigned Claims, Minor Claimant Formatting, Voicemail Script</p>
               </div>
             </a>
 
-            <a href="#section-11" class="group p-4 rounded-xl border border-neutral-200 bg-neutral-50 hover:bg-[#00f584]/10 hover:border-black transition-all flex items-start gap-3.5">
-              <span class="w-7 h-7 rounded-lg bg-black text-[#00f584] font-bold text-xs flex items-center justify-center shrink-0 group-hover:bg-[#00f584] group-hover:text-black transition-colors">11</span>
+            <a href="#section-11" class="group p-4 rounded-xl border border-slate-200 bg-[#f8fafc] hover:bg-[#00f584]/15 hover:border-[#1c222b] transition-all flex items-start gap-3.5">
+              <span class="w-7 h-7 rounded-lg bg-[#1c222b] text-[#00f584] font-bold text-xs flex items-center justify-center shrink-0 group-hover:bg-[#00f584] group-hover:text-black transition-colors">11</span>
               <div>
-                <h3 class="text-sm font-bold text-black">Section 11: Master Contact Directory &amp; Physical Addresses</h3>
-                <p class="text-xs text-neutral-600 mt-1"><span class="font-semibold text-black">Keywords:</span> mySedgwick, Reception, IT Support, Fax Lines, Mailing Addresses</p>
+                <h3 class="text-sm font-bold text-[#14181f]">Section 11: Master Contact Directory &amp; Physical Addresses</h3>
+                <p class="text-xs text-slate-600 mt-1"><span class="font-semibold text-black">Keywords:</span> mySedgwick, Reception, IT Support, Fax Lines, Mailing Addresses</p>
               </div>
             </a>
 
-            <a href="#section-12" class="group p-4 rounded-xl border border-neutral-200 bg-neutral-50 hover:bg-[#00f584]/10 hover:border-black transition-all flex items-start gap-3.5">
-              <span class="w-7 h-7 rounded-lg bg-black text-[#00f584] font-bold text-xs flex items-center justify-center shrink-0 group-hover:bg-[#00f584] group-hover:text-black transition-colors">12</span>
+            <a href="#section-12" class="group p-4 rounded-xl border border-slate-200 bg-[#f8fafc] hover:bg-[#00f584]/15 hover:border-[#1c222b] transition-all flex items-start gap-3.5">
+              <span class="w-7 h-7 rounded-lg bg-[#1c222b] text-[#00f584] font-bold text-xs flex items-center justify-center shrink-0 group-hover:bg-[#00f584] group-hover:text-black transition-colors">12</span>
               <div>
-                <h3 class="text-sm font-bold text-black">Section 12: Quick-Copy Call &amp; Note Templates</h3>
-                <p class="text-xs text-neutral-600 mt-1"><span class="font-semibold text-black">Keywords:</span> Pharmacy Call, Slip &amp; Fall, Other Injury, Child Fell From Cart, Bascart, Takeover Claim</p>
+                <h3 class="text-sm font-bold text-[#14181f]">Section 12: Quick-Copy Call &amp; Note Templates</h3>
+                <p class="text-xs text-slate-600 mt-1"><span class="font-semibold text-black">Keywords:</span> Pharmacy Call, Slip &amp; Fall, Other Injury, Child Fell From Cart, Bascart, Takeover Claim</p>
               </div>
             </a>
           </div>
@@ -417,8 +408,8 @@
       <!-- ===================================================================== -->
       <!-- SECTION 2: MANDATORY INCIDENT ESCALATIONS & PRODUCT CLAIM EXCEPTION   -->
       <!-- ===================================================================== -->
-      <section id="section-2" class="scroll-mt-24 bg-white rounded-2xl border border-neutral-300 shadow-xs overflow-hidden">
-        <div class="bg-black px-6 py-4 flex items-center gap-3 border-b-2 border-[#00f584]">
+      <section id="section-2" class="scroll-mt-24 bg-white rounded-2xl border border-slate-300 shadow-xs overflow-hidden">
+        <div class="bg-[#1c222b] px-6 py-4 flex items-center gap-3 border-b-2 border-[#00f584]">
           <span class="w-8 h-8 rounded-lg bg-[#00f584] text-black font-extrabold text-sm flex items-center justify-center shadow-xs">2</span>
           <h2 class="text-lg sm:text-xl font-bold text-white">Mandatory Incident Escalations &amp; Product Claim Exception</h2>
         </div>
@@ -426,16 +417,16 @@
         <div class="p-6 space-y-6">
           <!-- General & Comments-Based Requirements -->
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div class="p-4 rounded-xl bg-neutral-50 border border-neutral-200">
+            <div class="p-4 rounded-xl bg-[#f8fafc] border border-slate-200">
               <h3 class="text-xs font-bold uppercase tracking-wider text-black mb-1.5">General Requirement</h3>
-              <p class="text-sm text-neutral-800 leading-relaxed">
+              <p class="text-sm text-slate-800 leading-relaxed">
                 If you hear any of the listed situations arise during conversation or intake, you <strong>MUST escalate the incident immediately</strong>, even if the Claimant (CM) does not request compensation.
               </p>
             </div>
-            <div class="p-4 rounded-xl bg-neutral-50 border border-neutral-200">
+            <div class="p-4 rounded-xl bg-[#f8fafc] border border-slate-200">
               <h3 class="text-xs font-bold uppercase tracking-wider text-black mb-1.5">Comments-Based Escalation</h3>
-              <p class="text-sm text-neutral-800 leading-relaxed">
-                If any of these situations are listed in claim comments, <strong>do NOT call the CM</strong>. Create a <code class="px-1.5 py-0.5 bg-neutral-200 rounded text-xs font-semibold text-black">'CM'</code> note stating why you are escalating the claim, then dispatch the appropriate escalation email.
+              <p class="text-sm text-slate-800 leading-relaxed">
+                If any of these situations are listed in claim comments, <strong>do NOT call the CM</strong>. Create a <code class="px-1.5 py-0.5 bg-slate-200 rounded text-xs font-semibold text-black">'CM'</code> note stating why you are escalating the claim, then dispatch the appropriate escalation email.
               </p>
             </div>
           </div>
@@ -457,22 +448,22 @@
 
           <!-- Escalation Email Destinations & Workflows -->
           <div>
-            <h3 class="text-base font-bold text-black mb-3 flex items-center gap-2">
+            <h3 class="text-base font-bold text-[#14181f] mb-3 flex items-center gap-2">
               <span class="w-1.5 h-5 bg-[#00f584] rounded-full"></span>
               Escalation Email Destinations &amp; Workflows
             </h3>
 
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
               <!-- Workflow A: Kroger -->
-              <div class="rounded-xl border border-neutral-200 bg-white shadow-2xs flex flex-col">
-                <div class="px-4 py-3 bg-neutral-950 text-white border-b-2 border-[#00f584] rounded-t-xl">
+              <div class="rounded-xl border border-slate-200 bg-white shadow-2xs flex flex-col">
+                <div class="px-4 py-3 bg-[#262f3b] text-white border-b-2 border-[#00f584] rounded-t-xl">
                   <span class="text-[11px] font-bold uppercase tracking-wider text-[#00f584]">Workflow A</span>
                   <h4 class="text-sm font-bold text-white">Kroger Claims Escalation Workflow</h4>
                 </div>
-                <div class="p-4 text-xs sm:text-sm text-neutral-800 space-y-3 flex-1">
+                <div class="p-4 text-xs sm:text-sm text-slate-800 space-y-3 flex-1">
                   <div>
                     <div class="font-semibold text-black">Destination Email:</div>
-                    <div class="mt-1 flex items-center justify-between gap-2 bg-neutral-100 px-2.5 py-1.5 rounded-lg border border-neutral-200">
+                    <div class="mt-1 flex items-center justify-between gap-2 bg-[#f3f5f8] px-2.5 py-1.5 rounded-lg border border-slate-200">
                       <span class="font-mono text-xs text-black break-all">GLClaimsAssistant@sedgwick.com</span>
                       <button onclick="copyText('GLClaimsAssistant@sedgwick.com', 'Copied Kroger escalation email')" class="copy-btn shrink-0 px-2.5 py-1 text-[11px] font-bold bg-[#00f584] hover:bg-[#00c96c] text-black rounded-md transition-colors cursor-pointer">Copy</button>
                     </div>
@@ -483,9 +474,9 @@
                   <div>
                     <span class="font-semibold text-black">Body:</span> State the specific reason for escalation.
                   </div>
-                  <div class="pt-2 border-t border-neutral-100">
+                  <div class="pt-2 border-t border-slate-100">
                     <div class="font-semibold text-black mb-1">Required Documentation:</div>
-                    <ol class="list-decimal list-inside space-y-1 text-xs text-neutral-700">
+                    <ol class="list-decimal list-inside space-y-1 text-xs text-slate-700">
                       <li>Create a new note inside the claim and set Note Type to <strong>'EM'</strong>.</li>
                       <li>Go to your email 'Sent' box, click 'Reply-All' on the escalation email just sent, and copy everything.</li>
                       <li>Return to the EM note in JURIS, paste the copied thread, and save.</li>
@@ -495,15 +486,15 @@
               </div>
 
               <!-- Workflow B: Harris Teeter -->
-              <div class="rounded-xl border border-neutral-200 bg-white shadow-2xs flex flex-col">
-                <div class="px-4 py-3 bg-neutral-950 text-white border-b-2 border-[#00f584] rounded-t-xl">
+              <div class="rounded-xl border border-slate-200 bg-white shadow-2xs flex flex-col">
+                <div class="px-4 py-3 bg-[#262f3b] text-white border-b-2 border-[#00f584] rounded-t-xl">
                   <span class="text-[11px] font-bold uppercase tracking-wider text-[#00f584]">Workflow B</span>
                   <h4 class="text-sm font-bold text-white">Harris Teeter Claims Escalation Workflow</h4>
                 </div>
-                <div class="p-4 text-xs sm:text-sm text-neutral-800 space-y-3 flex-1">
+                <div class="p-4 text-xs sm:text-sm text-slate-800 space-y-3 flex-1">
                   <div>
                     <div class="font-semibold text-black">Destination Emails:</div>
-                    <div class="mt-1 flex items-center justify-between gap-2 bg-neutral-100 px-2.5 py-1.5 rounded-lg border border-neutral-200">
+                    <div class="mt-1 flex items-center justify-between gap-2 bg-[#f3f5f8] px-2.5 py-1.5 rounded-lg border border-slate-200">
                       <span class="font-mono text-xs text-black break-all">Veneta.Mallis@sedgwick.com; Steve.Rizzo@Sedgwick.com</span>
                       <button onclick="copyText('Veneta.Mallis@sedgwick.com; Steve.Rizzo@Sedgwick.com', 'Copied Harris Teeter escalation emails')" class="copy-btn shrink-0 px-2.5 py-1 text-[11px] font-bold bg-[#00f584] hover:bg-[#00c96c] text-black rounded-md transition-colors cursor-pointer">Copy</button>
                     </div>
@@ -514,9 +505,9 @@
                   <div>
                     <span class="font-semibold text-black">Body:</span> State the specific reason for escalation.
                   </div>
-                  <div class="pt-2 border-t border-neutral-100">
+                  <div class="pt-2 border-t border-slate-100">
                     <div class="font-semibold text-black mb-1">Required Documentation:</div>
-                    <ol class="list-decimal list-inside space-y-1 text-xs text-neutral-700">
+                    <ol class="list-decimal list-inside space-y-1 text-xs text-slate-700">
                       <li>Create a new note inside the claim and set Note Type to <strong>'EM'</strong>.</li>
                       <li>Go to your email 'Sent' box, click 'Reply-All' on the escalation email just sent, and copy everything.</li>
                       <li>Return to the EM note in JURIS, paste the copied thread, and save.</li>
@@ -526,29 +517,29 @@
               </div>
 
               <!-- Workflow C: General Escalation -->
-              <div class="rounded-xl border border-neutral-200 bg-white shadow-2xs flex flex-col">
-                <div class="px-4 py-3 bg-neutral-950 text-white border-b-2 border-[#00f584] rounded-t-xl">
+              <div class="rounded-xl border border-slate-200 bg-white shadow-2xs flex flex-col">
+                <div class="px-4 py-3 bg-[#262f3b] text-white border-b-2 border-[#00f584] rounded-t-xl">
                   <span class="text-[11px] font-bold uppercase tracking-wider text-[#00f584]">Workflow C</span>
                   <h4 class="text-sm font-bold text-white">General Escalation from Intake</h4>
                 </div>
-                <div class="p-4 text-xs sm:text-sm text-neutral-800 space-y-3 flex-1">
+                <div class="p-4 text-xs sm:text-sm text-slate-800 space-y-3 flex-1">
                   <div>
                     <div class="font-semibold text-black">Destination Emails:</div>
-                    <div class="mt-1 flex items-center justify-between gap-2 bg-neutral-100 px-2.5 py-1.5 rounded-lg border border-neutral-200">
+                    <div class="mt-1 flex items-center justify-between gap-2 bg-[#f3f5f8] px-2.5 py-1.5 rounded-lg border border-slate-200">
                       <span class="font-mono text-[11px] text-black break-all">Angela.Flynn@sedgwick.com; Lawanda.Foston@sedgwick.com; Kaylynn.Lawson@sedgwick.com; Kathleen.Roan@sedgwick.com</span>
                       <button onclick="copyText('Angela.Flynn@sedgwick.com; Lawanda.Foston@sedgwick.com; Kaylynn.Lawson@sedgwick.com; Kathleen.Roan@sedgwick.com', 'Copied General Escalation emails')" class="copy-btn shrink-0 px-2.5 py-1 text-[11px] font-bold bg-[#00f584] hover:bg-[#00c96c] text-black rounded-md transition-colors cursor-pointer">Copy</button>
                     </div>
                   </div>
                   <div>
                     <span class="font-semibold text-black">Subject Line Format:</span>
-                    <code class="block mt-1 px-2 py-1 bg-neutral-100 rounded text-xs font-mono text-black">&lt;CLAIM#&gt; - &lt;EE_NAME&gt;</code>
+                    <code class="block mt-1 px-2 py-1 bg-[#f3f5f8] rounded text-xs font-mono text-black">&lt;CLAIM#&gt; - &lt;EE_NAME&gt;</code>
                   </div>
-                  <div class="pt-2 border-t border-neutral-100">
+                  <div class="pt-2 border-t border-slate-100">
                     <div class="flex items-center justify-between mb-1">
                       <span class="font-semibold text-black">Body Format:</span>
                       <button onclick="copyText('Store #: <###> - <City, State>\nDate: <MM/DD/YYYY>\nReason for Escalation: <Detailed Reason>', 'Copied General Escalation body template')" class="copy-btn px-2.5 py-0.5 text-[11px] font-bold bg-[#00f584] hover:bg-[#00c96c] text-black rounded-md transition-colors cursor-pointer">Copy Template</button>
                     </div>
-                    <pre class="bg-black text-neutral-100 p-2.5 rounded-lg text-[11px] font-mono overflow-x-auto leading-relaxed border border-neutral-800">Store #: &lt;###&gt; - &lt;City, State&gt;
+                    <pre class="bg-[#1c222b] text-slate-100 p-2.5 rounded-lg text-[11px] font-mono overflow-x-auto leading-relaxed border border-[#333f4f]">Store #: &lt;###&gt; - &lt;City, State&gt;
 Date: &lt;MM/DD/YYYY&gt;
 Reason for Escalation: &lt;Detailed Reason&gt;</pre>
                   </div>
@@ -558,12 +549,12 @@ Reason for Escalation: &lt;Detailed Reason&gt;</pre>
           </div>
 
           <!-- Mandatory Escalation Criteria -->
-          <div class="rounded-xl border border-neutral-200 bg-neutral-50 p-5">
-            <h3 class="text-base font-bold text-black mb-3 flex items-center gap-2">
+          <div class="rounded-xl border border-slate-200 bg-[#f8fafc] p-5">
+            <h3 class="text-base font-bold text-[#14181f] mb-3 flex items-center gap-2">
               <span class="w-1.5 h-5 bg-red-600 rounded-full"></span>
               Mandatory Escalation Criteria
             </h3>
-            <ul class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-2 text-sm text-neutral-800">
+            <ul class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-2 text-sm text-slate-800">
               <li class="flex items-start gap-2.5">
                 <span class="w-1.5 h-1.5 rounded-full bg-red-600 mt-2 shrink-0"></span>
                 <span><strong>Amputation</strong></span>
@@ -661,109 +652,109 @@ Reason for Escalation: &lt;Detailed Reason&gt;</pre>
       <!-- ===================================================================== -->
       <!-- SECTION 3: CLAIM CLASSIFICATIONS & LINE-OF-BUSINESS RULES             -->
       <!-- ===================================================================== -->
-      <section id="section-3" class="scroll-mt-24 bg-white rounded-2xl border border-neutral-300 shadow-xs overflow-hidden">
-        <div class="bg-black px-6 py-4 flex items-center gap-3 border-b-2 border-[#00f584]">
+      <section id="section-3" class="scroll-mt-24 bg-white rounded-2xl border border-slate-300 shadow-xs overflow-hidden">
+        <div class="bg-[#1c222b] px-6 py-4 flex items-center gap-3 border-b-2 border-[#00f584]">
           <span class="w-8 h-8 rounded-lg bg-[#00f584] text-black font-extrabold text-sm flex items-center justify-center shadow-xs">3</span>
           <h2 class="text-lg sm:text-xl font-bold text-white">Claim Classifications &amp; Line-of-Business Rules</h2>
         </div>
 
         <div class="p-6 space-y-6">
           <!-- Claim Classification Table -->
-          <div class="overflow-x-auto rounded-xl border border-neutral-200">
-            <table class="min-w-full divide-y divide-neutral-200 text-sm">
-              <thead class="bg-black text-white">
+          <div class="overflow-x-auto rounded-xl border border-slate-200">
+            <table class="min-w-full divide-y divide-slate-200 text-sm">
+              <thead class="bg-[#1c222b] text-white">
                 <tr>
                   <th scope="col" class="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider text-[#00f584] w-1/4">Claim Classification</th>
                   <th scope="col" class="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider text-[#00f584] w-1/5">Sub-Types / Scenarios</th>
                   <th scope="col" class="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider text-[#00f584]">Operational Scope &amp; Rules</th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-neutral-200 bg-white">
-                <tr class="hover:bg-neutral-50">
-                  <td class="px-4 py-3.5 font-bold text-black align-top">Auto Liability (AL)</td>
-                  <td class="px-4 py-3.5 font-semibold text-neutral-700 align-top">Kroger Vehicles &amp; Trailers</td>
-                  <td class="px-4 py-3.5 text-neutral-800 leading-relaxed align-top">Incidents involving Kroger vehicles or attached trailers on roads/highways (car accidents, third-party damage). Kroger driver/vehicle = 1st party; other driver = 3rd party. If Kroger driver is injured, file a separate Workers' Comp claim AFTER completing the AL claim.</td>
+              <tbody class="divide-y divide-slate-200 bg-white">
+                <tr class="hover:bg-slate-50">
+                  <td class="px-4 py-3.5 font-bold text-[#14181f] align-top">Auto Liability (AL)</td>
+                  <td class="px-4 py-3.5 font-semibold text-slate-700 align-top">Kroger Vehicles &amp; Trailers</td>
+                  <td class="px-4 py-3.5 text-slate-800 leading-relaxed align-top">Incidents involving Kroger vehicles or attached trailers on roads/highways (car accidents, third-party damage). Kroger driver/vehicle = 1st party; other driver = 3rd party. If Kroger driver is injured, file a separate Workers' Comp claim AFTER completing the AL claim.</td>
                 </tr>
-                <tr class="hover:bg-neutral-50 bg-neutral-50/50">
-                  <td class="px-4 py-3.5 font-bold text-black align-top">General Liability (GL)</td>
-                  <td class="px-4 py-3.5 font-semibold text-neutral-700 align-top">Bodily Injury</td>
-                  <td class="px-4 py-3.5 text-neutral-800 leading-relaxed align-top">Injuries to CM, vendors, or anyone else on Kroger property (other than on-duty EE). If EE damages customer property OUTSIDE vehicle = GL. Customer vehicle damage claims are also filed as GL.</td>
+                <tr class="hover:bg-slate-50 bg-[#f8fafc]">
+                  <td class="px-4 py-3.5 font-bold text-[#14181f] align-top">General Liability (GL)</td>
+                  <td class="px-4 py-3.5 font-semibold text-slate-700 align-top">Bodily Injury</td>
+                  <td class="px-4 py-3.5 text-slate-800 leading-relaxed align-top">Injuries to CM, vendors, or anyone else on Kroger property (other than on-duty EE). If EE damages customer property OUTSIDE vehicle = GL. Customer vehicle damage claims are also filed as GL.</td>
                 </tr>
-                <tr class="hover:bg-neutral-50">
-                  <td class="px-4 py-3.5 font-bold text-black align-top">General Liability (GL)</td>
-                  <td class="px-4 py-3.5 font-semibold text-neutral-700 align-top">Pharmacy</td>
-                  <td class="px-4 py-3.5 text-neutral-800 leading-relaxed align-top">Incorrect medication dispensed, wrong directions, wrong strength, or adverse reactions to vaccines/injections.</td>
+                <tr class="hover:bg-slate-50">
+                  <td class="px-4 py-3.5 font-bold text-[#14181f] align-top">General Liability (GL)</td>
+                  <td class="px-4 py-3.5 font-semibold text-slate-700 align-top">Pharmacy</td>
+                  <td class="px-4 py-3.5 text-slate-800 leading-relaxed align-top">Incorrect medication dispensed, wrong directions, wrong strength, or adverse reactions to vaccines/injections.</td>
                 </tr>
-                <tr class="hover:bg-neutral-50 bg-neutral-50/50">
-                  <td class="px-4 py-3.5 font-bold text-black align-top">General Liability (GL)</td>
-                  <td class="px-4 py-3.5 font-semibold text-neutral-700 align-top">Product Liability</td>
-                  <td class="px-4 py-3.5 text-neutral-800 leading-relaxed align-top">Foodborne illnesses, foreign objects in products, carpet staining, or defective products/containers.</td>
+                <tr class="hover:bg-slate-50 bg-[#f8fafc]">
+                  <td class="px-4 py-3.5 font-bold text-[#14181f] align-top">General Liability (GL)</td>
+                  <td class="px-4 py-3.5 font-semibold text-slate-700 align-top">Product Liability</td>
+                  <td class="px-4 py-3.5 text-slate-800 leading-relaxed align-top">Foodborne illnesses, foreign objects in products, carpet staining, or defective products/containers.</td>
                 </tr>
-                <tr class="hover:bg-neutral-50">
-                  <td class="px-4 py-3.5 font-bold text-black align-top">General Liability (GL)</td>
-                  <td class="px-4 py-3.5 font-semibold text-neutral-700 align-top">Bascart (Grocery Cart)</td>
-                  <td class="px-4 py-3.5 text-neutral-800 leading-relaxed align-top"><strong>LOB: General - In Property.</strong> Vehicle hit by grocery cart. Collect: Cart type (cart only), make/model/damage, EE direct involvement/admission, wind factor, cart collection frequency, collection schedule availability, lot warning signs, and manager work email.</td>
+                <tr class="hover:bg-slate-50">
+                  <td class="px-4 py-3.5 font-bold text-[#14181f] align-top">General Liability (GL)</td>
+                  <td class="px-4 py-3.5 font-semibold text-slate-700 align-top">Bascart (Grocery Cart)</td>
+                  <td class="px-4 py-3.5 text-slate-800 leading-relaxed align-top"><strong>LOB: General - In Property.</strong> Vehicle hit by grocery cart. Collect: Cart type (cart only), make/model/damage, EE direct involvement/admission, wind factor, cart collection frequency, collection schedule availability, lot warning signs, and manager work email.</td>
                 </tr>
-                <tr class="hover:bg-neutral-50 bg-neutral-50/50">
-                  <td class="px-4 py-3.5 font-bold text-black align-top">General Liability (GL)</td>
-                  <td class="px-4 py-3.5 font-semibold text-neutral-700 align-top">Auto (Customer Vehicle)</td>
-                  <td class="px-4 py-3.5 text-neutral-800 leading-relaxed align-top">Vehicle damage NOT caused by bascarts (bad gas, gas spills, vehicle interior damage, spills in vehicle). Filed under GL.</td>
+                <tr class="hover:bg-slate-50 bg-[#f8fafc]">
+                  <td class="px-4 py-3.5 font-bold text-[#14181f] align-top">General Liability (GL)</td>
+                  <td class="px-4 py-3.5 font-semibold text-slate-700 align-top">Auto (Customer Vehicle)</td>
+                  <td class="px-4 py-3.5 text-slate-800 leading-relaxed align-top">Vehicle damage NOT caused by bascarts (bad gas, gas spills, vehicle interior damage, spills in vehicle). Filed under GL.</td>
                 </tr>
-                <tr class="hover:bg-neutral-50">
-                  <td class="px-4 py-3.5 font-bold text-black align-top">General Liability (GL)</td>
-                  <td class="px-4 py-3.5 font-semibold text-neutral-700 align-top">Property Damage</td>
-                  <td class="px-4 py-3.5 text-neutral-800 leading-relaxed align-top">Damage to customer personal property OTHER than vehicle (clothing, phone, glasses, shoes).</td>
+                <tr class="hover:bg-slate-50">
+                  <td class="px-4 py-3.5 font-bold text-[#14181f] align-top">General Liability (GL)</td>
+                  <td class="px-4 py-3.5 font-semibold text-slate-700 align-top">Property Damage</td>
+                  <td class="px-4 py-3.5 text-slate-800 leading-relaxed align-top">Damage to customer personal property OTHER than vehicle (clothing, phone, glasses, shoes).</td>
                 </tr>
-                <tr class="hover:bg-neutral-50 bg-neutral-50/50">
-                  <td class="px-4 py-3.5 font-bold text-black align-top">Property (PR)</td>
-                  <td class="px-4 py-3.5 font-semibold text-neutral-700 align-top">Kroger Property Damage</td>
-                  <td class="px-4 py-3.5 text-neutral-800 leading-relaxed align-top">Damage to Kroger property itself (gas pumps, building, parked/disconnected trailer). Do NOT confuse with customer property damage.</td>
+                <tr class="hover:bg-slate-50 bg-[#f8fafc]">
+                  <td class="px-4 py-3.5 font-bold text-[#14181f] align-top">Property (PR)</td>
+                  <td class="px-4 py-3.5 font-semibold text-slate-700 align-top">Kroger Property Damage</td>
+                  <td class="px-4 py-3.5 text-slate-800 leading-relaxed align-top">Damage to Kroger property itself (gas pumps, building, parked/disconnected trailer). Do NOT confuse with customer property damage.</td>
                 </tr>
-                <tr class="hover:bg-neutral-50">
-                  <td class="px-4 py-3.5 font-bold text-black align-top">Workers' Compensation (WC)</td>
-                  <td class="px-4 py-3.5 font-semibold text-neutral-700 align-top">On-the-Clock EE</td>
-                  <td class="px-4 py-3.5 text-neutral-800 leading-relaxed align-top">On-the-clock employee injury or injury occurring within 15 minutes of clocking in/out. WC claims can only be listed under ONE body part for the target code.</td>
+                <tr class="hover:bg-slate-50">
+                  <td class="px-4 py-3.5 font-bold text-[#14181f] align-top">Workers' Compensation (WC)</td>
+                  <td class="px-4 py-3.5 font-semibold text-slate-700 align-top">On-the-Clock EE</td>
+                  <td class="px-4 py-3.5 text-slate-800 leading-relaxed align-top">On-the-clock employee injury or injury occurring within 15 minutes of clocking in/out. WC claims can only be listed under ONE body part for the target code.</td>
                 </tr>
               </tbody>
             </table>
           </div>
 
           <!-- Detailed Auto Claims (AL) Protocol -->
-          <div class="rounded-xl border border-neutral-200 bg-neutral-50 p-5">
-            <h3 class="text-base font-bold text-black mb-3 flex items-center gap-2">
+          <div class="rounded-xl border border-slate-200 bg-[#f8fafc] p-5">
+            <h3 class="text-base font-bold text-[#14181f] mb-3 flex items-center gap-2">
               <span class="w-1.5 h-5 bg-[#00f584] rounded-full"></span>
               Detailed Auto Claims (AL) Protocol
             </h3>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm text-neutral-800">
-              <div class="p-3.5 bg-white rounded-xl border border-neutral-200">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm text-slate-800">
+              <div class="p-3.5 bg-white rounded-xl border border-slate-200">
                 <span class="font-bold text-black block mb-1">Initial Screening Question:</span>
                 When a store reports vehicle damage, ask immediately: <em>'Is it for a customer's vehicle or a Kroger vehicle?'</em> (Customer vehicle = GL; Company vehicle = AL-Auto Liability).
               </div>
-              <div class="p-3.5 bg-white rounded-xl border border-neutral-200">
+              <div class="p-3.5 bg-white rounded-xl border border-slate-200">
                 <span class="font-bold text-black block mb-1">Loss Location Setting:</span>
                 Set the loss location as the home store/facility to which the driver is assigned.
               </div>
-              <div class="p-3.5 bg-white rounded-xl border border-neutral-200">
+              <div class="p-3.5 bg-white rounded-xl border border-slate-200">
                 <span class="font-bold text-black block mb-1">First Party Vehicle/Driver:</span>
                 Refers to the Kroger driver and vehicle (the insured party). List all passengers present in the Kroger vehicle.
               </div>
-              <div class="p-3.5 bg-white rounded-xl border border-neutral-200">
+              <div class="p-3.5 bg-white rounded-xl border border-slate-200">
                 <span class="font-bold text-black block mb-1">Injured Kroger Driver Protocol:</span>
                 If the Kroger driver is injured, complete the AL-Auto Liability claim first, then enter a separate Workers' Compensation (WC) claim. AL handles liability; WC handles medical treatment.
               </div>
-              <div class="p-3.5 bg-white rounded-xl border border-neutral-200">
+              <div class="p-3.5 bg-white rounded-xl border border-slate-200">
                 <span class="font-bold text-black block mb-1">Third Party Vehicle/Driver:</span>
                 Refers to other vehicles/drivers involved. Use the 'New' button if more than two vehicles are involved. List all passengers in third-party vehicles. <strong>Do NOT file a separate GL-Bodily Injury claim for third-party injuries</strong>; handle all injuries under the AL claim.
               </div>
-              <div class="p-3.5 bg-white rounded-xl border border-neutral-200">
+              <div class="p-3.5 bg-white rounded-xl border border-slate-200">
                 <span class="font-bold text-black block mb-1">Non-Vehicle Property Damage:</span>
                 If property other than a vehicle was damaged (walls, fences, phones), obtain owner details and enter under Property Damage.
               </div>
-              <div class="p-3.5 bg-white rounded-xl border border-neutral-200">
+              <div class="p-3.5 bg-white rounded-xl border border-slate-200">
                 <span class="font-bold text-black block mb-1">Coding Constraints:</span>
                 Auto claims do NOT have property damage codes—only injury codes exist. Code for actual injuries sustained, or select 'No Physical Injury'.
               </div>
-              <div class="p-3.5 bg-white rounded-xl border border-neutral-200">
+              <div class="p-3.5 bg-white rounded-xl border border-slate-200">
                 <span class="font-bold text-black block mb-1">Witness Statements &amp; Documentation:</span>
                 Include witness details if statements were completed. In Comments/Remarks, record police report numbers, third-party insurance details, and pre/post-incident events.
               </div>
@@ -788,60 +779,60 @@ Reason for Escalation: &lt;Detailed Reason&gt;</pre>
       <!-- ===================================================================== -->
       <!-- SECTION 4: CLAIM CODING MATRIX & QUESTIONABLE CLAIM RULES             -->
       <!-- ===================================================================== -->
-      <section id="section-4" class="scroll-mt-24 bg-white rounded-2xl border border-neutral-300 shadow-xs overflow-hidden">
-        <div class="bg-black px-6 py-4 flex items-center gap-3 border-b-2 border-[#00f584]">
+      <section id="section-4" class="scroll-mt-24 bg-white rounded-2xl border border-slate-300 shadow-xs overflow-hidden">
+        <div class="bg-[#1c222b] px-6 py-4 flex items-center gap-3 border-b-2 border-[#00f584]">
           <span class="w-8 h-8 rounded-lg bg-[#00f584] text-black font-extrabold text-sm flex items-center justify-center shadow-xs">4</span>
           <h2 class="text-lg sm:text-xl font-bold text-white">Claim Coding Matrix &amp; Questionable Claim Rules</h2>
         </div>
 
         <div class="p-6 space-y-6">
           <!-- Coding Matrix Table -->
-          <div class="overflow-x-auto rounded-xl border border-neutral-200">
-            <table class="min-w-full divide-y divide-neutral-200 text-sm">
-              <thead class="bg-black text-white">
+          <div class="overflow-x-auto rounded-xl border border-slate-200">
+            <table class="min-w-full divide-y divide-slate-200 text-sm">
+              <thead class="bg-[#1c222b] text-white">
                 <tr>
                   <th scope="col" class="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider text-[#00f584] w-1/5">Code Field</th>
                   <th scope="col" class="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider text-[#00f584] w-2/5">Kroger Logic</th>
                   <th scope="col" class="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider text-[#00f584] w-2/5">Harris Teeter Logic</th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-neutral-200 bg-white">
-                <tr class="hover:bg-neutral-50">
-                  <td class="px-4 py-3.5 font-bold text-black">Source Code</td>
-                  <td class="px-4 py-3.5 text-neutral-800">Object or thing causing incident (Building, Furniture, Liquid, etc.)</td>
-                  <td class="px-4 py-3.5 text-neutral-800">Action that took place (Slip &amp; Fall, Cut, Struck by object, etc.)</td>
+              <tbody class="divide-y divide-slate-200 bg-white">
+                <tr class="hover:bg-slate-50">
+                  <td class="px-4 py-3.5 font-bold text-[#14181f]">Source Code</td>
+                  <td class="px-4 py-3.5 text-slate-800">Object or thing causing incident (Building, Furniture, Liquid, etc.)</td>
+                  <td class="px-4 py-3.5 text-slate-800">Action that took place (Slip &amp; Fall, Cut, Struck by object, etc.)</td>
                 </tr>
-                <tr class="hover:bg-neutral-50 bg-neutral-50/50">
-                  <td class="px-4 py-3.5 font-bold text-black">Cause</td>
-                  <td class="px-4 py-3.5 text-neutral-800">Result of what Source Code did (Slip &amp; fall, struck by object, etc.)</td>
-                  <td class="px-4 py-3.5 text-neutral-800">Result of what Source Code did</td>
+                <tr class="hover:bg-slate-50 bg-[#f8fafc]">
+                  <td class="px-4 py-3.5 font-bold text-[#14181f]">Cause</td>
+                  <td class="px-4 py-3.5 text-slate-800">Result of what Source Code did (Slip &amp; fall, struck by object, etc.)</td>
+                  <td class="px-4 py-3.5 text-slate-800">Result of what Source Code did</td>
                 </tr>
-                <tr class="hover:bg-neutral-50">
-                  <td class="px-4 py-3.5 font-bold text-black">Nature</td>
-                  <td class="px-4 py-3.5 text-neutral-800">Broad description of injury (Laceration, burn, strain, etc.)</td>
-                  <td class="px-4 py-3.5 text-neutral-800">Broad description of injury (Laceration, burn, strain, etc.)</td>
+                <tr class="hover:bg-slate-50">
+                  <td class="px-4 py-3.5 font-bold text-[#14181f]">Nature</td>
+                  <td class="px-4 py-3.5 text-slate-800">Broad description of injury (Laceration, burn, strain, etc.)</td>
+                  <td class="px-4 py-3.5 text-slate-800">Broad description of injury (Laceration, burn, strain, etc.)</td>
                 </tr>
-                <tr class="hover:bg-neutral-50 bg-neutral-50/50">
-                  <td class="px-4 py-3.5 font-bold text-black">Body Part</td>
-                  <td class="px-4 py-3.5 text-neutral-800">Specific anatomical body part injured (WC claims limited to 1 body part for target code)</td>
-                  <td class="px-4 py-3.5 text-neutral-800">Specific anatomical body part injured</td>
+                <tr class="hover:bg-slate-50 bg-[#f8fafc]">
+                  <td class="px-4 py-3.5 font-bold text-[#14181f]">Body Part</td>
+                  <td class="px-4 py-3.5 text-slate-800">Specific anatomical body part injured (WC claims limited to 1 body part for target code)</td>
+                  <td class="px-4 py-3.5 text-slate-800">Specific anatomical body part injured</td>
                 </tr>
               </tbody>
             </table>
           </div>
 
           <!-- Questionable Claims Handling Protocol -->
-          <div class="rounded-xl border border-neutral-200 bg-neutral-50 p-5">
-            <h3 class="text-base font-bold text-black mb-3 flex items-center gap-2">
+          <div class="rounded-xl border border-slate-200 bg-[#f8fafc] p-5">
+            <h3 class="text-base font-bold text-[#14181f] mb-3 flex items-center gap-2">
               <span class="w-1.5 h-5 bg-amber-500 rounded-full"></span>
               Questionable Claims Handling Protocol
             </h3>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-neutral-800">
-              <div class="p-4 bg-white rounded-xl border border-neutral-200">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-slate-800">
+              <div class="p-4 bg-white rounded-xl border border-slate-200">
                 <h4 class="font-bold text-black mb-1.5">Mandatory Comments Documentation</h4>
                 <p class="leading-relaxed">Whenever marking a claim as questionable, you <strong>MUST</strong> detail the caller's specific reasoning in the comments section. This prepares examiners prior to contacting the claimant.</p>
               </div>
-              <div class="p-4 bg-white rounded-xl border border-neutral-200">
+              <div class="p-4 bg-white rounded-xl border border-slate-200">
                 <h4 class="font-bold text-black mb-1.5">Bascart Validity Checks</h4>
                 <p class="leading-relaxed">Managers may question bascart claims if vehicle damage height does not align with cart height. Detail these specific discrepancies in comments.</p>
               </div>
@@ -857,52 +848,52 @@ Reason for Escalation: &lt;Detailed Reason&gt;</pre>
       <!-- ===================================================================== -->
       <!-- SECTION 5: LAWYERS & LETTER OF REPRESENTATION (LOR) PROTOCOLS         -->
       <!-- ===================================================================== -->
-      <section id="section-5" class="scroll-mt-24 bg-white rounded-2xl border border-neutral-300 shadow-xs overflow-hidden">
-        <div class="bg-black px-6 py-4 flex items-center gap-3 border-b-2 border-[#00f584]">
+      <section id="section-5" class="scroll-mt-24 bg-white rounded-2xl border border-slate-300 shadow-xs overflow-hidden">
+        <div class="bg-[#1c222b] px-6 py-4 flex items-center gap-3 border-b-2 border-[#00f584]">
           <span class="w-8 h-8 rounded-lg bg-[#00f584] text-black font-extrabold text-sm flex items-center justify-center shadow-xs">5</span>
           <h2 class="text-lg sm:text-xl font-bold text-white">Lawyers &amp; Letter of Representation (LOR) Protocols</h2>
         </div>
 
         <div class="p-6 space-y-5">
-          <p class="text-sm font-medium text-neutral-800">
+          <p class="text-sm font-medium text-slate-800">
             When an attorney or legal office calls regarding a claim, execute the following workflow step-by-step:
           </p>
 
           <div class="space-y-3">
-            <div class="p-4 rounded-xl border border-neutral-200 bg-neutral-50 flex items-start gap-3.5">
-              <span class="px-2.5 py-1 rounded-lg bg-black text-[#00f584] text-xs font-bold shrink-0">Step 1</span>
-              <div class="text-sm text-neutral-800">
+            <div class="p-4 rounded-xl border border-slate-200 bg-[#f8fafc] flex items-start gap-3.5">
+              <span class="px-2.5 py-1 rounded-lg bg-[#1c222b] text-[#00f584] text-xs font-bold shrink-0">Step 1</span>
+              <div class="text-sm text-slate-800">
                 <strong class="text-black">[Collect Attorney Info]:</strong> Ask for Name, Law Office Name, Office Address, and Office Phone Number.
               </div>
             </div>
 
-            <div class="p-4 rounded-xl border border-neutral-200 bg-neutral-50 flex items-start gap-3.5">
-              <span class="px-2.5 py-1 rounded-lg bg-black text-[#00f584] text-xs font-bold shrink-0">Step 2</span>
-              <div class="text-sm text-neutral-800">
+            <div class="p-4 rounded-xl border border-slate-200 bg-[#f8fafc] flex items-start gap-3.5">
+              <span class="px-2.5 py-1 rounded-lg bg-[#1c222b] text-[#00f584] text-xs font-bold shrink-0">Step 2</span>
+              <div class="text-sm text-slate-800">
                 <strong class="text-black">[Collect Claimant Info]:</strong> Ask for Claimant Name and Claimant Phone Number.
               </div>
             </div>
 
-            <div class="p-4 rounded-xl border border-neutral-200 bg-neutral-50 flex items-start gap-3.5">
-              <span class="px-2.5 py-1 rounded-lg bg-black text-[#00f584] text-xs font-bold shrink-0">Step 3</span>
-              <div class="text-sm text-neutral-800">
+            <div class="p-4 rounded-xl border border-slate-200 bg-[#f8fafc] flex items-start gap-3.5">
+              <span class="px-2.5 py-1 rounded-lg bg-[#1c222b] text-[#00f584] text-xs font-bold shrink-0">Step 3</span>
+              <div class="text-sm text-slate-800">
                 <strong class="text-black">[Identify Request]:</strong> Ask the caller specifically what information or assistance they need.
               </div>
             </div>
 
-            <div class="p-4 rounded-xl border border-neutral-200 bg-neutral-50 flex items-start gap-3.5">
-              <span class="px-2.5 py-1 rounded-lg bg-black text-[#00f584] text-xs font-bold shrink-0">Step 4</span>
-              <div class="text-sm text-neutral-800 space-y-3 flex-1">
+            <div class="p-4 rounded-xl border border-slate-200 bg-[#f8fafc] flex items-start gap-3.5">
+              <span class="px-2.5 py-1 rounded-lg bg-[#1c222b] text-[#00f584] text-xs font-bold shrink-0">Step 4</span>
+              <div class="text-sm text-slate-800 space-y-3 flex-1">
                 <div><strong class="text-black">[Lookup Claim &amp; Determine Pathway]:</strong></div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-3">
                   <!-- Pathway 1 -->
-                  <div class="p-3.5 rounded-xl bg-white border border-neutral-200 space-y-2">
-                    <div class="text-xs font-extrabold uppercase tracking-wider text-black bg-[#00f584]/30 inline-block px-2 py-0.5 rounded">If Examiner Assigned</div>
-                    <p class="text-xs text-neutral-800 leading-relaxed">
+                  <div class="p-3.5 rounded-xl bg-white border border-slate-200 space-y-2">
+                    <div class="text-xs font-extrabold uppercase tracking-wider text-black bg-[#00f584]/35 inline-block px-2 py-0.5 rounded">If Examiner Assigned</div>
+                    <p class="text-xs text-slate-800 leading-relaxed">
                       Give caller examiner's First Name &amp; Direct Phone Number. Message examiner:
                     </p>
-                    <div class="p-2.5 bg-black text-neutral-100 rounded-lg text-xs font-mono leading-relaxed border border-neutral-800">
+                    <div class="p-2.5 bg-[#1c222b] text-slate-100 rounded-lg text-xs font-mono leading-relaxed border border-[#333f4f]">
                       'Hey &lt;NAME&gt;, I have &lt;CallerName&gt; from &lt;OfficeName&gt; on the phone looking for &lt;ReasonForCall&gt;. Case #: &lt;Claim#&gt;. Please give them a call when possible. Thanks!'
                     </div>
                     <button onclick="copyText('Hey <NAME>, I have <CallerName> from <OfficeName> on the phone looking for <ReasonForCall>. Case #: <Claim#>. Please give them a call when possible. Thanks!', 'Copied examiner message template')" class="copy-btn w-full py-1.5 text-xs font-bold bg-[#00f584] hover:bg-[#00c96c] text-black rounded-lg transition-colors cursor-pointer">
@@ -911,17 +902,17 @@ Reason for Escalation: &lt;Detailed Reason&gt;</pre>
                   </div>
 
                   <!-- Pathway 2 -->
-                  <div class="p-3.5 rounded-xl bg-white border border-neutral-200 space-y-2">
+                  <div class="p-3.5 rounded-xl bg-white border border-slate-200 space-y-2">
                     <div class="text-xs font-extrabold uppercase tracking-wider text-amber-800 bg-amber-100 inline-block px-2 py-0.5 rounded">If NO Examiner Assigned</div>
-                    <p class="text-xs text-neutral-800 leading-relaxed">
+                    <p class="text-xs text-slate-800 leading-relaxed">
                       Inform caller no examiner is assigned yet, but they will reach out once assigned. Input <strong>ALL caller/law office information into the ALERT box</strong>.
                     </p>
                   </div>
 
                   <!-- Pathway 3 -->
-                  <div class="p-3.5 rounded-xl bg-white border border-neutral-200 space-y-2">
-                    <div class="text-xs font-extrabold uppercase tracking-wider text-white bg-black inline-block px-2 py-0.5 rounded">If NO Claim Available/Made</div>
-                    <p class="text-xs text-neutral-800 leading-relaxed">
+                  <div class="p-3.5 rounded-xl bg-white border border-slate-200 space-y-2">
+                    <div class="text-xs font-extrabold uppercase tracking-wider text-[#00f584] bg-[#1c222b] inline-block px-2 py-0.5 rounded">If NO Claim Available/Made</div>
+                    <p class="text-xs text-slate-800 leading-relaxed">
                       Request attorney send a Letter of Representation (LOR) to <strong>KrogerClaimMail@sedgwick.com</strong> or fax to <strong>1-877-498-8441</strong>.
                     </p>
                     <div class="flex flex-wrap gap-1.5 pt-1">
@@ -933,16 +924,16 @@ Reason for Escalation: &lt;Detailed Reason&gt;</pre>
               </div>
             </div>
 
-            <div class="p-4 rounded-xl border border-neutral-200 bg-neutral-50 flex items-start gap-3.5">
-              <span class="px-2.5 py-1 rounded-lg bg-black text-[#00f584] text-xs font-bold shrink-0">Step 5</span>
-              <div class="text-sm text-neutral-800">
+            <div class="p-4 rounded-xl border border-slate-200 bg-[#f8fafc] flex items-start gap-3.5">
+              <span class="px-2.5 py-1 rounded-lg bg-[#1c222b] text-[#00f584] text-xs font-bold shrink-0">Step 5</span>
+              <div class="text-sm text-slate-800">
                 <strong class="text-black">[Set Expectations]:</strong> Inform caller you sent a message to assigned examiner and they should reach out within the next few days.
               </div>
             </div>
 
-            <div class="p-4 rounded-xl border border-neutral-200 bg-neutral-50 flex items-start gap-3.5">
-              <span class="px-2.5 py-1 rounded-lg bg-black text-[#00f584] text-xs font-bold shrink-0">Step 6</span>
-              <div class="text-sm text-neutral-800">
+            <div class="p-4 rounded-xl border border-slate-200 bg-[#f8fafc] flex items-start gap-3.5">
+              <span class="px-2.5 py-1 rounded-lg bg-[#1c222b] text-[#00f584] text-xs font-bold shrink-0">Step 6</span>
+              <div class="text-sm text-slate-800">
                 <strong class="text-black">[Wrap Up]:</strong> Ask if the caller needs anything else before concluding call.
               </div>
             </div>
@@ -953,8 +944,8 @@ Reason for Escalation: &lt;Detailed Reason&gt;</pre>
       <!-- ===================================================================== -->
       <!-- SECTION 6: PHARMACY CLAIMS HANDLING PROCEDURES                        -->
       <!-- ===================================================================== -->
-      <section id="section-6" class="scroll-mt-24 bg-white rounded-2xl border border-neutral-300 shadow-xs overflow-hidden">
-        <div class="bg-black px-6 py-4 flex items-center gap-3 border-b-2 border-[#00f584]">
+      <section id="section-6" class="scroll-mt-24 bg-white rounded-2xl border border-slate-300 shadow-xs overflow-hidden">
+        <div class="bg-[#1c222b] px-6 py-4 flex items-center gap-3 border-b-2 border-[#00f584]">
           <span class="w-8 h-8 rounded-lg bg-[#00f584] text-black font-extrabold text-sm flex items-center justify-center shadow-xs">6</span>
           <h2 class="text-lg sm:text-xl font-bold text-white">Pharmacy Claims Handling Procedures</h2>
         </div>
@@ -968,23 +959,23 @@ Reason for Escalation: &lt;Detailed Reason&gt;</pre>
             </p>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-neutral-800">
-            <div class="p-4 rounded-xl border border-neutral-200 bg-neutral-50">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-slate-800">
+            <div class="p-4 rounded-xl border border-slate-200 bg-[#f8fafc]">
               <h4 class="font-bold text-black mb-1.5">Pre-Call Verification</h4>
               <p class="leading-relaxed">Check claim notes first to see if the incident was resolved at the store level.</p>
             </div>
 
-            <div class="p-4 rounded-xl border border-neutral-200 bg-neutral-50">
+            <div class="p-4 rounded-xl border border-slate-200 bg-[#f8fafc]">
               <h4 class="font-bold text-black mb-1.5">If Store-Resolved</h4>
               <p class="leading-relaxed">Copy lines from <em>'What type of claim is this?'</em> down to <em>'Amount of the store settlement'</em>. Create a <strong>CN note &amp; CM note</strong>, paste those lines into both notes, and save.</p>
             </div>
 
-            <div class="p-4 rounded-xl border border-neutral-200 bg-neutral-50">
+            <div class="p-4 rounded-xl border border-slate-200 bg-[#f8fafc]">
               <h4 class="font-bold text-black mb-1.5">Resolution Definition</h4>
               <p class="leading-relaxed">A pharmacy claim is <strong>NOT considered resolved</strong> until correct medication is picked up <strong>OR</strong> the CM and pharmacy agree that incident is resolved.</p>
             </div>
 
-            <div class="p-4 rounded-xl border border-neutral-200 bg-neutral-50">
+            <div class="p-4 rounded-xl border border-slate-200 bg-[#f8fafc]">
               <h4 class="font-bold text-black mb-1.5">Pending Medication Actions</h4>
               <p class="leading-relaxed">If CM has not picked up new medication, call pharmacy, inquire about status, and document an updated claim status in a <strong>CN &amp; CM note</strong>.</p>
             </div>
@@ -995,8 +986,8 @@ Reason for Escalation: &lt;Detailed Reason&gt;</pre>
       <!-- ===================================================================== -->
       <!-- SECTION 7: SMART MAIL SYSTEM & GIFT CARD PROCESSING PROTOCOLS         -->
       <!-- ===================================================================== -->
-      <section id="section-7" class="scroll-mt-24 bg-white rounded-2xl border border-neutral-300 shadow-xs overflow-hidden">
-        <div class="bg-black px-6 py-4 flex items-center gap-3 border-b-2 border-[#00f584]">
+      <section id="section-7" class="scroll-mt-24 bg-white rounded-2xl border border-slate-300 shadow-xs overflow-hidden">
+        <div class="bg-[#1c222b] px-6 py-4 flex items-center gap-3 border-b-2 border-[#00f584]">
           <span class="w-8 h-8 rounded-lg bg-[#00f584] text-black font-extrabold text-sm flex items-center justify-center shadow-xs">7</span>
           <h2 class="text-lg sm:text-xl font-bold text-white">SMART Mail System &amp; Gift Card Processing Protocols</h2>
         </div>
@@ -1004,11 +995,11 @@ Reason for Escalation: &lt;Detailed Reason&gt;</pre>
         <div class="p-6 space-y-6">
           <!-- SMART Mail 10-Step Workflow & Form Codes -->
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <div class="lg:col-span-2 rounded-xl border border-neutral-200 bg-neutral-50 p-5">
-              <h3 class="text-base font-bold text-black mb-3">
+            <div class="lg:col-span-2 rounded-xl border border-slate-200 bg-[#f8fafc] p-5">
+              <h3 class="text-base font-bold text-[#14181f] mb-3">
                 The SMART Mail System dispatches contact letters, gift card forms, and USPS mailings:
               </h3>
-              <ol class="space-y-2 text-sm text-neutral-800 list-decimal list-inside">
+              <ol class="space-y-2 text-sm text-slate-800 list-decimal list-inside">
                 <li>Open target claim inside <strong>JURIS</strong> software.</li>
                 <li>Click the <strong>SMART</strong> button in top bar of claim window.</li>
                 <li>Click <strong>'Add'</strong> button at top of the new window.</li>
@@ -1023,35 +1014,35 @@ Reason for Escalation: &lt;Detailed Reason&gt;</pre>
             </div>
 
             <!-- Standard Form Template Codes Reference Card -->
-            <div class="rounded-xl border border-black bg-neutral-950 text-white p-5 flex flex-col justify-between">
+            <div class="rounded-xl border border-[#333f4f] bg-[#1c222b] text-white p-5 flex flex-col justify-between">
               <div>
                 <h4 class="text-xs font-extrabold uppercase tracking-wider text-[#00f584] mb-3">Standard Form Template Codes</h4>
                 <div class="space-y-2.5">
-                  <div class="p-2.5 bg-neutral-900 rounded-lg border border-neutral-800 flex items-center justify-between gap-2">
+                  <div class="p-2.5 bg-[#262f3b] rounded-lg border border-[#333f4f] flex items-center justify-between gap-2">
                     <div>
                       <span class="font-mono font-bold text-sm text-[#00f584]">330112</span>
-                      <div class="text-xs text-neutral-300">Kroger English Contact Letter</div>
+                      <div class="text-xs text-slate-300">Kroger English Contact Letter</div>
                     </div>
                     <button onclick="copyText('330112', 'Copied Form Code 330112')" class="copy-btn px-2.5 py-1 text-[11px] font-bold bg-[#00f584] hover:bg-[#00c96c] text-black rounded cursor-pointer">Copy</button>
                   </div>
-                  <div class="p-2.5 bg-neutral-900 rounded-lg border border-neutral-800 flex items-center justify-between gap-2">
+                  <div class="p-2.5 bg-[#262f3b] rounded-lg border border-[#333f4f] flex items-center justify-between gap-2">
                     <div>
                       <span class="font-mono font-bold text-sm text-[#00f584]">330136</span>
-                      <div class="text-xs text-neutral-300">Kroger Spanish Contact Letter</div>
+                      <div class="text-xs text-slate-300">Kroger Spanish Contact Letter</div>
                     </div>
                     <button onclick="copyText('330136', 'Copied Form Code 330136')" class="copy-btn px-2.5 py-1 text-[11px] font-bold bg-[#00f584] hover:bg-[#00c96c] text-black rounded cursor-pointer">Copy</button>
                   </div>
-                  <div class="p-2.5 bg-neutral-900 rounded-lg border border-neutral-800 flex items-center justify-between gap-2">
+                  <div class="p-2.5 bg-[#262f3b] rounded-lg border border-[#333f4f] flex items-center justify-between gap-2">
                     <div>
                       <span class="font-mono font-bold text-sm text-[#00f584]">331938</span>
-                      <div class="text-xs text-neutral-300">Harris Teeter Contact Letter</div>
+                      <div class="text-xs text-slate-300">Harris Teeter Contact Letter</div>
                     </div>
                     <button onclick="copyText('331938', 'Copied Form Code 331938')" class="copy-btn px-2.5 py-1 text-[11px] font-bold bg-[#00f584] hover:bg-[#00c96c] text-black rounded cursor-pointer">Copy</button>
                   </div>
-                  <div class="p-2.5 bg-neutral-900 rounded-lg border border-neutral-800 flex items-center justify-between gap-2">
+                  <div class="p-2.5 bg-[#262f3b] rounded-lg border border-[#333f4f] flex items-center justify-between gap-2">
                     <div>
                       <span class="font-mono font-bold text-sm text-[#00f584]">332907</span>
-                      <div class="text-xs text-neutral-300">Gift Card Form</div>
+                      <div class="text-xs text-slate-300">Gift Card Form</div>
                     </div>
                     <button onclick="copyText('332907', 'Copied Form Code 332907')" class="copy-btn px-2.5 py-1 text-[11px] font-bold bg-[#00f584] hover:bg-[#00c96c] text-black rounded cursor-pointer">Copy</button>
                   </div>
@@ -1061,8 +1052,8 @@ Reason for Escalation: &lt;Detailed Reason&gt;</pre>
           </div>
 
           <!-- Gift Card Issuance, Address Verification & Diary Workflow -->
-          <div class="rounded-xl border border-neutral-200 p-5 space-y-4">
-            <h3 class="text-base font-bold text-black flex items-center gap-2">
+          <div class="rounded-xl border border-slate-200 p-5 space-y-4">
+            <h3 class="text-base font-bold text-[#14181f] flex items-center gap-2">
               <span class="w-1.5 h-5 bg-[#00f584] rounded-full"></span>
               Gift Card Issuance, Address Verification &amp; Diary Workflow
             </h3>
@@ -1071,27 +1062,27 @@ Reason for Escalation: &lt;Detailed Reason&gt;</pre>
               <strong>Address Re-Verification Mandate:</strong> EVERY TIME a gift card is offered and accepted, verify the customer's full name and complete mailing address before submitting. This prevents returned/delayed mail and duplicate customer calls.
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-neutral-800">
-              <div class="p-4 rounded-xl bg-neutral-50 border border-neutral-200">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-slate-800">
+              <div class="p-4 rounded-xl bg-[#f8fafc] border border-slate-200">
                 <h4 class="font-bold text-black mb-1">SMART File Processing (Template 332907)</h4>
                 <p>Add Template <strong>332907</strong> &rarr; Search &rarr; Green Down Arrow &rarr; Check Mark &rarr; Merge &rarr; OK &rarr; Update.</p>
               </div>
 
-              <div class="p-4 rounded-xl bg-neutral-50 border border-neutral-200">
+              <div class="p-4 rounded-xl bg-[#f8fafc] border border-slate-200">
                 <h4 class="font-bold text-black mb-1">Word Form Completion &amp; Share</h4>
                 <p>Open Word document &rarr; Enter gift card amount offered &rarr; Review letter for accuracy &rarr; File &rarr; Share &rarr; Send as Word Document &rarr; Address Email to <strong>'GL'</strong> &rarr; CC <strong>'ACS SIR INTAKE'</strong> &rarr; Subject: <strong>'GIFT CARD REQUEST AND AMOUNT'</strong> &rarr; Send &amp; Exit Word.</p>
               </div>
 
-              <div class="p-4 rounded-xl bg-neutral-50 border border-neutral-200">
+              <div class="p-4 rounded-xl bg-[#f8fafc] border border-slate-200">
                 <h4 class="font-bold text-black mb-1.5">MCF Video Coding Rule (Misc. Fields 085 / 144)</h4>
                 <p class="mb-2">Complete MCF coding <strong>BEFORE</strong> setting diary entry:</p>
-                <ul class="list-disc list-inside space-y-1 text-xs text-neutral-700">
+                <ul class="list-disc list-inside space-y-1 text-xs text-slate-700">
                   <li><strong>MCF 085 (Video Captured/Sent):</strong> Fill if C1 note states video was captured or bulk footage was sent. Enter note date.</li>
                   <li><strong>MCF 144 (No Video / Gift Card):</strong> Fill if C1 note states video was NOT captured, video expired, video not needed, insufficient info, OR gift card given without video request. Input amount/details.</li>
                 </ul>
               </div>
 
-              <div class="p-4 rounded-xl bg-neutral-50 border border-neutral-200">
+              <div class="p-4 rounded-xl bg-[#f8fafc] border border-slate-200">
                 <h4 class="font-bold text-black mb-1">JURIS Diary Assignment</h4>
                 <p>Go to Diary in JURIS &rarr; Click New (if diary was set day prior, delete old entry) &rarr; Set Date for <strong>NEXT DAY</strong> &rarr; Clear your name from Examiner field and enter <strong>Lawanda Foston</strong> &rarr; Set Type to <strong>'SE'</strong> &rarr; Set Text to <strong>'GIFT CARD'</strong> &rarr; Save &amp; Exit.</p>
               </div>
@@ -1103,24 +1094,24 @@ Reason for Escalation: &lt;Detailed Reason&gt;</pre>
       <!-- ===================================================================== -->
       <!-- SECTION 8: WORKERS' COMPENSATION TRIAGE PROTOCOLS                     -->
       <!-- ===================================================================== -->
-      <section id="section-8" class="scroll-mt-24 bg-white rounded-2xl border border-neutral-300 shadow-xs overflow-hidden">
-        <div class="bg-black px-6 py-4 flex items-center gap-3 border-b-2 border-[#00f584]">
+      <section id="section-8" class="scroll-mt-24 bg-white rounded-2xl border border-slate-300 shadow-xs overflow-hidden">
+        <div class="bg-[#1c222b] px-6 py-4 flex items-center gap-3 border-b-2 border-[#00f584]">
           <span class="w-8 h-8 rounded-lg bg-[#00f584] text-black font-extrabold text-sm flex items-center justify-center shadow-xs">8</span>
           <h2 class="text-lg sm:text-xl font-bold text-white">Workers' Compensation Triage Protocols</h2>
         </div>
 
         <div class="p-6 space-y-6">
-          <div class="p-4 rounded-xl bg-[#00f584]/15 border border-[#00f584] text-sm text-black">
+          <div class="p-4 rounded-xl bg-[#00f584]/15 border border-[#00f584] text-sm text-[#14181f]">
             <strong>Eligibility Criteria:</strong> If EE has <strong>NOT</strong> sought medical attention yet, employee can be transferred to OneTeam nurse after claim is entered and before call ends.
           </div>
 
           <!-- Brand Mandate Differences -->
           <div>
-            <h3 class="text-sm font-bold uppercase tracking-wider text-neutral-700 mb-2.5">Brand Mandate Differences</h3>
+            <h3 class="text-sm font-bold uppercase tracking-wider text-slate-700 mb-2.5">Brand Mandate Differences</h3>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div class="p-4 rounded-xl border border-neutral-300 bg-white">
-                <span class="inline-block px-2.5 py-0.5 text-xs font-bold bg-black text-[#00f584] rounded mb-1.5">Kroger (Optional)</span>
-                <p class="text-sm text-neutral-800">Ask: <em>'Would the employee like to speak to a triage nurse at the end of the call?'</em></p>
+              <div class="p-4 rounded-xl border border-slate-300 bg-white">
+                <span class="inline-block px-2.5 py-0.5 text-xs font-bold bg-[#1c222b] text-[#00f584] rounded mb-1.5">Kroger (Optional)</span>
+                <p class="text-sm text-slate-800">Ask: <em>'Would the employee like to speak to a triage nurse at the end of the call?'</em></p>
               </div>
               <div class="p-4 rounded-xl border border-amber-300 bg-amber-50/70">
                 <span class="inline-block px-2.5 py-0.5 text-xs font-bold bg-amber-300 text-amber-950 rounded mb-1.5">Harris Teeter (REQUIRED)</span>
@@ -1130,56 +1121,56 @@ Reason for Escalation: &lt;Detailed Reason&gt;</pre>
           </div>
 
           <!-- Genesys Agent Workspace Transfer Procedure -->
-          <div class="rounded-xl border border-neutral-200 bg-neutral-50 p-5">
-            <h3 class="text-base font-bold text-black mb-3 flex items-center gap-2">
+          <div class="rounded-xl border border-slate-200 bg-[#f8fafc] p-5">
+            <h3 class="text-base font-bold text-[#14181f] mb-3 flex items-center gap-2">
               <span class="w-1.5 h-5 bg-[#00f584] rounded-full"></span>
               Genesys Agent Workspace Transfer Procedure
             </h3>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-sm">
-              <div class="p-3.5 bg-white rounded-xl border border-neutral-200">
+              <div class="p-3.5 bg-white rounded-xl border border-slate-200">
                 <span class="text-xs font-extrabold text-black bg-[#00f584]/40 px-2 py-0.5 rounded uppercase">Step 1</span>
-                <p class="text-neutral-800 mt-1.5">Copy 'Work Phone Number' from Caller/Contact claim information.</p>
+                <p class="text-slate-800 mt-1.5">Copy 'Work Phone Number' from Caller/Contact claim information.</p>
               </div>
-              <div class="p-3.5 bg-white rounded-xl border border-neutral-200">
+              <div class="p-3.5 bg-white rounded-xl border border-slate-200">
                 <span class="text-xs font-extrabold text-black bg-[#00f584]/40 px-2 py-0.5 rounded uppercase">Step 2</span>
-                <p class="text-neutral-800 mt-1.5">Paste number in OneTeam Callback number slot at bottom of intake form.</p>
+                <p class="text-slate-800 mt-1.5">Paste number in OneTeam Callback number slot at bottom of intake form.</p>
               </div>
-              <div class="p-3.5 bg-white rounded-xl border border-neutral-200">
+              <div class="p-3.5 bg-white rounded-xl border border-slate-200">
                 <span class="text-xs font-extrabold text-black bg-[#00f584]/40 px-2 py-0.5 rounded uppercase">Step 3</span>
-                <p class="text-neutral-800 mt-1.5">Click green <strong>'Send'</strong> button and wait for page to jump back to contact info.</p>
+                <p class="text-slate-800 mt-1.5">Click green <strong>'Send'</strong> button and wait for page to jump back to contact info.</p>
               </div>
-              <div class="p-3.5 bg-white rounded-xl border border-neutral-200">
+              <div class="p-3.5 bg-white rounded-xl border border-slate-200">
                 <span class="text-xs font-extrabold text-black bg-[#00f584]/40 px-2 py-0.5 rounded uppercase">Step 4</span>
-                <p class="text-neutral-800 mt-1.5">Continue with claim. Once claim number is given to manager, say: <em>'Are you able to put the employee on the line?'</em></p>
+                <p class="text-slate-800 mt-1.5">Continue with claim. Once claim number is given to manager, say: <em>'Are you able to put the employee on the line?'</em></p>
               </div>
-              <div class="p-3.5 bg-white rounded-xl border border-neutral-200">
+              <div class="p-3.5 bg-white rounded-xl border border-slate-200">
                 <span class="text-xs font-extrabold text-black bg-[#00f584]/40 px-2 py-0.5 rounded uppercase">Step 5</span>
-                <p class="text-neutral-800 mt-1.5">Once EE is on phone, say: <em>'Alright &lt;EEName&gt;, I'm going to get you over to a triage nurse now. Please hold one moment.'</em></p>
+                <p class="text-slate-800 mt-1.5">Once EE is on phone, say: <em>'Alright &lt;EEName&gt;, I'm going to get you over to a triage nurse now. Please hold one moment.'</em></p>
               </div>
-              <div class="p-3.5 bg-white rounded-xl border border-neutral-200">
+              <div class="p-3.5 bg-white rounded-xl border border-slate-200">
                 <span class="text-xs font-extrabold text-black bg-[#00f584]/40 px-2 py-0.5 rounded uppercase">Step 6</span>
-                <p class="text-neutral-800 mt-1.5">In Genesys Agent Workspace: Click blue <strong>'Connect to Clinical'</strong> button.</p>
+                <p class="text-slate-800 mt-1.5">In Genesys Agent Workspace: Click blue <strong>'Connect to Clinical'</strong> button.</p>
               </div>
-              <div class="p-3.5 bg-white rounded-xl border border-neutral-200">
+              <div class="p-3.5 bg-white rounded-xl border border-slate-200">
                 <span class="text-xs font-extrabold text-black bg-[#00f584]/40 px-2 py-0.5 rounded uppercase">Step 7</span>
-                <p class="text-neutral-800 mt-1.5"><strong>Keypad Actions:</strong> Press <strong>'1'</strong> on keypad at first auto prompt, then press <strong>'2'</strong> at second prompt.</p>
+                <p class="text-slate-800 mt-1.5"><strong>Keypad Actions:</strong> Press <strong>'1'</strong> on keypad at first auto prompt, then press <strong>'2'</strong> at second prompt.</p>
               </div>
-              <div class="p-3.5 bg-white rounded-xl border border-neutral-200">
+              <div class="p-3.5 bg-white rounded-xl border border-slate-200">
                 <span class="text-xs font-extrabold text-black bg-[#00f584]/40 px-2 py-0.5 rounded uppercase">Step 8</span>
-                <p class="text-neutral-800 mt-1.5"><strong>Nurse Hand-Off:</strong> Say <em>'Hi, this is &lt;YourName&gt; from Sedgwick. I have &lt;EEName&gt; on the line needing to speak to a nurse.'</em></p>
+                <p class="text-slate-800 mt-1.5"><strong>Nurse Hand-Off:</strong> Say <em>'Hi, this is &lt;YourName&gt; from Sedgwick. I have &lt;EEName&gt; on the line needing to speak to a nurse.'</em></p>
               </div>
-              <div class="p-3.5 bg-white rounded-xl border border-neutral-200">
+              <div class="p-3.5 bg-white rounded-xl border border-slate-200">
                 <span class="text-xs font-extrabold text-black bg-[#00f584]/40 px-2 py-0.5 rounded uppercase">Step 9</span>
-                <p class="text-neutral-800 mt-1.5"><strong>Transfer Execution:</strong> Once nurse confirms system info, click <strong>'Transfer'</strong> button in Genesys workspace toolbar.</p>
+                <p class="text-slate-800 mt-1.5"><strong>Transfer Execution:</strong> Once nurse confirms system info, click <strong>'Transfer'</strong> button in Genesys workspace toolbar.</p>
               </div>
             </div>
           </div>
 
           <!-- Reconnect Protocol -->
-          <div class="p-4 rounded-xl bg-neutral-950 text-white border-l-4 border-[#00f584]">
+          <div class="p-4 rounded-xl bg-[#1c222b] text-white border-l-4 border-[#00f584]">
             <div class="flex items-start gap-3">
               <span class="text-lg leading-none mt-0.5" aria-hidden="true">🔄</span>
-              <div class="text-sm text-neutral-200">
+              <div class="text-sm text-slate-200">
                 <h4 class="font-extrabold text-[#00f584]">Reconnect Protocol (If EE initially declined but returns):</h4>
                 <p class="mt-1 leading-relaxed">
                   Get claim # from EE/Manager &rarr; Click <strong class="text-white">'Connect to Clinical'</strong> &rarr; Keypad <strong class="text-[#00f584]">1 then 1</strong> &rarr; State to nurse: <em>'Hi, this is &lt;YourName&gt; from Sedgwick. I have &lt;EEName&gt; on the line needing to speak to a nurse. They declined initially but want to speak to one now.'</em> &rarr; Provide claim # &rarr; Click Transfer.
@@ -1193,8 +1184,8 @@ Reason for Escalation: &lt;Detailed Reason&gt;</pre>
       <!-- ===================================================================== -->
       <!-- SECTION 9: GLOBAL INTAKE EMPLOYEE VERIFICATION & MISSING STORE        -->
       <!-- ===================================================================== -->
-      <section id="section-9" class="scroll-mt-24 bg-white rounded-2xl border border-neutral-300 shadow-xs overflow-hidden">
-        <div class="bg-black px-6 py-4 flex items-center gap-3 border-b-2 border-[#00f584]">
+      <section id="section-9" class="scroll-mt-24 bg-white rounded-2xl border border-slate-300 shadow-xs overflow-hidden">
+        <div class="bg-[#1c222b] px-6 py-4 flex items-center gap-3 border-b-2 border-[#00f584]">
           <span class="w-8 h-8 rounded-lg bg-[#00f584] text-black font-extrabold text-sm flex items-center justify-center shadow-xs">9</span>
           <h2 class="text-lg sm:text-xl font-bold text-white">Global Intake Employee Verification &amp; Missing Store Location Protocols</h2>
         </div>
@@ -1209,32 +1200,32 @@ Reason for Escalation: &lt;Detailed Reason&gt;</pre>
           </div>
 
           <!-- Lookup Options Table -->
-          <div class="overflow-x-auto rounded-xl border border-neutral-200">
-            <table class="min-w-full divide-y divide-neutral-200 text-sm">
-              <thead class="bg-black text-white">
+          <div class="overflow-x-auto rounded-xl border border-slate-200">
+            <table class="min-w-full divide-y divide-slate-200 text-sm">
+              <thead class="bg-[#1c222b] text-white">
                 <tr>
                   <th scope="col" class="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider text-[#00f584] w-1/4">Company / Account</th>
                   <th scope="col" class="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider text-[#00f584]">Mandatory Employee Lookup Options</th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-neutral-200 bg-white">
-                <tr class="hover:bg-neutral-50">
-                  <td class="px-4 py-3.5 font-bold text-black align-top">Kroger</td>
-                  <td class="px-4 py-3.5 text-neutral-800 space-y-1">
+              <tbody class="divide-y divide-slate-200 bg-white">
+                <tr class="hover:bg-slate-50">
+                  <td class="px-4 py-3.5 font-bold text-[#14181f] align-top">Kroger</td>
+                  <td class="px-4 py-3.5 text-slate-800 space-y-1">
                     <div><strong>Option 1:</strong> Employee SSN</div>
                     <div><strong>Option 2:</strong> First Name AND Last Name AND Address (All 3 MUST be confirmed)</div>
                   </td>
                 </tr>
-                <tr class="hover:bg-neutral-50 bg-neutral-50/50">
-                  <td class="px-4 py-3.5 font-bold text-black align-top">Harris Teeter</td>
-                  <td class="px-4 py-3.5 text-neutral-800 space-y-1">
+                <tr class="hover:bg-slate-50 bg-[#f8fafc]">
+                  <td class="px-4 py-3.5 font-bold text-[#14181f] align-top">Harris Teeter</td>
+                  <td class="px-4 py-3.5 text-slate-800 space-y-1">
                     <div><strong>Option 1:</strong> Employee ID (EID)</div>
                     <div><strong>Option 2:</strong> SSN AND First Name AND Last Name AND Address (All 4 MUST be confirmed)</div>
                   </td>
                 </tr>
-                <tr class="hover:bg-neutral-50">
-                  <td class="px-4 py-3.5 font-bold text-black align-top">HomeChef</td>
-                  <td class="px-4 py-3.5 text-neutral-800">
+                <tr class="hover:bg-slate-50">
+                  <td class="px-4 py-3.5 font-bold text-[#14181f] align-top">HomeChef</td>
+                  <td class="px-4 py-3.5 text-slate-800">
                     Will NOT find employee directly in HR-Feed. Input ZIP code to find location, then search employee manually by Name.
                   </td>
                 </tr>
@@ -1243,50 +1234,50 @@ Reason for Escalation: &lt;Detailed Reason&gt;</pre>
           </div>
 
           <!-- Searching for Associates in the HR-Feed -->
-          <div class="rounded-xl border border-neutral-200 bg-neutral-50 p-5 space-y-3">
-            <h3 class="text-base font-bold text-black flex items-center gap-2">
+          <div class="rounded-xl border border-slate-200 bg-[#f8fafc] p-5 space-y-3">
+            <h3 class="text-base font-bold text-[#14181f] flex items-center gap-2">
               <span class="w-1.5 h-5 bg-[#00f584] rounded-full"></span>
               Searching for Associates in the HR-Feed
             </h3>
-            <ul class="space-y-2.5 text-sm text-neutral-800">
-              <li class="p-3 bg-white rounded-xl border border-neutral-200">
+            <ul class="space-y-2.5 text-sm text-slate-800">
+              <li class="p-3 bg-white rounded-xl border border-slate-200">
                 <strong>Address Discrepancy &amp; Verification Protocol:</strong> If you don't have the associate's address, look at the state: Is there only one person with that name in the same state as the store? If the city for their address is close to the store, you may have the right person. Further verify with their Date of Birth (DOB) or phone number once you move forward. If there is reason to believe that you selected the wrong person, cancel the claim.
               </li>
-              <li class="p-3 bg-white rounded-xl border border-neutral-200">
+              <li class="p-3 bg-white rounded-xl border border-slate-200">
                 <strong>Shortened / Nickname Verification:</strong> Does their name sound like it's been shortened? Ask if the name provided is their full name. (For example, caller says 'Mo', but their legal name in the system is 'Morgan'; this could also be the case for names like Bill, Bob, or Joe).
               </li>
-              <li class="p-3 bg-white rounded-xl border border-neutral-200">
+              <li class="p-3 bg-white rounded-xl border border-slate-200">
                 <strong>Spelling Cross-Check:</strong> Verify spelling, try phonetic spelling, and repeat it back if needed.
               </li>
-              <li class="p-3 bg-white rounded-xl border border-neutral-200">
+              <li class="p-3 bg-white rounded-xl border border-slate-200">
                 <strong>Selecting Multiple Records / Record Priority:</strong> SOME employees may have two records in the HR Feed, which can be confusing on which one to choose. The system has been adjusted to push the most recent record to the <strong>TOP</strong> of the list; that is the one you should be choosing as it has the most up-to-date information.
               </li>
-              <li class="p-3 bg-white rounded-xl border border-neutral-200">
-                <strong>Manual Entry Last Resort Protocol:</strong> Only enter manually as a LAST RESORT. If you have searched in every other way and have had no luck, manually enter the associate, and put a note in the comments that: <code class="px-1.5 py-0.5 bg-neutral-100 rounded text-xs font-mono text-black">'EE could not be located in HR-Feed.'</code>
+              <li class="p-3 bg-white rounded-xl border border-slate-200">
+                <strong>Manual Entry Last Resort Protocol:</strong> Only enter manually as a LAST RESORT. If you have searched in every other way and have had no luck, manually enter the associate, and put a note in the comments that: <code class="px-1.5 py-0.5 bg-[#f3f5f8] rounded text-xs font-mono text-black">'EE could not be located in HR-Feed.'</code>
               </li>
             </ul>
           </div>
 
           <!-- Protocol When A Store Location Is Not In The System -->
-          <div class="rounded-xl border border-neutral-200 p-5 space-y-3">
-            <h3 class="text-base font-bold text-black flex items-center gap-2">
+          <div class="rounded-xl border border-slate-200 p-5 space-y-3">
+            <h3 class="text-base font-bold text-[#14181f] flex items-center gap-2">
               <span class="w-1.5 h-5 bg-[#00f584] rounded-full"></span>
               Protocol When A Store Location Is Not In The System
             </h3>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm text-neutral-800">
-              <div class="p-3.5 rounded-xl bg-neutral-50 border border-neutral-200">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm text-slate-800">
+              <div class="p-3.5 rounded-xl bg-[#f8fafc] border border-slate-200">
                 <strong class="text-black block mb-1">Step 1 [Search Placeholder Location]:</strong>
                 Search store <strong>'0001'</strong> to locate <strong>'General Office'</strong> at 1014 Vine St, Cincinnati, OH 45202.
               </div>
-              <div class="p-3.5 rounded-xl bg-neutral-50 border border-neutral-200">
+              <div class="p-3.5 rounded-xl bg-[#f8fafc] border border-slate-200">
                 <strong class="text-black block mb-1">Step 2 [Select Placeholder &amp; Flag Location]:</strong>
                 Select the General Office location and explicitly select <strong>'NO'</strong> for <em>'Is this the loss location?'</em>
               </div>
-              <div class="p-3.5 rounded-xl bg-neutral-50 border border-neutral-200">
+              <div class="p-3.5 rounded-xl bg-[#f8fafc] border border-slate-200">
                 <strong class="text-black block mb-1">Step 3 [Enter Actual Location Details]:</strong>
                 Tab to the next blank screen and manually enter all true loss location fields (Location Name, Address Line 1/2, City, State, ZIP, Phone Number, Loss Description, Source Code, Reason Detail).
               </div>
-              <div class="p-3.5 rounded-xl bg-neutral-50 border border-neutral-200">
+              <div class="p-3.5 rounded-xl bg-[#f8fafc] border border-slate-200">
                 <strong class="text-black block mb-1">Step 4 [Complete Intake &amp; Annotate Comments]:</strong>
                 Continue intake as normal. In Comments/Remarks, state explicitly why the store location had to be manually entered.
               </div>
@@ -1298,8 +1289,8 @@ Reason for Escalation: &lt;Detailed Reason&gt;</pre>
       <!-- ===================================================================== -->
       <!-- SECTION 10: CALL HANDLING, AUDIT COMPLIANCE, ADMIN & VOICEMAIL RULES  -->
       <!-- ===================================================================== -->
-      <section id="section-10" class="scroll-mt-24 bg-white rounded-2xl border border-neutral-300 shadow-xs overflow-hidden">
-        <div class="bg-black px-6 py-4 flex items-center gap-3 border-b-2 border-[#00f584]">
+      <section id="section-10" class="scroll-mt-24 bg-white rounded-2xl border border-slate-300 shadow-xs overflow-hidden">
+        <div class="bg-[#1c222b] px-6 py-4 flex items-center gap-3 border-b-2 border-[#00f584]">
           <span class="w-8 h-8 rounded-lg bg-[#00f584] text-black font-extrabold text-sm flex items-center justify-center shadow-xs">10</span>
           <h2 class="text-lg sm:text-xl font-bold text-white">Call Handling, Audit Compliance, Administrative &amp; Voicemail Rules</h2>
         </div>
@@ -1307,21 +1298,21 @@ Reason for Escalation: &lt;Detailed Reason&gt;</pre>
         <div class="p-6 space-y-6">
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <!-- Cross-Associate Call & Claim Ownership Rules -->
-            <div class="rounded-xl border border-neutral-200 bg-neutral-50 p-5 space-y-3">
-              <h3 class="text-base font-bold text-black flex items-center gap-2">
+            <div class="rounded-xl border border-slate-200 bg-[#f8fafc] p-5 space-y-3">
+              <h3 class="text-base font-bold text-[#14181f] flex items-center gap-2">
                 <span class="w-1.5 h-5 bg-[#00f584] rounded-full"></span>
                 Cross-Associate Call &amp; Claim Ownership Rules
               </h3>
-              <ul class="space-y-3 text-sm text-neutral-800">
-                <li class="p-3 bg-white rounded-xl border border-neutral-200">
+              <ul class="space-y-3 text-sm text-slate-800">
+                <li class="p-3 bg-white rounded-xl border border-slate-200">
                   <strong class="text-black block mb-1">Handling Unassigned Claims:</strong>
                   If a claimant calls regarding an unassigned incident, handle it completely (assign, code, and document notes).
                 </li>
-                <li class="p-3 bg-white rounded-xl border border-neutral-200">
+                <li class="p-3 bg-white rounded-xl border border-slate-200">
                   <strong class="text-black block mb-1">Handling Another Associate's Claim:</strong>
                   If a caller inquires about a claim owned by another intake associate, treat it as your own and resolve it rather than transferring. Send an email to the assigned associate explaining actions taken or key details discussed. If escalated, notify the associate.
                 </li>
-                <li class="p-3 bg-white rounded-xl border border-neutral-200">
+                <li class="p-3 bg-white rounded-xl border border-slate-200">
                   <strong class="text-black block mb-1">Customer Call-Back Promises:</strong>
                   Only tell callers that a customer will receive a call-back later if a store manager is calling in a brand-new claim.
                 </li>
@@ -1329,25 +1320,25 @@ Reason for Escalation: &lt;Detailed Reason&gt;</pre>
             </div>
 
             <!-- Audit Compliance, Operational Standards & Minor Claims -->
-            <div class="rounded-xl border border-neutral-200 bg-neutral-50 p-5 space-y-3">
-              <h3 class="text-base font-bold text-black flex items-center gap-2">
+            <div class="rounded-xl border border-slate-200 bg-[#f8fafc] p-5 space-y-3">
+              <h3 class="text-base font-bold text-[#14181f] flex items-center gap-2">
                 <span class="w-1.5 h-5 bg-[#00f584] rounded-full"></span>
                 Audit Compliance, Operational Standards &amp; Minor Claims
               </h3>
-              <ul class="space-y-2.5 text-sm text-neutral-800">
-                <li class="p-3 bg-white rounded-xl border border-neutral-200">
-                  <strong class="text-black">Minor Claimant Formatting Rules:</strong> Claims involving minors must be filed under the parent/guardian's name with relationship designated (e.g., <code class="px-1.5 py-0.5 bg-neutral-100 rounded text-xs font-mono text-black">'JANE- mother DOE'</code>). Age/DOB must belong to the minor. If parent info is unknown, format child name as <code class="px-1.5 py-0.5 bg-neutral-100 rounded text-xs font-mono text-black">'JOHN- minor DOE'</code> to ensure agents do not ask for the minor directly.
+              <ul class="space-y-2.5 text-sm text-slate-800">
+                <li class="p-3 bg-white rounded-xl border border-slate-200">
+                  <strong class="text-black">Minor Claimant Formatting Rules:</strong> Claims involving minors must be filed under the parent/guardian's name with relationship designated (e.g., <code class="px-1.5 py-0.5 bg-[#f3f5f8] rounded text-xs font-mono text-black">'JANE- mother DOE'</code>). Age/DOB must belong to the minor. If parent info is unknown, format child name as <code class="px-1.5 py-0.5 bg-[#f3f5f8] rounded text-xs font-mono text-black">'JOHN- minor DOE'</code> to ensure agents do not ask for the minor directly.
                 </li>
-                <li class="p-3 bg-white rounded-xl border border-neutral-200">
+                <li class="p-3 bg-white rounded-xl border border-slate-200">
                   <strong class="text-black">Audit Response Protocols:</strong> Call Copy audits must be reviewed within <strong>3 days</strong> of audit date. JURIS audits citing errors must be corrected <strong>immediately</strong> inside the claim file.
                 </li>
-                <li class="p-3 bg-white rounded-xl border border-neutral-200">
+                <li class="p-3 bg-white rounded-xl border border-slate-200">
                   <strong class="text-black">SIR Mail Box Timeliness:</strong> SIR mail must not remain in an associate's mailbox for more than <strong>3 days</strong>.
                 </li>
-                <li class="p-3 bg-white rounded-xl border border-neutral-200">
+                <li class="p-3 bg-white rounded-xl border border-slate-200">
                   <strong class="text-black">Emergency Transport Recording:</strong> If emergency services respond, confirm if the customer was transported. State explicitly in Loss Description or Comments whether transport occurred.
                 </li>
-                <li class="p-3 bg-white rounded-xl border border-neutral-200">
+                <li class="p-3 bg-white rounded-xl border border-slate-200">
                   <strong class="text-black">Password Security Management:</strong> Maintain a secure physical/written password log. ViaOne and JURIS share identical passwords and update simultaneously.
                 </li>
               </ul>
@@ -1355,7 +1346,7 @@ Reason for Escalation: &lt;Detailed Reason&gt;</pre>
           </div>
 
           <!-- Standardized Voicemail Greeting Template -->
-          <div class="rounded-xl border border-black bg-neutral-950 text-white p-5">
+          <div class="rounded-xl border border-[#333f4f] bg-[#1c222b] text-white p-5">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
               <h3 class="text-base font-bold text-[#00f584]">Standardized Voicemail Greeting Template</h3>
               <button onclick="copyText('&quot;Hello, you\'ve reached the desk of [Your Name] at Sedgwick. My normal business hours are [Start Time] to [End Time] Eastern Time. Please leave a message with your name and number and I will call you when I am available. Thank you and have a great day!&quot;', 'Copied Voicemail Greeting Script')" class="copy-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-bold bg-[#00f584] hover:bg-[#00c96c] text-black rounded-lg transition-colors cursor-pointer">
@@ -1365,7 +1356,7 @@ Reason for Escalation: &lt;Detailed Reason&gt;</pre>
                 Copy Script
               </button>
             </div>
-            <blockquote class="p-4 bg-white rounded-xl border border-neutral-300 text-sm sm:text-base font-medium text-black italic leading-relaxed">
+            <blockquote class="p-4 bg-white rounded-xl border border-slate-300 text-sm sm:text-base font-medium text-[#14181f] italic leading-relaxed">
               "Hello, you've reached the desk of [Your Name] at Sedgwick. My normal business hours are [Start Time] to [End Time] Eastern Time. Please leave a message with your name and number and I will call you when I am available. Thank you and have a great day!"
             </blockquote>
           </div>
@@ -1375,8 +1366,8 @@ Reason for Escalation: &lt;Detailed Reason&gt;</pre>
       <!-- ===================================================================== -->
       <!-- SECTION 11: MASTER CONTACT DIRECTORY & PHYSICAL ADDRESSES             -->
       <!-- ===================================================================== -->
-      <section id="section-11" class="scroll-mt-24 bg-white rounded-2xl border border-neutral-300 shadow-xs overflow-hidden">
-        <div class="bg-black px-6 py-4 flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#00f584]">
+      <section id="section-11" class="scroll-mt-24 bg-white rounded-2xl border border-slate-300 shadow-xs overflow-hidden">
+        <div class="bg-[#1c222b] px-6 py-4 flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#00f584]">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-lg bg-[#00f584] text-black font-extrabold text-sm flex items-center justify-center shadow-xs">11</span>
             <h2 class="text-lg sm:text-xl font-bold text-white">Master Contact Directory &amp; Physical Addresses</h2>
@@ -1387,25 +1378,25 @@ Reason for Escalation: &lt;Detailed Reason&gt;</pre>
               type="text"
               placeholder="Filter directory contacts..."
               oninput="filterDirectory(this.value)"
-              class="w-full bg-neutral-950 text-xs text-white placeholder-neutral-500 px-3 py-2 rounded-lg border border-neutral-700 focus:outline-none focus:border-[#00f584]"
+              class="w-full bg-[#262f3b] text-xs text-white placeholder-slate-400 px-3 py-2 rounded-lg border border-[#333f4f] focus:outline-none focus:border-[#00f584]"
             />
           </div>
         </div>
 
         <div class="p-6">
-          <div class="overflow-x-auto rounded-xl border border-neutral-200">
-            <table id="directory-table" class="min-w-full divide-y divide-neutral-200 text-sm">
-              <thead class="bg-black text-white">
+          <div class="overflow-x-auto rounded-xl border border-slate-200">
+            <table id="directory-table" class="min-w-full divide-y divide-slate-200 text-sm">
+              <thead class="bg-[#1c222b] text-white">
                 <tr>
                   <th scope="col" class="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider text-[#00f584] w-1/4">Department / Resource</th>
                   <th scope="col" class="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider text-[#00f584] w-2/5">Phone / Email / Address</th>
                   <th scope="col" class="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider text-[#00f584]">Operating Hours / Notes</th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-neutral-200 bg-white">
-                <tr class="hover:bg-neutral-50">
-                  <td class="px-4 py-3.5 font-bold text-black align-top">mySedgwick Support</td>
-                  <td class="px-4 py-3.5 text-neutral-800 space-y-1 align-top">
+              <tbody class="divide-y divide-slate-200 bg-white">
+                <tr class="hover:bg-slate-50">
+                  <td class="px-4 py-3.5 font-bold text-[#14181f] align-top">mySedgwick Support</td>
+                  <td class="px-4 py-3.5 text-slate-800 space-y-1 align-top">
                     <div class="flex items-center justify-between gap-2">
                       <span><strong>Toll-Free:</strong> 866-647-7610</span>
                       <button onclick="copyText('866-647-7610', 'Copied 866-647-7610')" class="copy-btn px-2 py-0.5 text-[11px] font-bold bg-[#00f584] hover:bg-[#00c96c] text-black rounded cursor-pointer">Copy</button>
@@ -1415,15 +1406,15 @@ Reason for Escalation: &lt;Detailed Reason&gt;</pre>
                       <button onclick="copyText('901-415-7800', 'Copied 901-415-7800')" class="copy-btn px-2 py-0.5 text-[11px] font-bold bg-[#00f584] hover:bg-[#00c96c] text-black rounded cursor-pointer">Copy</button>
                     </div>
                   </td>
-                  <td class="px-4 py-3.5 text-neutral-800 align-top">
+                  <td class="px-4 py-3.5 text-slate-800 align-top">
                     <div>Mon-Fri 6:00AM - 7:00PM CT</div>
                     <a href="https://help.mysedgwick.com" target="_blank" rel="noopener noreferrer" class="text-black underline decoration-[#00f584] decoration-2 font-semibold hover:bg-[#00f584]/30">https://help.mysedgwick.com</a>
                   </td>
                 </tr>
 
-                <tr class="hover:bg-neutral-50 bg-neutral-50/50">
-                  <td class="px-4 py-3.5 font-bold text-black align-top">Sedgwick SCMS Reception</td>
-                  <td class="px-4 py-3.5 text-neutral-800 space-y-1 align-top">
+                <tr class="hover:bg-slate-50 bg-[#f8fafc]">
+                  <td class="px-4 py-3.5 font-bold text-[#14181f] align-top">Sedgwick SCMS Reception</td>
+                  <td class="px-4 py-3.5 text-slate-800 space-y-1 align-top">
                     <div class="flex items-center justify-between gap-2">
                       <span>513-483-5100</span>
                       <button onclick="copyText('513-483-5100', 'Copied 513-483-5100')" class="copy-btn px-2 py-0.5 text-[11px] font-bold bg-[#00f584] hover:bg-[#00c96c] text-black rounded cursor-pointer">Copy</button>
@@ -1437,34 +1428,34 @@ Reason for Escalation: &lt;Detailed Reason&gt;</pre>
                       <button onclick="copyText('KrogerClaimMail@sedgwick.com', 'Copied KrogerClaimMail@sedgwick.com')" class="copy-btn px-2 py-0.5 text-[11px] font-bold bg-[#00f584] hover:bg-[#00c96c] text-black rounded cursor-pointer">Copy</button>
                     </div>
                   </td>
-                  <td class="px-4 py-3.5 text-neutral-800 align-top">Main Reception &amp; Email Routing</td>
+                  <td class="px-4 py-3.5 text-slate-800 align-top">Main Reception &amp; Email Routing</td>
                 </tr>
 
-                <tr class="hover:bg-neutral-50">
-                  <td class="px-4 py-3.5 font-bold text-black align-top">IT System Support</td>
-                  <td class="px-4 py-3.5 text-neutral-800 align-top">
+                <tr class="hover:bg-slate-50">
+                  <td class="px-4 py-3.5 font-bold text-[#14181f] align-top">IT System Support</td>
+                  <td class="px-4 py-3.5 text-slate-800 align-top">
                     <div class="flex items-center justify-between gap-2">
                       <span>1-866-903-3091</span>
                       <button onclick="copyText('1-866-903-3091', 'Copied 1-866-903-3091')" class="copy-btn px-2 py-0.5 text-[11px] font-bold bg-[#00f584] hover:bg-[#00c96c] text-black rounded cursor-pointer">Copy</button>
                     </div>
                   </td>
-                  <td class="px-4 py-3.5 text-neutral-800 align-top">Workstation &amp; Technical Support</td>
+                  <td class="px-4 py-3.5 text-slate-800 align-top">Workstation &amp; Technical Support</td>
                 </tr>
 
-                <tr class="hover:bg-neutral-50 bg-neutral-50/50">
-                  <td class="px-4 py-3.5 font-bold text-black align-top">Smart.ly Support</td>
-                  <td class="px-4 py-3.5 text-neutral-800 align-top">
+                <tr class="hover:bg-slate-50 bg-[#f8fafc]">
+                  <td class="px-4 py-3.5 font-bold text-[#14181f] align-top">Smart.ly Support</td>
+                  <td class="px-4 py-3.5 text-slate-800 align-top">
                     <div class="flex items-center justify-between gap-2">
                       <span>888-290-0895</span>
                       <button onclick="copyText('888-290-0895', 'Copied 888-290-0895')" class="copy-btn px-2 py-0.5 text-[11px] font-bold bg-[#00f584] hover:bg-[#00c96c] text-black rounded cursor-pointer">Copy</button>
                     </div>
                   </td>
-                  <td class="px-4 py-3.5 text-neutral-800 align-top">Global / Intake Webpage Technical Support</td>
+                  <td class="px-4 py-3.5 text-slate-800 align-top">Global / Intake Webpage Technical Support</td>
                 </tr>
 
-                <tr class="hover:bg-neutral-50">
-                  <td class="px-4 py-3.5 font-bold text-black align-top">Incident Reporting</td>
-                  <td class="px-4 py-3.5 text-neutral-800 space-y-1 align-top">
+                <tr class="hover:bg-slate-50">
+                  <td class="px-4 py-3.5 font-bold text-[#14181f] align-top">Incident Reporting</td>
+                  <td class="px-4 py-3.5 text-slate-800 space-y-1 align-top">
                     <div class="flex items-center justify-between gap-2">
                       <span><strong>Call Center:</strong> 1-800-222-8765</span>
                       <button onclick="copyText('1-800-222-8765', 'Copied 1-800-222-8765')" class="copy-btn px-2 py-0.5 text-[11px] font-bold bg-[#00f584] hover:bg-[#00c96c] text-black rounded cursor-pointer">Copy</button>
@@ -1474,12 +1465,12 @@ Reason for Escalation: &lt;Detailed Reason&gt;</pre>
                       <button onclick="copyText('877-498-8441', 'Copied Fax 877-498-8441')" class="copy-btn px-2 py-0.5 text-[11px] font-bold bg-[#00f584] hover:bg-[#00c96c] text-black rounded cursor-pointer">Copy</button>
                     </div>
                   </td>
-                  <td class="px-4 py-3.5 text-neutral-800 align-top">Call Center &amp; Intake Fax Line</td>
+                  <td class="px-4 py-3.5 text-slate-800 align-top">Call Center &amp; Intake Fax Line</td>
                 </tr>
 
-                <tr class="hover:bg-neutral-50 bg-neutral-50/50">
-                  <td class="px-4 py-3.5 font-bold text-black align-top">Workers Comp Utilization</td>
-                  <td class="px-4 py-3.5 text-neutral-800 space-y-1 align-top">
+                <tr class="hover:bg-slate-50 bg-[#f8fafc]">
+                  <td class="px-4 py-3.5 font-bold text-[#14181f] align-top">Workers Comp Utilization</td>
+                  <td class="px-4 py-3.5 text-slate-800 space-y-1 align-top">
                     <div class="flex items-center justify-between gap-2">
                       <span><strong>Phone:</strong> 866-814-8220</span>
                       <button onclick="copyText('866-814-8220', 'Copied 866-814-8220')" class="copy-btn px-2 py-0.5 text-[11px] font-bold bg-[#00f584] hover:bg-[#00c96c] text-black rounded cursor-pointer">Copy</button>
@@ -1489,23 +1480,23 @@ Reason for Escalation: &lt;Detailed Reason&gt;</pre>
                       <button onclick="copyText('501-954-5209', 'Copied Fax 501-954-5209')" class="copy-btn px-2 py-0.5 text-[11px] font-bold bg-[#00f584] hover:bg-[#00c96c] text-black rounded cursor-pointer">Copy</button>
                     </div>
                   </td>
-                  <td class="px-4 py-3.5 text-neutral-800 align-top">Utilization Review</td>
+                  <td class="px-4 py-3.5 text-slate-800 align-top">Utilization Review</td>
                 </tr>
 
-                <tr class="hover:bg-neutral-50">
-                  <td class="px-4 py-3.5 font-bold text-black align-top">Bill Review</td>
-                  <td class="px-4 py-3.5 text-neutral-800 align-top">
+                <tr class="hover:bg-slate-50">
+                  <td class="px-4 py-3.5 font-bold text-[#14181f] align-top">Bill Review</td>
+                  <td class="px-4 py-3.5 text-slate-800 align-top">
                     <div class="flex items-center justify-between gap-2">
                       <span>866-495-7844</span>
                       <button onclick="copyText('866-495-7844', 'Copied 866-495-7844')" class="copy-btn px-2 py-0.5 text-[11px] font-bold bg-[#00f584] hover:bg-[#00c96c] text-black rounded cursor-pointer">Copy</button>
                     </div>
                   </td>
-                  <td class="px-4 py-3.5 text-neutral-800 align-top">Billing &amp; Invoice Inquiries</td>
+                  <td class="px-4 py-3.5 text-slate-800 align-top">Billing &amp; Invoice Inquiries</td>
                 </tr>
 
-                <tr class="hover:bg-neutral-50 bg-neutral-50/50">
-                  <td class="px-4 py-3.5 font-bold text-black align-top">Physical Correspondence Mail</td>
-                  <td class="px-4 py-3.5 text-neutral-800 align-top">
+                <tr class="hover:bg-slate-50 bg-[#f8fafc]">
+                  <td class="px-4 py-3.5 font-bold text-[#14181f] align-top">Physical Correspondence Mail</td>
+                  <td class="px-4 py-3.5 text-slate-800 align-top">
                     <div class="flex items-start justify-between gap-2">
                       <div>
                         <div>ATTN: SCMS</div>
@@ -1514,12 +1505,12 @@ Reason for Escalation: &lt;Detailed Reason&gt;</pre>
                       <button onclick="copyText('ATTN: SCMS\nPO Box 14452, Lexington, KY 40512', 'Copied Correspondence Mailing Address')" class="copy-btn shrink-0 px-2 py-0.5 text-[11px] font-bold bg-[#00f584] hover:bg-[#00c96c] text-black rounded cursor-pointer">Copy</button>
                     </div>
                   </td>
-                  <td class="px-4 py-3.5 text-neutral-800 align-top">Mailing Address</td>
+                  <td class="px-4 py-3.5 text-slate-800 align-top">Mailing Address</td>
                 </tr>
 
-                <tr class="hover:bg-neutral-50">
-                  <td class="px-4 py-3.5 font-bold text-black align-top">Video / Liability Evidence Mail</td>
-                  <td class="px-4 py-3.5 text-neutral-800 align-top">
+                <tr class="hover:bg-slate-50">
+                  <td class="px-4 py-3.5 font-bold text-[#14181f] align-top">Video / Liability Evidence Mail</td>
+                  <td class="px-4 py-3.5 text-slate-800 align-top">
                     <div class="flex items-start justify-between gap-2">
                       <div>
                         <div>ATTN: SCMS</div>
@@ -1528,12 +1519,12 @@ Reason for Escalation: &lt;Detailed Reason&gt;</pre>
                       <button onclick="copyText('ATTN: SCMS\n4445 Lake Forest Dr, STE 400, Cincinnati, OH 45242', 'Copied Video / Liability Evidence Address')" class="copy-btn shrink-0 px-2 py-0.5 text-[11px] font-bold bg-[#00f584] hover:bg-[#00c96c] text-black rounded cursor-pointer">Copy</button>
                     </div>
                   </td>
-                  <td class="px-4 py-3.5 text-neutral-800 align-top">Physical Evidence Shipping Address</td>
+                  <td class="px-4 py-3.5 text-slate-800 align-top">Physical Evidence Shipping Address</td>
                 </tr>
 
-                <tr class="hover:bg-neutral-50 bg-neutral-50/50">
-                  <td class="px-4 py-3.5 font-bold text-black align-top">Harris Teeter Charlotte Office</td>
-                  <td class="px-4 py-3.5 text-neutral-800 space-y-1 align-top">
+                <tr class="hover:bg-slate-50 bg-[#f8fafc]">
+                  <td class="px-4 py-3.5 font-bold text-[#14181f] align-top">Harris Teeter Charlotte Office</td>
+                  <td class="px-4 py-3.5 text-slate-800 space-y-1 align-top">
                     <div class="flex items-center justify-between gap-2">
                       <span><strong>Toll-Free:</strong> 1-800-222-4469</span>
                       <button onclick="copyText('1-800-222-4469', 'Copied 1-800-222-4469')" class="copy-btn px-2 py-0.5 text-[11px] font-bold bg-[#00f584] hover:bg-[#00c96c] text-black rounded cursor-pointer">Copy</button>
@@ -1543,40 +1534,40 @@ Reason for Escalation: &lt;Detailed Reason&gt;</pre>
                       <button onclick="copyText('704-423-6200', 'Copied 704-423-6200')" class="copy-btn px-2 py-0.5 text-[11px] font-bold bg-[#00f584] hover:bg-[#00c96c] text-black rounded cursor-pointer">Copy</button>
                     </div>
                   </td>
-                  <td class="px-4 py-3.5 text-neutral-800 align-top">HT Corporate Office</td>
+                  <td class="px-4 py-3.5 text-slate-800 align-top">HT Corporate Office</td>
                 </tr>
 
-                <tr class="hover:bg-neutral-50">
-                  <td class="px-4 py-3.5 font-bold text-black align-top">Kroger Customer Service</td>
-                  <td class="px-4 py-3.5 text-neutral-800 align-top">
+                <tr class="hover:bg-slate-50">
+                  <td class="px-4 py-3.5 font-bold text-[#14181f] align-top">Kroger Customer Service</td>
+                  <td class="px-4 py-3.5 text-slate-800 align-top">
                     <div class="flex items-center justify-between gap-2">
                       <span>1-800-576-4377</span>
                       <button onclick="copyText('1-800-576-4377', 'Copied 1-800-576-4377')" class="copy-btn px-2 py-0.5 text-[11px] font-bold bg-[#00f584] hover:bg-[#00c96c] text-black rounded cursor-pointer">Copy</button>
                     </div>
                   </td>
-                  <td class="px-4 py-3.5 text-neutral-800 align-top">Customer Support</td>
+                  <td class="px-4 py-3.5 text-slate-800 align-top">Customer Support</td>
                 </tr>
 
-                <tr class="hover:bg-neutral-50 bg-neutral-50/50">
-                  <td class="px-4 py-3.5 font-bold text-black align-top">One Call Translation Services</td>
-                  <td class="px-4 py-3.5 text-neutral-800 align-top">
+                <tr class="hover:bg-slate-50 bg-[#f8fafc]">
+                  <td class="px-4 py-3.5 font-bold text-[#14181f] align-top">One Call Translation Services</td>
+                  <td class="px-4 py-3.5 text-slate-800 align-top">
                     <div class="flex items-center justify-between gap-2">
                       <span>1-800-872-2875</span>
                       <button onclick="copyText('1-800-872-2875', 'Copied 1-800-872-2875')" class="copy-btn px-2 py-0.5 text-[11px] font-bold bg-[#00f584] hover:bg-[#00c96c] text-black rounded cursor-pointer">Copy</button>
                     </div>
                   </td>
-                  <td class="px-4 py-3.5 text-neutral-800 align-top">Open 24 Hours (Translation)</td>
+                  <td class="px-4 py-3.5 text-slate-800 align-top">Open 24 Hours (Translation)</td>
                 </tr>
 
-                <tr class="hover:bg-neutral-50">
-                  <td class="px-4 py-3.5 font-bold text-black align-top">Macy's Support Line</td>
-                  <td class="px-4 py-3.5 text-neutral-800 align-top">
+                <tr class="hover:bg-slate-50">
+                  <td class="px-4 py-3.5 font-bold text-[#14181f] align-top">Macy's Support Line</td>
+                  <td class="px-4 py-3.5 text-slate-800 align-top">
                     <div class="flex items-center justify-between gap-2">
                       <span>866-495-7844</span>
                       <button onclick="copyText('866-495-7844', 'Copied 866-495-7844')" class="copy-btn px-2 py-0.5 text-[11px] font-bold bg-[#00f584] hover:bg-[#00c96c] text-black rounded cursor-pointer">Copy</button>
                     </div>
                   </td>
-                  <td class="px-4 py-3.5 text-neutral-800 align-top">Dedicated Support Line</td>
+                  <td class="px-4 py-3.5 text-slate-800 align-top">Dedicated Support Line</td>
                 </tr>
               </tbody>
             </table>
@@ -1587,13 +1578,13 @@ Reason for Escalation: &lt;Detailed Reason&gt;</pre>
       <!-- ===================================================================== -->
       <!-- SECTION 12: QUICK-COPY CALL & NOTE TEMPLATES                          -->
       <!-- ===================================================================== -->
-      <section id="section-12" class="scroll-mt-24 bg-white rounded-2xl border border-neutral-300 shadow-xs overflow-hidden">
-        <div class="bg-black px-6 py-4 flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#00f584]">
+      <section id="section-12" class="scroll-mt-24 bg-white rounded-2xl border border-slate-300 shadow-xs overflow-hidden">
+        <div class="bg-[#1c222b] px-6 py-4 flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#00f584]">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-lg bg-[#00f584] text-black font-extrabold text-sm flex items-center justify-center shadow-xs">12</span>
             <div>
               <h2 class="text-lg sm:text-xl font-bold text-white">Quick-Copy Call &amp; Note Templates</h2>
-              <p class="text-xs text-neutral-300">Click Copy on any template for clean line-break formatting ready to paste directly into JURIS notes</p>
+              <p class="text-xs text-slate-300">Click Copy on any template for clean line-break formatting ready to paste directly into JURIS notes</p>
             </div>
           </div>
 
@@ -1601,7 +1592,7 @@ Reason for Escalation: &lt;Detailed Reason&gt;</pre>
             <button
               id="toggle-edit-templates-btn"
               onclick="toggleTemplateEditMode()"
-              class="px-3 py-1.5 rounded-lg bg-neutral-900 hover:bg-neutral-800 text-[#00f584] text-xs font-bold border border-neutral-700 transition-colors cursor-pointer"
+              class="px-3 py-1.5 rounded-lg bg-[#262f3b] hover:bg-[#333f4f] text-[#00f584] text-xs font-bold border border-[#333f4f] transition-colors cursor-pointer"
               title="Toggle inline note drafting mode"
             >
               Mode: Read-Only Copy
@@ -1610,27 +1601,27 @@ Reason for Escalation: &lt;Detailed Reason&gt;</pre>
         </div>
 
         <!-- Quick-Filter & Jump Bar -->
-        <div class="px-6 py-3.5 bg-neutral-50 border-b border-neutral-200 flex flex-wrap items-center gap-2">
-          <span class="text-xs font-bold uppercase tracking-wider text-neutral-600 mr-1">Filter:</span>
-          <button onclick="filterTemplates('all', this)" class="tpl-filter-btn active px-3 py-1.5 rounded-lg text-xs font-bold bg-black text-[#00f584] shadow-2xs transition-colors cursor-pointer">
+        <div class="px-6 py-3.5 bg-[#f8fafc] border-b border-slate-200 flex flex-wrap items-center gap-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-600 mr-1">Filter:</span>
+          <button onclick="filterTemplates('all', this)" class="tpl-filter-btn active px-3 py-1.5 rounded-lg text-xs font-bold bg-[#1c222b] text-[#00f584] shadow-2xs transition-colors cursor-pointer">
             All Templates (6)
           </button>
-          <button onclick="filterTemplates('pharmacy', this)" class="tpl-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-black hover:bg-[#00f584]/20 border border-neutral-300 transition-colors cursor-pointer">
+          <button onclick="filterTemplates('pharmacy', this)" class="tpl-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-[#14181f] hover:bg-[#00f584]/20 border border-slate-300 transition-colors cursor-pointer">
             1. Pharmacy Call
           </button>
-          <button onclick="filterTemplates('slip-fall', this)" class="tpl-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-black hover:bg-[#00f584]/20 border border-neutral-300 transition-colors cursor-pointer">
+          <button onclick="filterTemplates('slip-fall', this)" class="tpl-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-[#14181f] hover:bg-[#00f584]/20 border border-slate-300 transition-colors cursor-pointer">
             2. Slip &amp; Fall
           </button>
-          <button onclick="filterTemplates('other-injury', this)" class="tpl-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-black hover:bg-[#00f584]/20 border border-neutral-300 transition-colors cursor-pointer">
+          <button onclick="filterTemplates('other-injury', this)" class="tpl-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-[#14181f] hover:bg-[#00f584]/20 border border-slate-300 transition-colors cursor-pointer">
             3. Any Other Injury
           </button>
-          <button onclick="filterTemplates('child-cart', this)" class="tpl-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-black hover:bg-[#00f584]/20 border border-neutral-300 transition-colors cursor-pointer">
+          <button onclick="filterTemplates('child-cart', this)" class="tpl-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-[#14181f] hover:bg-[#00f584]/20 border border-slate-300 transition-colors cursor-pointer">
             4. CM Child Fell From Cart
           </button>
-          <button onclick="filterTemplates('bascart', this)" class="tpl-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-black hover:bg-[#00f584]/20 border border-neutral-300 transition-colors cursor-pointer">
+          <button onclick="filterTemplates('bascart', this)" class="tpl-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-[#14181f] hover:bg-[#00f584]/20 border border-slate-300 transition-colors cursor-pointer">
             5. CM Bascart
           </button>
-          <button onclick="filterTemplates('takeover', this)" class="tpl-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-black hover:bg-[#00f584]/20 border border-neutral-300 transition-colors cursor-pointer">
+          <button onclick="filterTemplates('takeover', this)" class="tpl-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-[#14181f] hover:bg-[#00f584]/20 border border-slate-300 transition-colors cursor-pointer">
             6. Takeover Claim
           </button>
         </div>
@@ -1639,8 +1630,8 @@ Reason for Escalation: &lt;Detailed Reason&gt;</pre>
         <div id="templates-grid" class="p-6 grid grid-cols-1 lg:grid-cols-2 gap-5">
 
           <!-- Template 1: Pharmacy 1st & 2nd Call -->
-          <div data-template-cat="pharmacy" class="template-card rounded-xl border border-neutral-200 bg-white shadow-2xs flex flex-col overflow-hidden">
-            <div class="px-4 py-3 bg-neutral-950 text-white border-b-2 border-[#00f584] flex items-center justify-between gap-2">
+          <div data-template-cat="pharmacy" class="template-card rounded-xl border border-slate-200 bg-white shadow-2xs flex flex-col overflow-hidden">
+            <div class="px-4 py-3 bg-[#262f3b] text-white border-b-2 border-[#00f584] flex items-center justify-between gap-2">
               <div class="flex items-center gap-2.5">
                 <span class="w-6 h-6 rounded-md bg-[#00f584] text-black text-xs font-extrabold flex items-center justify-center">1</span>
                 <div>
@@ -1649,14 +1640,14 @@ Reason for Escalation: &lt;Detailed Reason&gt;</pre>
                 </div>
               </div>
               <div class="flex items-center gap-1.5">
-                <button onclick="resetTemplate(this)" class="tpl-reset-btn hidden px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-neutral-800 hover:bg-neutral-700 text-white border border-neutral-700 transition-colors cursor-pointer" title="Reset template text">Reset</button>
+                <button onclick="resetTemplate(this)" class="tpl-reset-btn hidden px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#1c222b] hover:bg-[#14181f] text-white border border-[#333f4f] transition-colors cursor-pointer" title="Reset template text">Reset</button>
                 <button onclick="copyTemplateBlock(this, 'Pharmacy 1st & 2nd Call')" class="copy-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#00f584] hover:bg-[#00c96c] text-black text-xs font-extrabold shadow-2xs transition-colors cursor-pointer min-w-[88px] justify-center">
                   Copy
                 </button>
               </div>
             </div>
-            <div class="p-4 flex-1 bg-neutral-50">
-              <pre class="template-statement font-mono text-xs text-black whitespace-pre-wrap leading-relaxed bg-white p-3.5 rounded-xl border border-neutral-200 focus:outline-none focus:border-black focus:ring-2 focus:ring-[#00f584]">&lt;TIME&gt; - PHARMACIST &lt;NAME&gt;
+            <div class="p-4 flex-1 bg-[#f8fafc]">
+              <pre class="template-statement font-mono text-xs text-[#14181f] whitespace-pre-wrap leading-relaxed bg-white p-3.5 rounded-xl border border-slate-200 focus:outline-none focus:border-black focus:ring-2 focus:ring-[#00f584]">&lt;TIME&gt; - PHARMACIST &lt;NAME&gt;
 HAS THE INCIDENT BEEN RESOLVED: 
 IS YES, HOW:
 ADDITIONAL INFORMATION:</pre>
@@ -1664,8 +1655,8 @@ ADDITIONAL INFORMATION:</pre>
           </div>
 
           <!-- Template 2: Slip and Fall -->
-          <div data-template-cat="slip-fall" class="template-card rounded-xl border border-neutral-200 bg-white shadow-2xs flex flex-col overflow-hidden">
-            <div class="px-4 py-3 bg-neutral-950 text-white border-b-2 border-[#00f584] flex items-center justify-between gap-2">
+          <div data-template-cat="slip-fall" class="template-card rounded-xl border border-slate-200 bg-white shadow-2xs flex flex-col overflow-hidden">
+            <div class="px-4 py-3 bg-[#262f3b] text-white border-b-2 border-[#00f584] flex items-center justify-between gap-2">
               <div class="flex items-center gap-2.5">
                 <span class="w-6 h-6 rounded-md bg-[#00f584] text-black text-xs font-extrabold flex items-center justify-center">2</span>
                 <div>
@@ -1674,14 +1665,14 @@ ADDITIONAL INFORMATION:</pre>
                 </div>
               </div>
               <div class="flex items-center gap-1.5">
-                <button onclick="resetTemplate(this)" class="tpl-reset-btn hidden px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-neutral-800 hover:bg-neutral-700 text-white border border-neutral-700 transition-colors cursor-pointer" title="Reset template text">Reset</button>
+                <button onclick="resetTemplate(this)" class="tpl-reset-btn hidden px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#1c222b] hover:bg-[#14181f] text-white border border-[#333f4f] transition-colors cursor-pointer" title="Reset template text">Reset</button>
                 <button onclick="copyTemplateBlock(this, 'Slip and Fall')" class="copy-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#00f584] hover:bg-[#00c96c] text-black text-xs font-extrabold shadow-2xs transition-colors cursor-pointer min-w-[88px] justify-center">
                   Copy
                 </button>
               </div>
             </div>
-            <div class="p-4 flex-1 bg-neutral-50">
-              <pre class="template-statement font-mono text-xs text-black whitespace-pre-wrap leading-relaxed bg-white p-3.5 rounded-xl border border-neutral-200 focus:outline-none focus:border-black focus:ring-2 focus:ring-[#00f584]">Confirm name and address: 
+            <div class="p-4 flex-1 bg-[#f8fafc]">
+              <pre class="template-statement font-mono text-xs text-[#14181f] whitespace-pre-wrap leading-relaxed bg-white p-3.5 rounded-xl border border-slate-200 focus:outline-none focus:border-black focus:ring-2 focus:ring-[#00f584]">Confirm name and address: 
 Confirm phone number: 
 Date, time and location of accident: 
 Actions prior to accident - walking, running, looking at floor or upward: 
@@ -1701,8 +1692,8 @@ Medical bills: EXPLAINED NMPP</pre>
           </div>
 
           <!-- Template 3: Any Other Type of Injury -->
-          <div data-template-cat="other-injury" class="template-card rounded-xl border border-neutral-200 bg-white shadow-2xs flex flex-col overflow-hidden">
-            <div class="px-4 py-3 bg-neutral-950 text-white border-b-2 border-[#00f584] flex items-center justify-between gap-2">
+          <div data-template-cat="other-injury" class="template-card rounded-xl border border-slate-200 bg-white shadow-2xs flex flex-col overflow-hidden">
+            <div class="px-4 py-3 bg-[#262f3b] text-white border-b-2 border-[#00f584] flex items-center justify-between gap-2">
               <div class="flex items-center gap-2.5">
                 <span class="w-6 h-6 rounded-md bg-[#00f584] text-black text-xs font-extrabold flex items-center justify-center">3</span>
                 <div>
@@ -1711,14 +1702,14 @@ Medical bills: EXPLAINED NMPP</pre>
                 </div>
               </div>
               <div class="flex items-center gap-1.5">
-                <button onclick="resetTemplate(this)" class="tpl-reset-btn hidden px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-neutral-800 hover:bg-neutral-700 text-white border border-neutral-700 transition-colors cursor-pointer" title="Reset template text">Reset</button>
+                <button onclick="resetTemplate(this)" class="tpl-reset-btn hidden px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#1c222b] hover:bg-[#14181f] text-white border border-[#333f4f] transition-colors cursor-pointer" title="Reset template text">Reset</button>
                 <button onclick="copyTemplateBlock(this, 'Any Other Type of Injury')" class="copy-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#00f584] hover:bg-[#00c96c] text-black text-xs font-extrabold shadow-2xs transition-colors cursor-pointer min-w-[88px] justify-center">
                   Copy
                 </button>
               </div>
             </div>
-            <div class="p-4 flex-1 bg-neutral-50">
-              <pre class="template-statement font-mono text-xs text-black whitespace-pre-wrap leading-relaxed bg-white p-3.5 rounded-xl border border-neutral-200 focus:outline-none focus:border-black focus:ring-2 focus:ring-[#00f584]">Confirm name and address: 
+            <div class="p-4 flex-1 bg-[#f8fafc]">
+              <pre class="template-statement font-mono text-xs text-[#14181f] whitespace-pre-wrap leading-relaxed bg-white p-3.5 rounded-xl border border-slate-200 focus:outline-none focus:border-black focus:ring-2 focus:ring-[#00f584]">Confirm name and address: 
 Confirm phone number: 
 Date, time and location of accident: 
 Actions prior to accident - walking, running, looking at floor or upward: 
@@ -1734,8 +1725,8 @@ Medical bills: EXPLAINED NMPP</pre>
           </div>
 
           <!-- Template 4: CM Child Fell From Cart -->
-          <div data-template-cat="child-cart" class="template-card rounded-xl border border-neutral-200 bg-white shadow-2xs flex flex-col overflow-hidden">
-            <div class="px-4 py-3 bg-neutral-950 text-white border-b-2 border-[#00f584] flex items-center justify-between gap-2">
+          <div data-template-cat="child-cart" class="template-card rounded-xl border border-slate-200 bg-white shadow-2xs flex flex-col overflow-hidden">
+            <div class="px-4 py-3 bg-[#262f3b] text-white border-b-2 border-[#00f584] flex items-center justify-between gap-2">
               <div class="flex items-center gap-2.5">
                 <span class="w-6 h-6 rounded-md bg-[#00f584] text-black text-xs font-extrabold flex items-center justify-center">4</span>
                 <div>
@@ -1744,14 +1735,14 @@ Medical bills: EXPLAINED NMPP</pre>
                 </div>
               </div>
               <div class="flex items-center gap-1.5">
-                <button onclick="resetTemplate(this)" class="tpl-reset-btn hidden px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-neutral-800 hover:bg-neutral-700 text-white border border-neutral-700 transition-colors cursor-pointer" title="Reset template text">Reset</button>
+                <button onclick="resetTemplate(this)" class="tpl-reset-btn hidden px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#1c222b] hover:bg-[#14181f] text-white border border-[#333f4f] transition-colors cursor-pointer" title="Reset template text">Reset</button>
                 <button onclick="copyTemplateBlock(this, 'CM Child Fell From Cart')" class="copy-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#00f584] hover:bg-[#00c96c] text-black text-xs font-extrabold shadow-2xs transition-colors cursor-pointer min-w-[88px] justify-center">
                   Copy
                 </button>
               </div>
             </div>
-            <div class="p-4 flex-1 bg-neutral-50">
-              <pre class="template-statement font-mono text-xs text-black whitespace-pre-wrap leading-relaxed bg-white p-3.5 rounded-xl border border-neutral-200 focus:outline-none focus:border-black focus:ring-2 focus:ring-[#00f584]">Confirm name and address:  
+            <div class="p-4 flex-1 bg-[#f8fafc]">
+              <pre class="template-statement font-mono text-xs text-[#14181f] whitespace-pre-wrap leading-relaxed bg-white p-3.5 rounded-xl border border-slate-200 focus:outline-none focus:border-black focus:ring-2 focus:ring-[#00f584]">Confirm name and address:  
 Confirm age and social security number if applicable:  
 Description of the incident:  
 Describe how incident occurred:  
@@ -1769,8 +1760,8 @@ What type of treatment and duration:
           </div>
 
           <!-- Template 5: CM Bascart -->
-          <div data-template-cat="bascart" class="template-card rounded-xl border border-neutral-200 bg-white shadow-2xs flex flex-col overflow-hidden">
-            <div class="px-4 py-3 bg-neutral-950 text-white border-b-2 border-[#00f584] flex items-center justify-between gap-2">
+          <div data-template-cat="bascart" class="template-card rounded-xl border border-slate-200 bg-white shadow-2xs flex flex-col overflow-hidden">
+            <div class="px-4 py-3 bg-[#262f3b] text-white border-b-2 border-[#00f584] flex items-center justify-between gap-2">
               <div class="flex items-center gap-2.5">
                 <span class="w-6 h-6 rounded-md bg-[#00f584] text-black text-xs font-extrabold flex items-center justify-center">5</span>
                 <div>
@@ -1779,14 +1770,14 @@ What type of treatment and duration:
                 </div>
               </div>
               <div class="flex items-center gap-1.5">
-                <button onclick="resetTemplate(this)" class="tpl-reset-btn hidden px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-neutral-800 hover:bg-neutral-700 text-white border border-neutral-700 transition-colors cursor-pointer" title="Reset template text">Reset</button>
+                <button onclick="resetTemplate(this)" class="tpl-reset-btn hidden px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#1c222b] hover:bg-[#14181f] text-white border border-[#333f4f] transition-colors cursor-pointer" title="Reset template text">Reset</button>
                 <button onclick="copyTemplateBlock(this, 'CM Bascart')" class="copy-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#00f584] hover:bg-[#00c96c] text-black text-xs font-extrabold shadow-2xs transition-colors cursor-pointer min-w-[88px] justify-center">
                   Copy
                 </button>
               </div>
             </div>
-            <div class="p-4 flex-1 bg-neutral-50">
-              <pre class="template-statement font-mono text-xs text-black whitespace-pre-wrap leading-relaxed bg-white p-3.5 rounded-xl border border-neutral-200 focus:outline-none focus:border-black focus:ring-2 focus:ring-[#00f584]">Confirm name and address:  
+            <div class="p-4 flex-1 bg-[#f8fafc]">
+              <pre class="template-statement font-mono text-xs text-[#14181f] whitespace-pre-wrap leading-relaxed bg-white p-3.5 rounded-xl border border-slate-200 focus:outline-none focus:border-black focus:ring-2 focus:ring-[#00f584]">Confirm name and address:  
 Confirm phone number:  
 Description of incident:  
 Was an employee involved:  
@@ -1807,8 +1798,8 @@ Explain investigation process and request two estimates, current registration an
           </div>
 
           <!-- Template 6: Takeover Claim -->
-          <div data-template-cat="takeover" class="template-card rounded-xl border border-neutral-200 bg-white shadow-2xs flex flex-col overflow-hidden">
-            <div class="px-4 py-3 bg-neutral-950 text-white border-b-2 border-[#00f584] flex items-center justify-between gap-2">
+          <div data-template-cat="takeover" class="template-card rounded-xl border border-slate-200 bg-white shadow-2xs flex flex-col overflow-hidden">
+            <div class="px-4 py-3 bg-[#262f3b] text-white border-b-2 border-[#00f584] flex items-center justify-between gap-2">
               <div class="flex items-center gap-2.5">
                 <span class="w-6 h-6 rounded-md bg-[#00f584] text-black text-xs font-extrabold flex items-center justify-center">6</span>
                 <div>
@@ -1817,14 +1808,14 @@ Explain investigation process and request two estimates, current registration an
                 </div>
               </div>
               <div class="flex items-center gap-1.5">
-                <button onclick="resetTemplate(this)" class="tpl-reset-btn hidden px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-neutral-800 hover:bg-neutral-700 text-white border border-neutral-700 transition-colors cursor-pointer" title="Reset template text">Reset</button>
+                <button onclick="resetTemplate(this)" class="tpl-reset-btn hidden px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#1c222b] hover:bg-[#14181f] text-white border border-[#333f4f] transition-colors cursor-pointer" title="Reset template text">Reset</button>
                 <button onclick="copyTemplateBlock(this, 'Takeover Claim')" class="copy-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#00f584] hover:bg-[#00c96c] text-black text-xs font-extrabold shadow-2xs transition-colors cursor-pointer min-w-[88px] justify-center">
                   Copy
                 </button>
               </div>
             </div>
-            <div class="p-4 flex-1 bg-neutral-50">
-              <pre class="template-statement font-mono text-xs text-black whitespace-pre-wrap leading-relaxed bg-white p-3.5 rounded-xl border border-neutral-200 focus:outline-none focus:border-black focus:ring-2 focus:ring-[#00f584]">Requesting DIV takeover:
+            <div class="p-4 flex-1 bg-[#f8fafc]">
+              <pre class="template-statement font-mono text-xs text-[#14181f] whitespace-pre-wrap leading-relaxed bg-white p-3.5 rounded-xl border border-slate-200 focus:outline-none focus:border-black focus:ring-2 focus:ring-[#00f584]">Requesting DIV takeover:
 CN contact:
 CM contact:
 Evidence:
@@ -1840,22 +1831,28 @@ Takeover reason:</pre>
 
     </main>
 
-    <!-- Corporate Footer with Official Sedgwick Tagline Logo -->
-    <footer class="border-t-2 border-black bg-white mt-12">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-600">
-        <div class="flex items-center gap-4">
+    <!-- Corporate Charcoal Footer (#1c222b) so white-lettering LogoTagline & Sedgwick_Footer_Logo pop cleanly -->
+    <footer class="border-t-2 border-[#00f584] bg-[#1c222b] text-slate-300 mt-12">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-7 flex flex-col md:flex-row items-center justify-between gap-6 text-xs">
+        <div class="flex flex-wrap items-center gap-5">
           <img
             src="https://www.sedgwick.com/wp-content/uploads/2025/04/LogoTagline.png"
-            alt="Sedgwick — Caring Counts"
+            alt="Sedgwick — Thrive"
+            class="h-11 w-auto object-contain shrink-0"
+            onerror="this.style.display='none';"
+          />
+          <img
+            src="https://login.mysedgwick.com/assets/Images/Sedgwick_Footer_Logo.png"
+            alt="Sedgwick Official Logo"
             class="h-10 w-auto object-contain shrink-0"
             onerror="this.style.display='none';"
           />
-          <div class="border-l border-neutral-300 pl-4">
-            <div class="font-bold text-black">SEDGWICK CLAIMS MANAGEMENT SERVICES</div>
-            <div>Service Center Intake Guide &amp; Operational Reference</div>
+          <div class="border-l border-[#333f4f] pl-4">
+            <div class="font-bold text-white">SEDGWICK CLAIMS MANAGEMENT SERVICES</div>
+            <div class="text-slate-400">Service Center Intake Guide &amp; Operational Reference</div>
           </div>
         </div>
-        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-black text-[#00f584] font-semibold">
+        <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#14181f] border border-[#333f4f] text-[#00f584] font-bold shrink-0">
           For Internal Service Center Operational Use Only
         </div>
       </div>
@@ -1864,46 +1861,14 @@ Takeover reason:</pre>
 
   <script>
 // ... existing code ... -->
-    function copyTemplateBlock(buttonElement, templateName) {
-      const card = buttonElement.closest('.template-card');
-      const statementEl = card.querySelector('.template-statement');
-      const textToCopy = statementEl.textContent;
-
-      const textarea = document.createElement('textarea');
-      textarea.value = textToCopy;
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
-
-      try {
-        document.execCommand('copy');
-        const originalLabel = buttonElement.textContent.trim();
-        buttonElement.textContent = 'Copied!';
-        buttonElement.classList.remove('bg-[#00f584]', 'hover:bg-[#00c96c]', 'text-black');
-        buttonElement.classList.add('bg-white', 'text-black', 'ring-2', 'ring-[#00f584]');
-        showToast(`Copied "${templateName}" template`);
-
-        setTimeout(() => {
-          buttonElement.textContent = originalLabel;
-          buttonElement.classList.remove('bg-white', 'ring-2', 'ring-[#00f584]');
-          buttonElement.classList.add('bg-[#00f584]', 'hover:bg-[#00c96c]', 'text-black');
-        }, 1600);
-      } catch (err) {
-        showToast('Unable to copy template');
-      }
-
-      document.body.removeChild(textarea);
-    }
-
     function filterTemplates(category, activeBtn) {
       document.querySelectorAll('.tpl-filter-btn').forEach(btn => {
-        btn.classList.remove('active', 'bg-black', 'text-[#00f584]', 'font-bold', 'shadow-2xs');
-        btn.classList.add('bg-white', 'text-black', 'font-semibold', 'border', 'border-neutral-300');
+        btn.classList.remove('active', 'bg-[#1c222b]', 'text-[#00f584]', 'font-bold', 'shadow-2xs');
+        btn.classList.add('bg-white', 'text-[#14181f]', 'font-semibold', 'border', 'border-slate-300');
       });
 
-      activeBtn.classList.add('active', 'bg-black', 'text-[#00f584]', 'font-bold', 'shadow-2xs');
-      activeBtn.classList.remove('bg-white', 'font-semibold', 'border', 'border-neutral-300');
+      activeBtn.classList.add('active', 'bg-[#1c222b]', 'text-[#00f584]', 'font-bold', 'shadow-2xs');
+      activeBtn.classList.remove('bg-white', 'text-[#14181f]', 'font-semibold', 'border', 'border-slate-300');
 
       document.querySelectorAll('#templates-grid .template-card').forEach(card => {
         const cat = card.getAttribute('data-template-cat');
@@ -1919,7 +1884,7 @@ Takeover reason:</pre>
 
       if (templatesEditable) {
         modeBtn.textContent = 'Mode: Live Note Drafting (Editable)';
-        modeBtn.classList.remove('bg-neutral-900', 'text-[#00f584]', 'border-neutral-700');
+        modeBtn.classList.remove('bg-[#262f3b]', 'text-[#00f584]', 'border-[#333f4f]');
         modeBtn.classList.add('bg-[#00f584]', 'text-black', 'border-[#00f584]');
         statements.forEach(pre => {
           pre.setAttribute('contenteditable', 'true');
@@ -1929,7 +1894,7 @@ Takeover reason:</pre>
         showToast('Inline note drafting enabled — click any template to type notes');
       } else {
         modeBtn.textContent = 'Mode: Read-Only Copy';
-        modeBtn.classList.add('bg-neutral-900', 'text-[#00f584]', 'border-neutral-700');
+        modeBtn.classList.add('bg-[#262f3b]', 'text-[#00f584]', 'border-[#333f4f]');
         modeBtn.classList.remove('bg-[#00f584]', 'text-black', 'border-[#00f584]');
         statements.forEach(pre => {
           pre.removeAttribute('contenteditable');
