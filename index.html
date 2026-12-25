@@ -249,8 +249,8 @@
                     <article class="card feature-card">
                         <span class="tag">A small challenge</span>
                         <h3>Think it through.</h3>
-                        <p class="card-copy">A short riddle for your next coffee break.</p>
-                        <p class="puzzle-question" id="riddle-question">I can show you roads without traveling, rivers without water, and borders without walls. What am I?</p>
+                        <p class="card-copy" id="riddle-count">A short riddle for your next coffee break.</p>
+                        <p class="puzzle-question" id="riddle-question" aria-live="polite">I can show you roads without traveling, rivers without water, and borders without walls. What am I?</p>
                         <form id="riddle-form">
                             <label for="riddle-answer">Your answer</label>
                             <input id="riddle-answer" type="text" autocomplete="off" placeholder="Take a guess" required>
@@ -396,12 +396,84 @@
         const riddles = [
             { question: 'I can show you roads without traveling, rivers without water, and borders without walls. What am I?', answers: ['map'], reveal: 'a map' },
             { question: 'The more of me you remove, the larger I become. What am I?', answers: ['hole'], reveal: 'a hole' },
-            { question: 'I have a face and hands, but I cannot smile or wave. What am I?', answers: ['clock', 'watch'], reveal: 'a clock or a watch' }
+            { question: 'I have a face and hands, but I cannot smile or wave. What am I?', answers: ['clock', 'watch'], reveal: 'a clock or a watch' },
+            { question: 'I grow shorter as I bring light to a room, and a breath can end my work. What am I?', answers: ['candle'], reveal: 'a candle' },
+            { question: 'I follow your movements in the sun, but vanish when the light goes out. What am I?', answers: ['shadow'], reveal: 'a shadow' },
+            { question: 'Call into a canyon and I may answer with your own words. What am I?', answers: ['echo'], reveal: 'an echo' },
+            { question: 'After a shower I help you dry, although doing my job leaves me damp. What am I?', answers: ['towel'], reveal: 'a towel' },
+            { question: 'My row of teeth helps arrange your hair, but I never take a bite. What am I?', answers: ['comb', 'hair comb'], reveal: 'a comb' },
+            { question: 'Press my black and white keys and I can fill a room with music. What am I?', answers: ['piano'], reveal: 'a piano' },
+            { question: 'My rows of lettered keys help you type, but none opens a door. What am I?', answers: ['keyboard', 'computer keyboard'], reveal: 'a keyboard' },
+            { question: 'I sit in the corner of an envelope and help pay for its journey. What am I?', answers: ['stamp', 'postage stamp'], reveal: 'a postage stamp' },
+            { question: 'Fold a letter inside me, seal my flap, and write an address on my front. What am I?', answers: ['envelope'], reveal: 'an envelope' },
+            { question: 'My pages stay quiet on a shelf, but open me and you may find a whole world. What am I?', answers: ['book'], reveal: 'a book' },
+            { question: 'I am a place where you can borrow stories and bring them back for someone else. What am I?', answers: ['library'], reveal: 'a library' },
+            { question: 'I rest between pages so you can return to the exact place you stopped reading. What am I?', answers: ['bookmark', 'book mark'], reveal: 'a bookmark' },
+            { question: 'Sharpen my tip and I can leave a gray trail of words behind me. What am I?', answers: ['pencil'], reveal: 'a pencil' },
+            { question: 'I can make a pencil mark disappear by rubbing against the page. What am I?', answers: ['eraser', 'rubber'], reveal: 'an eraser' },
+            { question: 'My numbered edge helps you measure a line or draw a straight one. What am I?', answers: ['ruler'], reveal: 'a ruler' },
+            { question: 'My two blades meet when you squeeze my handles, separating paper in two. What am I?', answers: ['scissors', 'pair of scissors'], reveal: 'scissors' },
+            { question: 'Pull my little tab and two rows of teeth join to close your jacket. What am I?', answers: ['zipper', 'zip', 'zip fastener'], reveal: 'a zipper' },
+            { question: 'I have a tiny eye near my point, and thread follows me through fabric. What am I?', answers: ['needle', 'sewing needle'], reveal: 'a needle' },
+            { question: 'I pass through a small hole in your shirt to keep it closed. What am I?', answers: ['button'], reveal: 'a button' },
+            { question: 'I fold small when the sky is clear and open wide above you when it rains. What am I?', answers: ['umbrella'], reveal: 'an umbrella' },
+            { question: 'I show your face without keeping a picture, and I reverse your reflection. What am I?', answers: ['mirror'], reveal: 'a mirror' },
+            { question: 'I let daylight into a room through glass while keeping out the weather. What am I?', answers: ['window'], reveal: 'a window' },
+            { question: 'Turn me in the right lock and a closed door may open. What am I?', answers: ['key', 'door key'], reveal: 'a key' },
+            { question: 'My rungs help you climb, but I need somewhere to lean or stand. What am I?', answers: ['ladder'], reveal: 'a ladder' },
+            { question: 'I give travelers a way across a river without getting their feet wet. What am I?', answers: ['bridge'], reveal: 'a bridge' },
+            { question: 'I carry a road or railway through a mountain instead of over it. What am I?', answers: ['tunnel'], reveal: 'a tunnel' },
+            { question: 'My red, yellow, and green lights tell traffic when to stop or go. What am I?', answers: ['traffic light', 'stoplight', 'stop light', 'traffic signal'], reveal: 'a traffic light' },
+            { question: 'My magnetic needle helps a traveler find north. What am I?', answers: ['compass', 'magnetic compass'], reveal: 'a compass' },
+            { question: 'Spin me on my stand to see a miniature Earth, oceans and all. What am I?', answers: ['globe', 'world globe'], reveal: 'a globe' },
+            { question: 'My numbered squares organize months and help you remember a date. What am I?', answers: ['calendar'], reveal: 'a calendar' },
+            { question: 'Turn me over and sand slowly travels from my top chamber to my bottom one. What am I?', answers: ['hourglass', 'sand timer', 'sandglass'], reveal: 'an hourglass' },
+            { question: 'I measure how hot or cold something is and show the result as a temperature. What am I?', answers: ['thermometer'], reveal: 'a thermometer' },
+            { question: 'Open my insulated door to find food kept cool on shelves. What am I?', answers: ['refrigerator', 'fridge'], reveal: 'a refrigerator' },
+            { question: 'Fill me with water, heat me up, and I may whistle when it is time for tea. What am I?', answers: ['kettle', 'tea kettle'], reveal: 'a kettle' },
+            { question: 'Put slices of bread in my slots, and they pop up warmer and browner. What am I?', answers: ['toaster'], reveal: 'a toaster' },
+            { question: 'My many small holes let water escape while holding pasta back. What am I?', answers: ['colander', 'strainer', 'sieve'], reveal: 'a colander' },
+            { question: 'I soak up a spill and can release the water again when squeezed. What am I?', answers: ['sponge'], reveal: 'a sponge' },
+            { question: 'Add water and rub me between your hands to make cleaning bubbles. What am I?', answers: ['soap', 'bar of soap'], reveal: 'soap' },
+            { question: 'My bristles and a little toothpaste help clean your teeth. What am I?', answers: ['toothbrush', 'tooth brush'], reveal: 'a toothbrush' },
+            { question: 'Push me across the floor and my bristles gather dust into a pile. What am I?', answers: ['broom'], reveal: 'a broom' },
+            { question: 'A broom sweeps dirt onto me so it can be carried to the bin. What am I?', answers: ['dustpan', 'dust pan'], reveal: 'a dustpan' },
+            { question: 'I store energy for a device, and may need recharging or replacing when empty. What am I?', answers: ['battery', 'batteries'], reveal: 'a battery' },
+            { question: 'Carry me in the dark and switch me on to send a beam ahead. What am I?', answers: ['flashlight', 'torch', 'electric torch'], reveal: 'a flashlight' },
+            { question: 'Look through me at the night sky and distant planets can appear closer. What am I?', answers: ['telescope'], reveal: 'a telescope' },
+            { question: 'My lenses let both of your eyes get a closer look at distant birds. What am I?', answers: ['binoculars', 'pair of binoculars'], reveal: 'binoculars' },
+            { question: 'My lenses reveal tiny details in a sample placed on a slide. What am I?', answers: ['microscope'], reveal: 'a microscope' },
+            { question: 'Press my shutter to capture a scene as an image. What am I?', answers: ['camera', 'digital camera'], reveal: 'a camera' },
+            { question: 'I preserve a moment as an image, though the moment itself has passed. What am I?', answers: ['photograph', 'photo', 'picture'], reveal: 'a photograph' },
+            { question: 'My bright beam guides ships near a coast, especially after dark. What am I?', answers: ['lighthouse', 'light house'], reveal: 'a lighthouse' },
+            { question: 'A shoe can leave me in soft sand, showing where someone walked. What am I?', answers: ['footprint', 'footprints', 'shoeprint', 'shoe print'], reveal: 'a footprint' },
+            { question: 'Sunlight and raindrops can make my colorful arc appear in the sky. What am I?', answers: ['rainbow'], reveal: 'a rainbow' },
+            { question: 'I fall from a winter cloud as a tiny ice crystal and melt in your warm hand. What am I?', answers: ['snowflake', 'snow flake'], reveal: 'a snowflake' },
+            { question: 'I mark your place on a computer screen and move when you use a mouse. What am I?', answers: ['cursor', 'pointer', 'mouse pointer', 'mouse cursor'], reveal: 'a cursor' },
+            { question: 'I hold a collection of songs in an order you can choose and play again. What am I?', answers: ['playlist', 'play list'], reveal: 'a playlist' },
+            { question: 'I receive a message on paper when a printer puts ink onto my blank surface. What am I?', answers: ['paper', 'sheet of paper', 'page'], reveal: 'a sheet of paper' },
+            { question: 'My rotating blades move air around a room when you switch me on. What am I?', answers: ['fan', 'electric fan'], reveal: 'a fan' },
+            { question: 'I cover a bed and can keep you warm without producing heat of my own. What am I?', answers: ['blanket', 'comforter', 'duvet', 'quilt'], reveal: 'a blanket' },
+            { question: 'I mark the edge of a swimming pool with numbers that tell you how deep the water is. What am I?', answers: ['depth marker', 'depth marking', 'depth markers'], reveal: 'a depth marker' },
+            { question: 'I carry a plant and its soil indoors, usually with a hole to let extra water drain. What am I?', answers: ['pot', 'plant pot', 'flowerpot', 'flower pot', 'planter'], reveal: 'a plant pot' }
         ];
         let riddleIndex = 0;
         const riddleQuestion = document.getElementById('riddle-question');
         const riddleAnswer = document.getElementById('riddle-answer');
         const riddleFeedback = document.getElementById('riddle-feedback');
+        const riddleCount = document.getElementById('riddle-count');
+        function shuffleRiddles(previousRiddle = null) {
+            for (let i = riddles.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [riddles[i], riddles[j]] = [riddles[j], riddles[i]];
+            }
+            if (riddles.length > 1 && riddles[0] === previousRiddle) {
+                [riddles[0], riddles[1]] = [riddles[1], riddles[0]];
+            }
+        }
+        shuffleRiddles();
+        riddleQuestion.textContent = riddles[riddleIndex].question;
+        riddleCount.textContent = `Riddle 1 of ${riddles.length}`;
         document.getElementById('riddle-form').addEventListener('submit', event => {
             event.preventDefault();
             const answer = riddleAnswer.value.trim().toLowerCase().replace(/^(a|an|the)\s+/, '').replace(/[.!?]+$/, '').trim();
@@ -413,8 +485,13 @@
             riddleFeedback.textContent = `The answer is ${riddles[riddleIndex].reveal}.`;
         });
         document.getElementById('next-riddle').addEventListener('click', () => {
-            riddleIndex = (riddleIndex + 1) % riddles.length;
+            riddleIndex++;
+            if (riddleIndex === riddles.length) {
+                shuffleRiddles(riddles[riddleIndex - 1]);
+                riddleIndex = 0;
+            }
             riddleQuestion.textContent = riddles[riddleIndex].question;
+            riddleCount.textContent = `Riddle ${riddleIndex + 1} of ${riddles.length}`;
             riddleAnswer.value = '';
             riddleFeedback.textContent = '';
         });
