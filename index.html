@@ -30,7 +30,7 @@
             line-height: 1.6;
         }
         a { color: inherit; }
-        button, input, textarea { font: inherit; }
+        button, input, textarea, select { font: inherit; }
         button, a { -webkit-tap-highlight-color: transparent; }
         :focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; }
         .shell { width: min(1120px, calc(100% - 3rem)); margin: 0 auto; }
@@ -96,7 +96,7 @@
         .hero-aside p { color: var(--muted); font-size: .9rem; }
         .hero-aside strong { display: block; margin-bottom: .45rem; color: var(--text); font-size: 1rem; }
         .hero-aside .aside-number { color: var(--orange); font: 600 .7rem 'JetBrains Mono', monospace; }
-        section { scroll-margin-top: 1.5rem; }
+        section, article[id] { scroll-margin-top: 1.5rem; }
         .section { padding: 4rem 0; border-top: 1px solid var(--line); }
         .section-top { display: flex; align-items: end; justify-content: space-between; gap: 1.5rem; margin-bottom: 1.7rem; }
         .section-top h2 { margin: 0; font-size: clamp(2rem, 3.8vw, 3rem); line-height: 1.1; letter-spacing: -.06em; }
@@ -121,7 +121,7 @@
         .feature-card h3 { margin: .55rem 0 .6rem; font-size: 1.4rem; letter-spacing: -.04em; }
         .puzzle-question { min-height: 5rem; margin: 1.5rem 0; font-size: 1.15rem; font-weight: 700; line-height: 1.5; }
         label { display: block; margin-bottom: .5rem; color: var(--muted); font-size: .78rem; font-weight: 700; }
-        input, textarea {
+        input, textarea, select {
             width: 100%;
             padding: .8rem;
             border: 1px solid #53615e;
@@ -139,6 +139,22 @@
         .timer-modes [aria-pressed="true"] { border-color: var(--lime); color: var(--lime); }
         .notes-card { margin-top: 1rem; }
         .notes-layout { display: grid; grid-template-columns: .7fr 1.3fr; gap: 2rem; }
+        .game-card { margin-top: 1rem; }
+        .game-board { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; width: min(100%, 240px); }
+        .game-cell {
+            aspect-ratio: 1;
+            border: 1px solid #53615e;
+            border-radius: 8px;
+            background: #10171b;
+            color: var(--lime);
+            font-size: 2rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .game-cell:hover:not(:disabled) { border-color: var(--lime); }
+        .game-cell:disabled { opacity: 1; cursor: default; }
+        .tool-result { margin: 1rem 0 0; color: var(--lime); font: 600 1rem 'JetBrains Mono', monospace; overflow-wrap: anywhere; }
+        .tool-fields { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
         .fact-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
         .fact-card { background: transparent; }
         .fact-number { display: block; margin: 1rem 0; color: var(--lime); font-size: 2.5rem; font-weight: 800; line-height: 1; letter-spacing: -.06em; }
@@ -161,6 +177,7 @@
             .section { padding: 3rem 0; }
             .section-top { align-items: flex-start; flex-direction: column; }
             .puzzle-question { min-height: 0; }
+            .tool-fields { grid-template-columns: 1fr; }
             footer { flex-direction: column; }
         }
         @media (prefers-reduced-motion: reduce) {
@@ -174,8 +191,9 @@
         <header class="site-header">
             <a class="brand" href="#top"><img src="LogoS.png" alt=""> SEETHINGWORD</a>
             <nav class="site-nav" aria-label="Main navigation">
-                <a href="#projects">Projects</a>
-                <a href="#play">Play &amp; tools</a>
+                <a href="#things-to-do">Things to do</a>
+                <a href="#play">Play</a>
+                <a href="#tools">Tools</a>
                 <a href="#discover">Discover</a>
             </nav>
         </header>
@@ -185,8 +203,8 @@
                 <div>
                     <p class="eyebrow">A useful little corner of the internet</p>
                     <h1>Stay curious.<br><span>Make yourself at home.</span></h1>
-                    <p class="hero-copy">A place to explore projects, take a brain break, and find something interesting along the way. Pick a spot and have a look around.</p>
-                    <a class="button" href="#play">Find something to do <span aria-hidden="true">↘</span></a>
+                    <p class="hero-copy">A place to play, try useful tools, and find something interesting along the way. Pick a spot and have a look around.</p>
+                    <a class="button" href="#things-to-do">Find something to do <span aria-hidden="true">↘</span></a>
                 </div>
                 <aside class="hero-aside">
                     <p class="aside-number">A LITTLE BIT OF EVERYTHING / 01</p>
@@ -195,29 +213,29 @@
                 </aside>
             </div>
 
-            <section id="projects" class="section">
+            <section id="things-to-do" class="section">
                 <div class="section-top">
-                    <div><p class="eyebrow">01 / Explore</p><h2>Things to dig into.</h2></div>
-                    <p>Projects and resources from around the site, gathered in one place.</p>
+                    <div><p class="eyebrow">01 / Explore</p><h2>Things to do.</h2></div>
+                    <p>Play a game, get something done, or learn a little something new.</p>
                 </div>
                 <div class="grid project-grid">
-                    <a class="card project-card" href="CFCMonitor/documentation.html">
-                        <span class="tag">Project / Documentation</span>
-                        <h3>CFC Monitor</h3>
-                        <p>Explore the guide to the Cosmic Fox Corps Monitor for Star Citizen.</p>
-                        <span class="arrow" aria-hidden="true">↗</span>
+                    <a class="card project-card" href="#play">
+                        <span class="tag">Play / Brain break</span>
+                        <h3>Challenge yourself</h3>
+                        <p>Solve a riddle or play a round of tic-tac-toe.</p>
+                        <span class="arrow" aria-hidden="true">↓</span>
                     </a>
-                    <a class="card project-card" href="CFCMonitor/CFC-achievement-guide.html">
-                        <span class="tag">Guide / Star Citizen</span>
-                        <h3>Achievement guide</h3>
-                        <p>Take a closer look at the CFC Monitor achievement system.</p>
-                        <span class="arrow" aria-hidden="true">↗</span>
+                    <a class="card project-card" href="#tools">
+                        <span class="tag">Tools / Everyday</span>
+                        <h3>Make something easier</h3>
+                        <p>Count words and characters, or convert common measurements.</p>
+                        <span class="arrow" aria-hidden="true">↓</span>
                     </a>
-                    <a class="card project-card" href="https://github.com/seethingword">
-                        <span class="tag">Elsewhere / GitHub</span>
-                        <h3>More on GitHub</h3>
-                        <p>Browse repositories and see what else is being built.</p>
-                        <span class="arrow" aria-hidden="true">↗</span>
+                    <a class="card project-card" href="#discover">
+                        <span class="tag">Discover / Curiosities</span>
+                        <h3>Learn something new</h3>
+                        <p>Explore a few surprising facts about our world and beyond.</p>
+                        <span class="arrow" aria-hidden="true">↓</span>
                     </a>
                 </div>
             </section>
@@ -260,6 +278,28 @@
                         <p class="feedback" id="timer-feedback" role="status">Ready when you are. Keep this page open.</p>
                     </article>
                 </div>
+                <article class="card feature-card game-card" id="game">
+                    <div class="notes-layout">
+                        <div>
+                            <span class="tag">A quick game</span>
+                            <h3>Tic-tac-toe.</h3>
+                            <p class="card-copy">You're X, the computer is O. Get three in a row to win.</p>
+                            <p class="feedback" id="game-feedback" role="status">Your turn. Pick a square.</p>
+                            <button class="button secondary" id="game-reset" type="button">New game</button>
+                        </div>
+                        <div class="game-board" role="group" aria-label="Tic-tac-toe board">
+                            <button class="game-cell" type="button" data-cell="0" aria-label="Top left, empty"></button>
+                            <button class="game-cell" type="button" data-cell="1" aria-label="Top center, empty"></button>
+                            <button class="game-cell" type="button" data-cell="2" aria-label="Top right, empty"></button>
+                            <button class="game-cell" type="button" data-cell="3" aria-label="Middle left, empty"></button>
+                            <button class="game-cell" type="button" data-cell="4" aria-label="Center, empty"></button>
+                            <button class="game-cell" type="button" data-cell="5" aria-label="Middle right, empty"></button>
+                            <button class="game-cell" type="button" data-cell="6" aria-label="Bottom left, empty"></button>
+                            <button class="game-cell" type="button" data-cell="7" aria-label="Bottom center, empty"></button>
+                            <button class="game-cell" type="button" data-cell="8" aria-label="Bottom right, empty"></button>
+                        </div>
+                    </div>
+                </article>
                 <article class="card feature-card notes-card">
                     <div class="notes-layout">
                         <div>
@@ -280,9 +320,50 @@
                 </article>
             </section>
 
+            <section id="tools" class="section">
+                <div class="section-top">
+                    <div><p class="eyebrow">03 / Useful things</p><h2>A little help along the way.</h2></div>
+                    <p>Simple tools that work right here in your browser.</p>
+                </div>
+                <div class="grid play-grid">
+                    <article class="card feature-card">
+                        <span class="tag">Writing / Text</span>
+                        <h3>Word counter.</h3>
+                        <p class="card-copy">Paste or write something to see its length and estimated reading time.</p>
+                        <label for="counter-text">Text to count</label>
+                        <textarea id="counter-text" placeholder="Type or paste text here..."></textarea>
+                        <p class="tool-result" id="text-count">0 words · 0 characters</p>
+                        <p class="card-copy" id="reading-time">Reading time: 0 minutes</p>
+                    </article>
+                    <article class="card feature-card">
+                        <span class="tag">Everyday / Convert</span>
+                        <h3>Quick converter.</h3>
+                        <p class="card-copy">Convert distance, weight, or temperature without leaving the page.</p>
+                        <div class="tool-fields">
+                            <div>
+                                <label for="convert-value">Amount</label>
+                                <input id="convert-value" type="number" step="any" value="1">
+                            </div>
+                            <div>
+                                <label for="convert-type">Conversion</label>
+                                <select id="convert-type">
+                                    <option value="km-mi">Kilometers → miles</option>
+                                    <option value="mi-km">Miles → kilometers</option>
+                                    <option value="kg-lb">Kilograms → pounds</option>
+                                    <option value="lb-kg">Pounds → kilograms</option>
+                                    <option value="c-f">Celsius → Fahrenheit</option>
+                                    <option value="f-c">Fahrenheit → Celsius</option>
+                                </select>
+                            </div>
+                        </div>
+                        <p class="tool-result" id="convert-result" aria-live="polite"></p>
+                    </article>
+                </div>
+            </section>
+
             <section id="discover" class="section">
                 <div class="section-top">
-                    <div><p class="eyebrow">03 / A little perspective</p><h2>Worth knowing.</h2></div>
+                    <div><p class="eyebrow">04 / A little perspective</p><h2>Worth knowing.</h2></div>
                     <p>Three small reminders that the world is a pretty interesting place.</p>
                 </div>
                 <div class="grid fact-grid">
@@ -337,6 +418,95 @@
             riddleAnswer.value = '';
             riddleFeedback.textContent = '';
         });
+
+        const gameCells = [...document.querySelectorAll('.game-cell')];
+        const gameFeedback = document.getElementById('game-feedback');
+        const cellNames = ['Top left', 'Top center', 'Top right', 'Middle left', 'Center', 'Middle right', 'Bottom left', 'Bottom center', 'Bottom right'];
+        const winningLines = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
+        let board = Array(9).fill('');
+        let gameOver = false;
+        function hasWon(player) {
+            return winningLines.some(line => line.every(index => board[index] === player));
+        }
+        function renderBoard() {
+            gameCells.forEach((cell, index) => {
+                cell.textContent = board[index];
+                cell.setAttribute('aria-label', `${cellNames[index]}, ${board[index] || 'empty'}`);
+                cell.disabled = gameOver || board[index] !== '';
+            });
+        }
+        function finishTurn(player) {
+            if (hasWon(player)) {
+                gameOver = true;
+                gameFeedback.textContent = player === 'X' ? 'You win! Play again?' : 'Computer wins. Try another round?';
+            } else if (board.every(Boolean)) {
+                gameOver = true;
+                gameFeedback.textContent = "It's a draw. Play again?";
+            }
+            return gameOver;
+        }
+        function findWinningMove(player) {
+            return board.findIndex((square, index) => {
+                if (square) return false;
+                board[index] = player;
+                const wins = hasWon(player);
+                board[index] = '';
+                return wins;
+            });
+        }
+        gameCells.forEach((cell, index) => cell.addEventListener('click', () => {
+            if (gameOver || board[index]) return;
+            board[index] = 'X';
+            if (!finishTurn('X')) {
+                let move = findWinningMove('O');
+                if (move === -1) move = findWinningMove('X');
+                if (move === -1) move = [4, 0, 2, 6, 8, 1, 3, 5, 7].find(position => !board[position]);
+                board[move] = 'O';
+                if (!finishTurn('O')) gameFeedback.textContent = `Computer chose ${cellNames[move].toLowerCase()}. Your turn.`;
+            }
+            renderBoard();
+        }));
+        document.getElementById('game-reset').addEventListener('click', () => {
+            board = Array(9).fill('');
+            gameOver = false;
+            gameFeedback.textContent = 'Your turn. Pick a square.';
+            renderBoard();
+        });
+
+        const counterText = document.getElementById('counter-text');
+        counterText.addEventListener('input', () => {
+            const text = counterText.value;
+            const words = text.trim() ? text.trim().split(/\s+/u).length : 0;
+            const characters = Array.from(text).length;
+            const minutes = Math.ceil(words / 200);
+            document.getElementById('text-count').textContent = `${words} ${words === 1 ? 'word' : 'words'} · ${characters} ${characters === 1 ? 'character' : 'characters'}`;
+            document.getElementById('reading-time').textContent = `Reading time: ${minutes} ${minutes === 1 ? 'minute' : 'minutes'}${words ? ' (at 200 words per minute)' : ''}`;
+        });
+
+        const convertValue = document.getElementById('convert-value');
+        const convertType = document.getElementById('convert-type');
+        const convertResult = document.getElementById('convert-result');
+        const conversions = {
+            'km-mi': { convert: value => value / 1.609344, unit: 'mi' },
+            'mi-km': { convert: value => value * 1.609344, unit: 'km' },
+            'kg-lb': { convert: value => value / 0.45359237, unit: 'lb' },
+            'lb-kg': { convert: value => value * 0.45359237, unit: 'kg' },
+            'c-f': { convert: value => value * 9 / 5 + 32, unit: '°F' },
+            'f-c': { convert: value => (value - 32) * 5 / 9, unit: '°C' }
+        };
+        function updateConversion() {
+            if (convertValue.value === '') {
+                convertResult.textContent = 'Enter a number to convert.';
+                return;
+            }
+            const result = conversions[convertType.value].convert(convertValue.valueAsNumber);
+            convertResult.textContent = Number.isFinite(result)
+                ? `${new Intl.NumberFormat(undefined, { maximumFractionDigits: 4 }).format(result)} ${conversions[convertType.value].unit}`
+                : 'Enter a valid number within the supported range.';
+        }
+        convertValue.addEventListener('input', updateConversion);
+        convertType.addEventListener('change', updateConversion);
+        updateConversion();
 
         const timerDisplay = document.getElementById('timer-display');
         const timerStart = document.getElementById('timer-start');
