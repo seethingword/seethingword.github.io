@@ -11,1178 +11,415 @@
     
     <style>
         :root {
-            --bg-dark: #090a0f;
-            --card-bg: rgba(18, 22, 33, 0.75);
-            --card-border: rgba(0, 245, 212, 0.15);
-            --cyan: #00f5d4;
-            --purple: #9d4edd;
-            --text-main: #f8f9fa;
-            --text-muted: #64748b;
+            color-scheme: dark;
+            --bg: #10151b;
+            --panel: #1b242c;
+            --line: #39454c;
+            --text: #f4f1e8;
+            --muted: #b7c1bd;
+            --lime: #d3ef8f;
+            --orange: #f4b888;
         }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
         body {
-            background-color: var(--bg-dark);
-            color: var(--text-main);
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
             font-family: 'Plus Jakarta Sans', sans-serif;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            overflow-x: hidden;
-            position: relative;
-            padding-bottom: 270px;
+            line-height: 1.6;
         }
-
-        body.crt-mode::after {
-            content: " ";
-            display: block;
-            position: fixed;
-            top: 0; left: 0; bottom: 0; right: 0;
-            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.35) 50%), 
-                        linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
-            z-index: 999;
-            background-size: 100% 3px, 6px 100%;
-            pointer-events: none;
-        }
-
-        #particle-canvas, #matrix-canvas, #glow-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            z-index: 0;
-            pointer-events: none;
-        }
-
-        #matrix-canvas {
-            display: none;
-            opacity: 0.85;
-        }
-
-        .ambient-glow {
-            position: absolute;
-            width: 600px;
-            height: 600px;
-            background: radial-gradient(circle, rgba(157, 78, 221, 0.15) 0%, rgba(0, 245, 212, 0.08) 40%, transparent 70%);
-            top: 40%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            z-index: 1;
-            pointer-events: none;
-            filter: blur(40px);
-        }
-
-        .wrapper {
-            position: relative;
-            z-index: 10;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            gap: 1.25rem;
-            max-width: 980px;
-            width: 92%;
-            padding: 1rem 0;
-        }
-
-        .node-container {
-            position: relative;
-            width: 160px;
-            height: 160px;
+        a { color: inherit; }
+        button, input, textarea { font: inherit; }
+        button, a { -webkit-tap-highlight-color: transparent; }
+        :focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; }
+        .shell { width: min(1120px, calc(100% - 3rem)); margin: 0 auto; }
+        .site-header {
             display: flex;
             align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: transform 0.2s ease;
+            justify-content: space-between;
+            gap: 1.5rem;
+            padding: 1.4rem 0;
+            border-bottom: 1px solid var(--line);
         }
-
-        .node-container:hover {
-            transform: scale(1.05);
+        .brand { display: flex; align-items: center; gap: .75rem; text-decoration: none; font-weight: 800; letter-spacing: -.04em; }
+        .brand img { width: 34px; height: 34px; object-fit: contain; }
+        .site-nav { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+        .site-nav a { color: var(--muted); font-size: .78rem; font-weight: 700; text-decoration: none; }
+        .site-nav a:hover, .text-link:hover { color: var(--lime); }
+        .hero {
+            display: grid;
+            grid-template-columns: minmax(0, 1.35fr) minmax(250px, .65fr);
+            gap: 4rem;
+            align-items: end;
+            padding: 6rem 0 5rem;
         }
-
-        .node-svg {
-            width: 100%;
-            height: 100%;
-            filter: drop-shadow(0 0 15px rgba(0, 245, 212, 0.4)) drop-shadow(0 0 30px rgba(157, 78, 221, 0.3));
-        }
-
-        .outer-ring {
-            transform-origin: center;
-            animation: rotateClockwise 20s linear infinite;
-        }
-
-        .inner-ring {
-            transform-origin: center;
-            animation: rotateCounter 14s linear infinite;
-        }
-
-        .core-pulse {
-            transform-origin: center;
-            animation: pulseGlow 3s ease-in-out infinite alternate;
-        }
-
-        .brand-header h1 {
-            font-family: 'JetBrains Mono', monospace;
-            font-weight: 800;
-            font-size: clamp(2rem, 4.5vw, 3.4rem);
-            letter-spacing: -0.03em;
-            background: linear-gradient(135deg, #ffffff 40%, var(--cyan) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-shadow: 0 0 35px rgba(0, 245, 212, 0.3);
-        }
-
-        .interactive-grid {
-            display: flex;
-            gap: 0.75rem;
-            flex-wrap: wrap;
-            justify-content: center;
-            width: 100%;
-        }
-
-        .action-card {
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-radius: 12px;
-            padding: 0.75rem 0.85rem;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 0.25rem;
-            width: 135px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-            cursor: pointer;
-            user-select: none;
-            transition: all 0.25s ease;
-        }
-
-        .action-card:hover {
-            border-color: rgba(0, 245, 212, 0.6);
-            transform: translateY(-4px);
-            box-shadow: 0 12px 35px rgba(0, 245, 212, 0.15);
-        }
-
-        .action-card.active-mode {
-            border-color: var(--cyan);
-            background: rgba(0, 245, 212, 0.12);
-            box-shadow: 0 0 20px rgba(0, 245, 212, 0.3);
-        }
-
-        .action-icon {
-            font-size: 1.25rem;
-        }
-
-        .action-title {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.78rem;
-            font-weight: 600;
-            color: var(--text-main);
-        }
-
-        .action-sub {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.6rem;
-            color: var(--text-muted);
-        }
-
-        .select-card {
-            position: relative;
-        }
-
-        .select-card select {
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            opacity: 0;
-            cursor: pointer;
-        }
-
-        .terminal-box {
-            background: rgba(0, 0, 0, 0.6);
-            border: 1px solid rgba(0, 245, 212, 0.2);
-            border-radius: 8px;
-            padding: 0.75rem 1rem;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.75rem;
-            color: var(--cyan);
-            width: 100%;
-            max-width: 600px;
-            text-align: left;
-            min-height: 40px;
-            display: flex;
-            align-items: center;
-        }
-
-        .cursor {
-            animation: blink 1s infinite;
-        }
-
-        .synth-controls {
-            display: flex;
-            gap: 0.5rem;
-            justify-content: center;
-            align-items: center;
-            margin-bottom: 0.2rem;
-            width: 100%;
-            max-width: 900px;
-        }
-
-        .control-btn {
-            background: rgba(18, 22, 33, 0.85);
-            border: 1px solid var(--card-border);
-            color: var(--text-main);
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.65rem;
-            padding: 0.35rem 0.6rem;
-            border-radius: 6px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            user-select: none;
-            display: flex;
-            align-items: center;
-            gap: 0.3rem;
-        }
-
-        .control-btn:hover {
-            border-color: var(--cyan);
-            color: var(--cyan);
-        }
-
-        .control-btn.active {
-            background: rgba(0, 245, 212, 0.15);
-            border-color: var(--cyan);
-            color: var(--cyan);
-            box-shadow: 0 0 10px rgba(0, 245, 212, 0.3);
-        }
-
-        .octave-display {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.7rem;
-            color: var(--cyan);
-            padding: 0 0.4rem;
-        }
-
-        .piano-wrapper {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            width: 100vw;
-            background: rgba(10, 12, 18, 0.95);
-            border-top: 1px solid var(--card-border);
-            backdrop-filter: blur(15px);
-            -webkit-backdrop-filter: blur(15px);
-            padding: 0.4rem 1rem 0.8rem;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 0.35rem;
-            z-index: 100;
-            box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.8);
-            touch-action: none;
-        }
-
-        .piano-label {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.65rem;
-            color: var(--text-muted);
-            letter-spacing: 0.08em;
+        .eyebrow {
+            margin: 0 0 1rem;
+            color: var(--lime);
+            font: 600 .68rem 'JetBrains Mono', monospace;
+            letter-spacing: .12em;
             text-transform: uppercase;
         }
-
-        .piano-container {
-            position: relative;
-            display: flex;
+        h1, h2, h3, p { margin-top: 0; }
+        h1 {
+            margin-bottom: 1.4rem;
+            font-size: clamp(3.2rem, 7.3vw, 6.5rem);
+            letter-spacing: -.075em;
+            line-height: .98;
+        }
+        h1 span { color: var(--lime); }
+        .hero-copy { max-width: 580px; color: var(--muted); font-size: 1.05rem; line-height: 1.8; }
+        .button {
+            display: inline-flex;
+            align-items: center;
             justify-content: center;
-            width: 100%;
-            max-width: 900px;
-            height: 125px;
-            user-select: none;
-            touch-action: none;
-        }
-
-        #visualizer-canvas {
-            width: 100%;
-            max-width: 900px;
-            height: 65px;
-            display: none;
-            opacity: 0.95;
-            margin-bottom: -2px;
-        }
-
-        .piano-keys-white {
-            display: flex;
-            width: 100%;
-            height: 100%;
-        }
-
-        .key-white {
-            flex: 1;
-            background: linear-gradient(180deg, #e2e8f0 0%, #ffffff 100%);
-            border: 1px solid #000;
-            border-radius: 0 0 6px 6px;
-            color: #1e293b;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.68rem;
-            font-weight: 700;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: flex-end;
-            padding-bottom: 8px;
+            gap: .6rem;
+            min-height: 44px;
+            padding: .7rem 1rem;
+            border: 1px solid transparent;
+            border-radius: 7px;
+            background: var(--lime);
+            color: #172019;
+            font-size: .8rem;
+            font-weight: 800;
+            text-decoration: none;
             cursor: pointer;
-            position: relative;
-            box-shadow: inset 0 -5px 10px rgba(0,0,0,0.15), 0 4px 6px rgba(0,0,0,0.3);
-            transition: all 0.08s ease;
         }
-
-        .key-white .kb-hint {
-            position: absolute;
-            top: 8px;
-            font-size: 0.55rem;
-            color: #64748b;
-            background: rgba(0, 0, 0, 0.08);
-            padding: 1px 3px;
-            border-radius: 3px;
+        .button:hover { background: #e2f8af; }
+        .button.secondary { border-color: var(--line); background: transparent; color: var(--text); }
+        .button.secondary:hover { border-color: var(--lime); color: var(--lime); }
+        .hero-aside {
+            padding: 1.5rem 0 0 1.5rem;
+            border-left: 1px solid var(--line);
         }
-
-        .key-white:hover {
-            background: #00f5d4;
-            color: #000;
+        .hero-aside p { color: var(--muted); font-size: .9rem; }
+        .hero-aside strong { display: block; margin-bottom: .45rem; color: var(--text); font-size: 1rem; }
+        .hero-aside .aside-number { color: var(--orange); font: 600 .7rem 'JetBrains Mono', monospace; }
+        section { scroll-margin-top: 1.5rem; }
+        .section { padding: 4rem 0; border-top: 1px solid var(--line); }
+        .section-top { display: flex; align-items: end; justify-content: space-between; gap: 1.5rem; margin-bottom: 1.7rem; }
+        .section-top h2 { margin: 0; font-size: clamp(2rem, 3.8vw, 3rem); line-height: 1.1; letter-spacing: -.06em; }
+        .section-top > p { max-width: 330px; margin: 0; color: var(--muted); font-size: .9rem; }
+        .grid { display: grid; gap: 1rem; }
+        .project-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .card {
+            min-width: 0;
+            padding: 1.5rem;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: var(--panel);
         }
-
-        .key-white:active, .key-white.active {
-            background: #00f5d4;
-            color: #000;
-            box-shadow: 0 0 25px #00f5d4;
-            transform: translateY(4px);
+        .project-card { display: flex; min-height: 220px; flex-direction: column; text-decoration: none; transition: border-color .2s, transform .2s; }
+        .project-card:hover { border-color: var(--lime); transform: translateY(-3px); }
+        .tag { color: var(--orange); font: 600 .65rem 'JetBrains Mono', monospace; letter-spacing: .09em; text-transform: uppercase; }
+        .project-card h3 { margin: 1.3rem 0 .6rem; font-size: 1.2rem; letter-spacing: -.04em; }
+        .project-card p, .card-copy { color: var(--muted); font-size: .86rem; }
+        .project-card .arrow { margin-top: auto; color: var(--lime); font-size: 1.25rem; }
+        .play-grid { grid-template-columns: 1fr 1fr; }
+        .feature-card { padding: clamp(1.3rem, 3vw, 2rem); }
+        .feature-card h3 { margin: .55rem 0 .6rem; font-size: 1.4rem; letter-spacing: -.04em; }
+        .puzzle-question { min-height: 5rem; margin: 1.5rem 0; font-size: 1.15rem; font-weight: 700; line-height: 1.5; }
+        label { display: block; margin-bottom: .5rem; color: var(--muted); font-size: .78rem; font-weight: 700; }
+        input, textarea {
+            width: 100%;
+            padding: .8rem;
+            border: 1px solid #53615e;
+            border-radius: 7px;
+            background: #10171b;
+            color: var(--text);
         }
-
-        .key-black {
-            position: absolute;
-            top: 0;
-            width: 5.5%;
-            height: 60%;
-            background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
-            border: 1px solid rgba(0, 245, 212, 0.4);
-            border-radius: 0 0 4px 4px;
-            color: #ffffff;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.58rem;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: flex-end;
-            padding-bottom: 6px;
-            cursor: pointer;
-            z-index: 10;
-            box-shadow: 0 5px 10px rgba(0,0,0,0.8);
-            transition: all 0.08s ease;
+        textarea { min-height: 145px; resize: vertical; }
+        input::placeholder, textarea::placeholder { color: #929e99; }
+        .button-row { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .8rem; }
+        .feedback { min-height: 1.6em; margin: .75rem 0 0; color: var(--lime); font-size: .83rem; }
+        .timer-display { margin: .9rem 0 .5rem; font: 600 clamp(3.5rem, 7vw, 5rem)/1 'JetBrains Mono', monospace; letter-spacing: -.08em; }
+        .timer-modes { display: flex; gap: .5rem; margin-top: 1.5rem; }
+        .timer-modes button { min-height: 36px; padding: .4rem .8rem; }
+        .timer-modes [aria-pressed="true"] { border-color: var(--lime); color: var(--lime); }
+        .notes-card { margin-top: 1rem; }
+        .notes-layout { display: grid; grid-template-columns: .7fr 1.3fr; gap: 2rem; }
+        .fact-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .fact-card { background: transparent; }
+        .fact-number { display: block; margin: 1rem 0; color: var(--lime); font-size: 2.5rem; font-weight: 800; line-height: 1; letter-spacing: -.06em; }
+        .fact-card p { color: var(--muted); font-size: .88rem; }
+        .text-link { font-size: .78rem; font-weight: 700; text-underline-offset: 4px; }
+        footer { display: flex; justify-content: space-between; gap: 1rem; padding: 2rem 0 3rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .75rem; }
+        @media (max-width: 760px) {
+            .hero { grid-template-columns: 1fr; gap: 2rem; padding: 4rem 0; }
+            .hero-aside { max-width: 480px; }
+            .project-grid, .fact-grid { grid-template-columns: 1fr; }
+            .project-card { min-height: 175px; }
+            .play-grid, .notes-layout { grid-template-columns: 1fr; }
+            .notes-layout { gap: .5rem; }
         }
-
-        .key-black .kb-hint {
-            position: absolute;
-            top: 6px;
-            font-size: 0.5rem;
-            color: #94a3b8;
+        @media (max-width: 520px) {
+            .shell { width: calc(100% - 2rem); }
+            .site-header { align-items: flex-start; flex-direction: column; gap: 1rem; }
+            .site-nav { gap: 1rem; }
+            .hero { padding: 3.5rem 0; }
+            .section { padding: 3rem 0; }
+            .section-top { align-items: flex-start; flex-direction: column; }
+            .puzzle-question { min-height: 0; }
+            footer { flex-direction: column; }
         }
-
-        .key-black:hover {
-            background: #9d4edd;
-            border-color: #ffffff;
-        }
-
-        .key-black:active, .key-black.active {
-            background: #9d4edd;
-            box-shadow: 0 0 20px #9d4edd;
-            transform: translateY(3px);
-        }
-
-        footer {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.68rem;
-            color: rgba(255, 255, 255, 0.25);
-            margin-top: 0.4rem;
-            letter-spacing: 0.05em;
-        }
-
-        @keyframes rotateClockwise {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-
-        @keyframes rotateCounter {
-            from { transform: rotate(360deg); }
-            to { transform: rotate(0deg); }
-        }
-
-        @keyframes pulseGlow {
-            0% { opacity: 0.6; transform: scale(0.95); }
-            100% { opacity: 1; transform: scale(1.08); }
-        }
-
-        @keyframes blink {
-            0%, 50% { opacity: 1; }
-            51%, 100% { opacity: 0; }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .project-card { transition: none; }
         }
     </style>
 </head>
 <body>
+    <div class="shell">
+        <header class="site-header">
+            <a class="brand" href="#top"><img src="LogoS.png" alt=""> SEETHINGWORD</a>
+            <nav class="site-nav" aria-label="Main navigation">
+                <a href="#projects">Projects</a>
+                <a href="#play">Play &amp; tools</a>
+                <a href="#discover">Discover</a>
+            </nav>
+        </header>
 
-    <div class="ambient-glow"></div>
-    <canvas id="particle-canvas"></canvas>
-    <canvas id="glow-canvas"></canvas>
-    <canvas id="matrix-canvas"></canvas>
-
-    <div class="wrapper">
-        
-        <div class="node-container" id="center-node" title="Click to send power pulse">
-            <svg class="node-svg" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                    <linearGradient id="cyanGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#00f5d4" />
-                        <stop offset="100%" stop-color="#9d4edd" />
-                    </linearGradient>
-                    <linearGradient id="purpleGrad" x1="100%" y1="0%" x2="0%" y2="100%">
-                        <stop offset="0%" stop-color="#9d4edd" />
-                        <stop offset="100%" stop-color="#00f5d4" />
-                    </linearGradient>
-                </defs>
-
-                <g class="outer-ring">
-                    <polygon points="100,20 170,60 170,140 100,180 30,140 30,60" 
-                             stroke="url(#cyanGrad)" stroke-width="1.5" stroke-dasharray="8 4" fill="none" opacity="0.6"/>
-                    <circle cx="100" cy="20" r="3" fill="#00f5d4" />
-                    <circle cx="170" cy="140" r="3" fill="#9d4edd" />
-                    <circle cx="30" cy="140" r="3" fill="#00f5d4" />
-                </g>
-
-                <g class="inner-ring">
-                    <rect x="55" y="55" width="90" height="90" rx="6" 
-                          stroke="url(#purpleGrad)" stroke-width="2" fill="none" opacity="0.8" />
-                </g>
-
-                <g class="core-pulse">
-                    <circle cx="100" cy="100" r="24" fill="url(#cyanGrad)" opacity="0.25" />
-                    <circle cx="100" cy="100" r="12" fill="#00f5d4" />
-                    <circle cx="100" cy="100" r="4" fill="#ffffff" />
-                </g>
-            </svg>
-        </div>
-
-        <div class="brand-header">
-            <h1>SEETHINGWORD.COM</h1>
-        </div>
-
-        <div class="interactive-grid">
-            
-            <div class="action-card" id="toggle-matrix">
-                <div class="action-icon">🌧️</div>
-                <div class="action-title">Matrix Rain</div>
-                <div class="action-sub">Toggle Visuals</div>
+        <main id="top">
+            <div class="hero">
+                <div>
+                    <p class="eyebrow">A useful little corner of the internet</p>
+                    <h1>Stay curious.<br><span>Make yourself at home.</span></h1>
+                    <p class="hero-copy">A place to explore projects, take a brain break, and find something interesting along the way. Pick a spot and have a look around.</p>
+                    <a class="button" href="#play">Find something to do <span aria-hidden="true">↘</span></a>
+                </div>
+                <aside class="hero-aside">
+                    <p class="aside-number">A LITTLE BIT OF EVERYTHING / 01</p>
+                    <strong>Have a minute?</strong>
+                    <p>Try a riddle, put your thoughts down, or discover something new. No account needed.</p>
+                </aside>
             </div>
 
-            <div class="action-card" id="get-fortune">
-                <div class="action-icon">🔮</div>
-                <div class="action-title">Oracle</div>
-                <div class="action-sub">Transmission</div>
-            </div>
+            <section id="projects" class="section">
+                <div class="section-top">
+                    <div><p class="eyebrow">01 / Explore</p><h2>Things to dig into.</h2></div>
+                    <p>Projects and resources from around the site, gathered in one place.</p>
+                </div>
+                <div class="grid project-grid">
+                    <a class="card project-card" href="CFCMonitor/documentation.html">
+                        <span class="tag">Project / Documentation</span>
+                        <h3>CFC Monitor</h3>
+                        <p>Explore the guide to the Cosmic Fox Corps Monitor for Star Citizen.</p>
+                        <span class="arrow" aria-hidden="true">↗</span>
+                    </a>
+                    <a class="card project-card" href="CFCMonitor/CFC-achievement-guide.html">
+                        <span class="tag">Guide / Star Citizen</span>
+                        <h3>Achievement guide</h3>
+                        <p>Take a closer look at the CFC Monitor achievement system.</p>
+                        <span class="arrow" aria-hidden="true">↗</span>
+                    </a>
+                    <a class="card project-card" href="https://github.com/seethingword">
+                        <span class="tag">Elsewhere / GitHub</span>
+                        <h3>More on GitHub</h3>
+                        <p>Browse repositories and see what else is being built.</p>
+                        <span class="arrow" aria-hidden="true">↗</span>
+                    </a>
+                </div>
+            </section>
 
-            <div class="action-card" id="toggle-visualizer">
-                <div class="action-icon">📊</div>
-                <div class="action-title">Visualizer</div>
-                <div class="action-sub">Key Spectrum</div>
-            </div>
+            <section id="play" class="section">
+                <div class="section-top">
+                    <div><p class="eyebrow">02 / Take a moment</p><h2>A little break, your way.</h2></div>
+                    <p>Give your brain a puzzle, or give yourself a little room to focus.</p>
+                </div>
+                <div class="grid play-grid">
+                    <article class="card feature-card">
+                        <span class="tag">A small challenge</span>
+                        <h3>Think it through.</h3>
+                        <p class="card-copy">A short riddle for your next coffee break.</p>
+                        <p class="puzzle-question" id="riddle-question">I can show you roads without traveling, rivers without water, and borders without walls. What am I?</p>
+                        <form id="riddle-form">
+                            <label for="riddle-answer">Your answer</label>
+                            <input id="riddle-answer" type="text" autocomplete="off" placeholder="Take a guess" required>
+                            <div class="button-row">
+                                <button class="button" type="submit">Check answer</button>
+                                <button class="button secondary" id="reveal-answer" type="button">Reveal</button>
+                                <button class="button secondary" id="next-riddle" type="button">Next riddle</button>
+                            </div>
+                        </form>
+                        <p class="feedback" id="riddle-feedback" role="status"></p>
+                    </article>
+                    <article class="card feature-card">
+                        <span class="tag">A little structure</span>
+                        <h3>Make time for focus.</h3>
+                        <p class="card-copy">Pick a session, start the clock, and work on one thing at a time.</p>
+                        <div class="timer-modes" role="group" aria-label="Timer duration">
+                            <button class="button secondary" type="button" data-minutes="25" aria-pressed="true">Focus / 25 min</button>
+                            <button class="button secondary" type="button" data-minutes="5" aria-pressed="false">Break / 5 min</button>
+                        </div>
+                        <div class="timer-display" id="timer-display" aria-label="Time remaining">25:00</div>
+                        <div class="button-row">
+                            <button class="button" id="timer-start" type="button">Start timer</button>
+                            <button class="button secondary" id="timer-reset" type="button">Reset</button>
+                        </div>
+                        <p class="feedback" id="timer-feedback" role="status">Ready when you are. Keep this page open.</p>
+                    </article>
+                </div>
+                <article class="card feature-card notes-card">
+                    <div class="notes-layout">
+                        <div>
+                            <span class="tag">A place to land</span>
+                            <h3>A note to yourself.</h3>
+                            <p class="card-copy">Write down a thought, a reminder, or whatever's on your mind. Save it in this browser on this device.</p>
+                        </div>
+                        <div>
+                            <label for="quick-note">Your note</label>
+                            <textarea id="quick-note" placeholder="Start writing here..."></textarea>
+                            <div class="button-row">
+                                <button class="button" id="save-note" type="button">Save note</button>
+                                <button class="button secondary" id="clear-note" type="button">Clear saved note</button>
+                            </div>
+                            <p class="feedback" id="note-feedback" role="status"></p>
+                        </div>
+                    </div>
+                </article>
+            </section>
 
-            <div class="action-card" id="cycle-waveform">
-                <div class="action-icon">🎹</div>
-                <div class="action-title">Synth Wave</div>
-                <div class="action-sub" id="wave-label">PIANO</div>
-            </div>
-
-            <div class="action-card select-card" id="song-card">
-                <div class="action-icon">🎵</div>
-                <div class="action-title">Preset Song</div>
-                <div class="action-sub" id="song-label">Select Track</div>
-                <select id="song-select">
-                    <option value="" selected disabled>-- Select Track --</option>
-                    <option value="stranger">Stranger Things Theme</option>
-                    <option value="stop">⏹ Stop Song</option>
-                </select>
-            </div>
-
-            <div class="action-card active-mode" id="toggle-glow">
-                <div class="action-icon">✨</div>
-                <div class="action-title">Key Glow</div>
-                <div class="action-sub" id="glow-status">Particles: ON</div>
-            </div>
-
-            <div class="action-card" id="toggle-crt">
-                <div class="action-icon">📺</div>
-                <div class="action-title">CRT FX</div>
-                <div class="action-sub">Scanline Filter</div>
-            </div>
-
-        </div>
-
-        <div class="terminal-box">
-            <span id="term-text">> System initialized. Stranger Things preset loaded...</span><span class="cursor">_</span>
-        </div>
-
-        <footer>
-            &copy; <span id="year"></span> SEETHINGWORD.COM &bull; ALL SYSTEMS OPERATIONAL
-        </footer>
-
+            <section id="discover" class="section">
+                <div class="section-top">
+                    <div><p class="eyebrow">03 / A little perspective</p><h2>Worth knowing.</h2></div>
+                    <p>Three small reminders that the world is a pretty interesting place.</p>
+                </div>
+                <div class="grid fact-grid">
+                    <article class="card fact-card">
+                        <span class="tag">Beyond Earth</span>
+                        <strong class="fact-number">243 days</strong>
+                        <p>That's about how long Venus takes to rotate once. Its trip around the Sun takes only 225 Earth days.</p>
+                        <a class="text-link" href="https://spaceplace.nasa.gov/all-about-venus/en/">Read more at NASA ↗</a>
+                    </article>
+                    <article class="card fact-card">
+                        <span class="tag">Close to home</span>
+                        <strong class="fact-number">71%</strong>
+                        <p>About 71% of Earth's surface is covered by the ocean, from coastlines to its deepest reaches.</p>
+                        <a class="text-link" href="https://www.noaa.gov/ocean-coasts">Read more at NOAA ↗</a>
+                    </article>
+                    <article class="card fact-card">
+                        <span class="tag">Above us</span>
+                        <strong class="fact-number">90 minutes</strong>
+                        <p>That's roughly how long it takes the International Space Station to orbit Earth once.</p>
+                        <a class="text-link" href="https://www.nasa.gov/international-space-station/space-station-facts-and-figures/">Read more at NASA ↗</a>
+                    </article>
+                </div>
+            </section>
+        </main>
+        <footer><span>© <span id="year"></span> SEETHINGWORD.COM</span><span>Thanks for spending a little time here.</span></footer>
     </div>
-
-    <div class="piano-wrapper">
-        
-        <canvas id="visualizer-canvas"></canvas>
-
-        <div class="synth-controls">
-            <button class="control-btn" id="oct-down"><span>◀</span> - Octave [Z]</button>
-            <div class="octave-display" id="oct-label">OCT: 0</div>
-            <button class="control-btn" id="oct-up">+ Octave [X] <span>▶</span></button>
-            <button class="control-btn" id="toggle-sustain"><span>🎹</span> Sustain Pedal [SPACE]: <strong id="sus-label">OFF</strong></button>
-        </div>
-
-        <div class="piano-label">Synthesizer &bull; White Keys: A-; | Black Keys: W, E, T, Y, U, O, P</div>
-        
-        <div class="piano-container" id="piano-container">
-            <div class="key-white" data-note="C4" data-freq="261.63" data-key="a"><span class="kb-hint">A</span>C4</div>
-            <div class="key-white" data-note="D4" data-freq="293.66" data-key="s"><span class="kb-hint">S</span>D4</div>
-            <div class="key-white" data-note="E4" data-freq="329.63" data-key="d"><span class="kb-hint">D</span>E4</div>
-            <div class="key-white" data-note="F4" data-freq="349.23" data-key="f"><span class="kb-hint">F</span>F4</div>
-            <div class="key-white" data-note="G4" data-freq="392.00" data-key="g"><span class="kb-hint">G</span>G4</div>
-            <div class="key-white" data-note="A4" data-freq="440.00" data-key="h"><span class="kb-hint">H</span>A4</div>
-            <div class="key-white" data-note="B4" data-freq="493.88" data-key="j"><span class="kb-hint">J</span>B4</div>
-            <div class="key-white" data-note="C5" data-freq="523.25" data-key="k"><span class="kb-hint">K</span>C5</div>
-            <div class="key-white" data-note="D5" data-freq="587.33" data-key="l"><span class="kb-hint">L</span>D5</div>
-            <div class="key-white" data-note="E5" data-freq="659.25" data-key=";"><span class="kb-hint">;</span>E5</div>
-
-            <div class="key-black" style="left: 6.8%;" data-note="C#4" data-freq="277.18" data-key="w"><span class="kb-hint">W</span>C#</div>
-            <div class="key-black" style="left: 16.8%;" data-note="D#4" data-freq="311.13" data-key="e"><span class="kb-hint">E</span>D#</div>
-            
-            <div class="key-black" style="left: 36.8%;" data-note="F#4" data-freq="369.99" data-key="t"><span class="kb-hint">T</span>F#</div>
-            <div class="key-black" style="left: 46.8%;" data-note="G#4" data-freq="415.30" data-key="y"><span class="kb-hint">Y</span>G#</div>
-            <div class="key-black" style="left: 56.8%;" data-note="A#4" data-freq="466.16" data-key="u"><span class="kb-hint">U</span>A#</div>
-
-            <div class="key-black" style="left: 76.8%;" data-note="C#5" data-freq="554.37" data-key="o"><span class="kb-hint">O</span>C#</div>
-            <div class="key-black" style="left: 86.8%;" data-note="D#5" data-freq="622.25" data-key="p"><span class="kb-hint">P</span>D#</div>
-        </div>
-    </div>
-
     <script>
         document.getElementById('year').textContent = new Date().getFullYear();
-        const termText = document.getElementById('term-text');
 
-        function printTerm(msg) {
-            termText.textContent = `> ${msg}`;
-        }
-
-        let audioCtx;
-        let masterGain;
-        let reverbNode;
-        const waveTypes = ['piano', 'triangle', 'sawtooth', 'square', 'sine'];
-        let currentWaveIdx = 0;
-        let activePeaks = [];
-        let octaveShift = 0;
-        let sustainActive = false;
-
-        function createReverbBuffer() {
-            const sampleRate = audioCtx.sampleRate;
-            const length = sampleRate * 1.8;
-            const impulse = audioCtx.createBuffer(2, length, sampleRate);
-            for (let channel = 0; channel < 2; channel++) {
-                const channelData = impulse.getChannelData(channel);
-                for (let i = 0; i < length; i++) {
-                    channelData[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / length, 2.5);
-                }
-            }
-            return impulse;
-        }
-
-        function setupAudioEngine() {
-            if (!audioCtx) {
-                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                
-                masterGain = audioCtx.createGain();
-                masterGain.gain.setValueAtTime(0.8, audioCtx.currentTime);
-
-                reverbNode = audioCtx.createConvolver();
-                reverbNode.buffer = createReverbBuffer();
-
-                const dryGain = audioCtx.createGain();
-                const wetGain = audioCtx.createGain();
-                dryGain.gain.value = 0.75;
-                wetGain.gain.value = 0.35;
-
-                masterGain.connect(dryGain);
-                dryGain.connect(audioCtx.destination);
-
-                masterGain.connect(reverbNode);
-                reverbNode.connect(wetGain);
-                wetGain.connect(audioCtx.destination);
-            }
-            if (audioCtx.state === 'suspended') {
-                audioCtx.resume();
-            }
-        }
-
-        function playTone(baseFreq, keyEl = null, customDecay = null) {
-            if (!baseFreq || baseFreq <= 0) return;
-            setupAudioEngine();
-
-            const selectedWave = waveTypes[currentWaveIdx];
-            const now = audioCtx.currentTime;
-            const freq = baseFreq * Math.pow(2, octaveShift);
-            const decayTime = customDecay || (sustainActive ? 3.2 : 1.4);
-
-            if (selectedWave === 'piano') {
-                const osc1 = audioCtx.createOscillator();
-                const osc2 = audioCtx.createOscillator();
-                const osc3 = audioCtx.createOscillator();
-                
-                const noteGain = audioCtx.createGain();
-                const filter = audioCtx.createBiquadFilter();
-
-                osc1.type = 'triangle';
-                osc2.type = 'sine';
-                osc3.type = 'sine';
-
-                osc1.frequency.setValueAtTime(freq, now);
-                osc2.frequency.setValueAtTime(freq * 2.002, now);
-                osc3.frequency.setValueAtTime(freq * 3.005, now);
-
-                filter.type = 'lowpass';
-                filter.frequency.setValueAtTime(Math.min( freq * 6, 8000 ), now);
-                filter.frequency.exponentialRampToValueAtTime(120, now + decayTime);
-
-                const volumeScale = 0.12;
-                noteGain.gain.setValueAtTime(0.001, now);
-                noteGain.gain.linearRampToValueAtTime(volumeScale, now + 0.012);
-                noteGain.gain.exponentialRampToValueAtTime(0.0001, now + decayTime);
-
-                osc1.connect(filter);
-                osc2.connect(filter);
-                osc3.connect(filter);
-                filter.connect(noteGain);
-                noteGain.connect(masterGain);
-
-                osc1.start(now); osc2.start(now); osc3.start(now);
-                osc1.stop(now + decayTime); osc2.stop(now + decayTime); osc3.stop(now + decayTime);
-
-            } else {
-                const osc = audioCtx.createOscillator();
-                const noteGain = audioCtx.createGain();
-
-                osc.type = selectedWave;
-                osc.frequency.setValueAtTime(freq, now);
-
-                noteGain.gain.setValueAtTime(0.08, now);
-                noteGain.gain.exponentialRampToValueAtTime(0.0001, now + decayTime);
-
-                osc.connect(noteGain);
-                noteGain.connect(masterGain);
-
-                osc.start(now);
-                osc.stop(now + decayTime);
-            }
-
-            if (keyEl && visualizerActive) {
-                const keyRect = keyEl.getBoundingClientRect();
-                const containerRect = pianoContainer.getBoundingClientRect();
-                const centerX = (keyRect.left - containerRect.left) + (keyRect.width / 2);
-                
-                activePeaks.push({
-                    x: centerX,
-                    height: vCanvas.height * 0.95,
-                    decay: sustainActive ? 0.96 : 0.92,
-                    isBlack: keyEl.classList.contains('key-black')
-                });
-            }
-
-            if (keyEl && glowActive) {
-                const keyRect = keyEl.getBoundingClientRect();
-                const centerX = keyRect.left + keyRect.width / 2;
-                const topY = keyRect.top;
-                spawnGlowParticles(centerX, topY, keyEl.classList.contains('key-black'));
-            }
-        }
-
-        function playChord(freqArray, primaryKey = null, customDecay = null) {
-            if (!Array.isArray(freqArray)) {
-                freqArray = [freqArray];
-            }
-            freqArray.forEach(freq => {
-                const matchingKey = document.querySelector(`[data-freq="${freq.toFixed(2)}"]`);
-                playTone(freq, matchingKey || primaryKey, customDecay);
-                if (matchingKey) {
-                    matchingKey.classList.add('active');
-                    setTimeout(() => matchingKey.classList.remove('active'), 200);
-                }
-            });
-        }
-
-        function triggerNote(keyEl) {
-            if (!keyEl) return;
-            const freq = parseFloat(keyEl.getAttribute('data-freq'));
-            const note = keyEl.getAttribute('data-note');
-            playTone(freq, keyEl);
-            
-            keyEl.classList.add('active');
-            setTimeout(() => keyEl.classList.remove('active'), 180);
-            printTerm(`Played note: ${note}`);
-        }
-
-        const octLabel = document.getElementById('oct-label');
-        
-        document.getElementById('oct-down').addEventListener('click', () => {
-            if (octaveShift > -2) {
-                octaveShift--;
-                octLabel.textContent = `OCT: ${octaveShift > 0 ? '+' : ''}${octaveShift}`;
-                printTerm(`Octave shifted DOWN: ${octaveShift}`);
-            }
-        });
-
-        document.getElementById('oct-up').addEventListener('click', () => {
-            if (octaveShift < 2) {
-                octaveShift++;
-                octLabel.textContent = `OCT: ${octaveShift > 0 ? '+' : ''}${octaveShift}`;
-                printTerm(`Octave shifted UP: +${octaveShift}`);
-            }
-        });
-
-        const susBtn = document.getElementById('toggle-sustain');
-        const susLabel = document.getElementById('sus-label');
-
-        function toggleSustain() {
-            sustainActive = !sustainActive;
-            susBtn.classList.toggle('active', sustainActive);
-            susLabel.textContent = sustainActive ? 'ON' : 'OFF';
-            printTerm(`Sustain Pedal: ${sustainActive ? 'ENABLED' : 'DISABLED'}`);
-        }
-
-        susBtn.addEventListener('click', toggleSustain);
-
-        const pianoContainer = document.getElementById('piano-container');
-        let isPointerDown = false;
-        let lastPlayedKey = null;
-
-        function getKeyFromPoint(x, y) {
-            const elements = document.elementsFromPoint(x, y);
-            for (let el of elements) {
-                if (el.classList.contains('key-black') || el.classList.contains('key-white')) {
-                    return el;
-                }
-            }
-            return null;
-        }
-
-        function handlePointerStart(e) {
-            isPointerDown = true;
-            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-            const key = getKeyFromPoint(clientX, clientY);
-            if (key) {
-                lastPlayedKey = key;
-                triggerNote(key);
-            }
-        }
-
-        function handlePointerMove(e) {
-            if (!isPointerDown) return;
-            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-            const key = getKeyFromPoint(clientX, clientY);
-            if (key && key !== lastPlayedKey) {
-                lastPlayedKey = key;
-                triggerNote(key);
-            }
-        }
-
-        function handlePointerEnd() {
-            isPointerDown = false;
-            lastPlayedKey = null;
-        }
-
-        pianoContainer.addEventListener('mousedown', handlePointerStart);
-        window.addEventListener('mousemove', handlePointerMove);
-        window.addEventListener('mouseup', handlePointerEnd);
-
-        pianoContainer.addEventListener('touchstart', handlePointerStart, { passive: true });
-        window.addEventListener('touchmove', handlePointerMove, { passive: true });
-        window.addEventListener('touchend', handlePointerEnd);
-
-        const keyMap = {};
-        document.querySelectorAll('.key-white, .key-black').forEach(key => {
-            const kbChar = key.getAttribute('data-key');
-            if (kbChar) keyMap[kbChar] = key;
-        });
-
-        document.addEventListener('keydown', (e) => {
-            if (e.repeat) return;
-            const keyChar = e.key.toLowerCase();
-            
-            if (keyMap[keyChar]) {
-                triggerNote(keyMap[keyChar]);
-            } else if (keyChar === 'z') {
-                document.getElementById('oct-down').click();
-            } else if (keyChar === 'x') {
-                document.getElementById('oct-up').click();
-            } else if (e.code === 'Space') {
-                e.preventDefault();
-                toggleSustain();
-            }
-        });
-
-        const vCanvas = document.getElementById('visualizer-canvas');
-        const vCtx = vCanvas.getContext('2d');
-        let visualizerActive = false;
-        let vAnimId;
-
-        function resizeVisualizer() {
-            vCanvas.width = pianoContainer.offsetWidth;
-            vCanvas.height = vCanvas.offsetHeight;
-        }
-        window.addEventListener('resize', resizeVisualizer);
-
-        function drawVisualizer() {
-            if (!visualizerActive) return;
-            vAnimId = requestAnimationFrame(drawVisualizer);
-
-            vCtx.clearRect(0, 0, vCanvas.width, vCanvas.height);
-            if (activePeaks.length === 0) return;
-
-            const barWidth = 6;
-            const numBars = Math.floor(vCanvas.width / barWidth);
-
-            for (let i = 0; i < numBars; i++) {
-                const barX = i * barWidth + (barWidth / 2);
-                let barHeight = 0;
-                let primaryColor = 'cyan';
-
-                activePeaks.forEach(peak => {
-                    const distance = Math.abs(barX - peak.x);
-                    const spread = 90; 
-                    const contribution = peak.height * Math.exp(-Math.pow(distance, 2) / (2 * Math.pow(spread, 2)));
-                    
-                    if (contribution > barHeight) {
-                        barHeight = contribution;
-                        if (peak.isBlack) primaryColor = 'purple';
-                    }
-                });
-
-                if (barHeight > 2) {
-                    const alpha = Math.min(1, barHeight / vCanvas.height + 0.2);
-                    vCtx.fillStyle = primaryColor === 'purple' 
-                        ? `rgba(157, 78, 221, ${alpha})` 
-                        : `rgba(0, 245, 212, ${alpha})`;
-                    
-                    vCtx.fillRect(barX - barWidth / 2, vCanvas.height - barHeight, barWidth - 1, barHeight);
-                }
-            }
-
-            for (let i = activePeaks.length - 1; i >= 0; i--) {
-                activePeaks[i].height *= activePeaks[i].decay;
-                if (activePeaks[i].height < 1) {
-                    activePeaks.splice(i, 1);
-                }
-            }
-        }
-
-        document.getElementById('toggle-visualizer').addEventListener('click', (e) => {
-            setupAudioEngine();
-            visualizerActive = !visualizerActive;
-            const card = e.currentTarget;
-
-            if (visualizerActive) {
-                vCanvas.style.display = 'block';
-                resizeVisualizer();
-                card.classList.add('active-mode');
-                drawVisualizer();
-                printTerm("Key Spectrum Visualizer: ACTIVE");
-            } else {
-                vCanvas.style.display = 'none';
-                card.classList.remove('active-mode');
-                cancelAnimationFrame(vAnimId);
-                activePeaks = [];
-                printTerm("Key Spectrum Visualizer: DISABLED");
-            }
-        });
-
-        document.getElementById('cycle-waveform').addEventListener('click', () => {
-            currentWaveIdx = (currentWaveIdx + 1) % waveTypes.length;
-            const selectedWave = waveTypes[currentWaveIdx];
-            document.getElementById('wave-label').textContent = selectedWave.toUpperCase();
-            printTerm(`Sound Engine changed to: ${selectedWave.toUpperCase()}`);
-            const sampleKey = document.querySelector('[data-freq="440.00"]');
-            playTone(440, sampleKey); 
-        });
-
-        // --- Original Stranger Things Arpeggio Loop ---
-        let activeSongTimeout = null;
-        let arpStep = 0;
-
-        const strangerTheme = [
-			261.63, 329.63, 392.00, 493.88, 523.25, 493.88, 392.00, 329.63,
-			261.63, 329.63, 392.00, 493.88, 587.33, 493.88, 392.00, 329.63,
-			220.00, 293.66, 349.23, 440.00, 466.16, 440.00, 349.23, 293.66
-		];
-
-        const songPresets = {
-            stranger: {
-                title: "Stranger Things Theme",
-                sequence: strangerTheme.map(freq => ({ freq: freq, d: 280 }))
-            }
-        };
-
-        const songSelect = document.getElementById('song-select');
-        const songLabel = document.getElementById('song-label');
-        const songCard = document.getElementById('song-card');
-
-        function stopSong() {
-            if (activeSongTimeout) {
-                clearTimeout(activeSongTimeout);
-                activeSongTimeout = null;
-            }
-            songLabel.textContent = "Select Track";
-            songCard.classList.remove('active-mode');
-            songSelect.value = "";
-            printTerm("Song playback stopped.");
-        }
-
-        function playNextSongStep(preset) {
-            if (!preset || !preset.sequence || preset.sequence.length === 0) return;
-
-            const stepObj = preset.sequence[arpStep];
-            const freq = stepObj.freq;
-            const delay = stepObj.d;
-
-            if (freq > 0) {
-                const matchingKey = document.querySelector(`[data-freq="${freq.toFixed(2)}"]`);
-                playTone(freq, matchingKey, (delay / 1000) * 1.5);
-                if (matchingKey) {
-                    matchingKey.classList.add('active');
-                    setTimeout(() => matchingKey.classList.remove('active'), 150);
-                }
-            }
-
-            arpStep = (arpStep + 1) % preset.sequence.length;
-
-            activeSongTimeout = setTimeout(() => {
-                playNextSongStep(preset);
-            }, delay);
-        }
-
-        songSelect.addEventListener('change', (e) => {
-            const trackKey = e.target.value;
-            stopSong();
-
-            if (trackKey === 'stop' || !trackKey) return;
-
-            const preset = songPresets[trackKey];
-            if (!preset) return;
-
-            songLabel.textContent = preset.title;
-            songCard.classList.add('active-mode');
-            printTerm(`Playing Track: ${preset.title}`);
-            arpStep = 0;
-
-            playNextSongStep(preset);
-        });
-
-        const gCanvas = document.getElementById('glow-canvas');
-        const gCtx = gCanvas.getContext('2d');
-        let glowActive = true;
-        let glowParticles = [];
-
-        function resizeGlowCanvas() {
-            gCanvas.width = window.innerWidth;
-            gCanvas.height = window.innerHeight;
-        }
-        window.addEventListener('resize', resizeGlowCanvas);
-        resizeGlowCanvas();
-
-        function spawnGlowParticles(x, y, isBlack) {
-            for (let i = 0; i < 6; i++) {
-                glowParticles.push({
-                    x: x + (Math.random() - 0.5) * 20,
-                    y: y,
-                    size: Math.random() * 4 + 2,
-                    speedX: (Math.random() - 0.5) * 1.5,
-                    speedY: -Math.random() * 3 - 1,
-                    alpha: 1.0,
-                    color: isBlack ? '#9d4edd' : '#00f5d4'
-                });
-            }
-        }
-
-        function animateGlowParticles() {
-            gCtx.clearRect(0, 0, gCanvas.width, gCanvas.height);
-
-            for (let i = glowParticles.length - 1; i >= 0; i--) {
-                const p = glowParticles[i];
-                p.x += p.speedX;
-                p.y += p.speedY;
-                p.alpha -= 0.025;
-
-                if (p.alpha <= 0) {
-                    glowParticles.splice(i, 1);
-                } else {
-                    gCtx.save();
-                    gCtx.globalAlpha = p.alpha;
-                    gCtx.fillStyle = p.color;
-                    gCtx.shadowColor = p.color;
-                    gCtx.shadowBlur = 10;
-                    gCtx.beginPath();
-                    gCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-                    gCtx.fill();
-                    gCtx.restore();
-                }
-            }
-            requestAnimationFrame(animateGlowParticles);
-        }
-        animateGlowParticles();
-
-        document.getElementById('toggle-glow').addEventListener('click', (e) => {
-            glowActive = !glowActive;
-            e.currentTarget.classList.toggle('active-mode', glowActive);
-            document.getElementById('glow-status').textContent = `Particles: ${glowActive ? 'ON' : 'OFF'}`;
-            printTerm(`Active Key Glow Particles: ${glowActive ? 'ENABLED' : 'DISABLED'}`);
-        });
-
-        document.getElementById('toggle-crt').addEventListener('click', (e) => {
-            document.body.classList.toggle('crt-mode');
-            const isCrt = document.body.classList.contains('crt-mode');
-            e.currentTarget.classList.toggle('active-mode', isCrt);
-            printTerm(`CRT Scanline Filter: ${isCrt ? 'ENABLED' : 'DISABLED'}`);
-        });
-
-        const fortunes = [
-            "Signal strength optimal. Proceed with curiosity.",
-            "You were not brought here by accident.",
-            "404: Normalcy not found on this domain.",
-            "All subdomains are nominal and operational.",
-            "You have discovered the quiet corner of the internet."
+        const riddles = [
+            { question: 'I can show you roads without traveling, rivers without water, and borders without walls. What am I?', answers: ['map'], reveal: 'a map' },
+            { question: 'The more of me you remove, the larger I become. What am I?', answers: ['hole'], reveal: 'a hole' },
+            { question: 'I have a face and hands, but I cannot smile or wave. What am I?', answers: ['clock', 'watch'], reveal: 'a clock or a watch' }
         ];
-
-        document.getElementById('get-fortune').addEventListener('click', () => {
-            const randomMsg = fortunes[Math.floor(Math.random() * fortunes.length)];
-            printTerm(randomMsg);
+        let riddleIndex = 0;
+        const riddleQuestion = document.getElementById('riddle-question');
+        const riddleAnswer = document.getElementById('riddle-answer');
+        const riddleFeedback = document.getElementById('riddle-feedback');
+        document.getElementById('riddle-form').addEventListener('submit', event => {
+            event.preventDefault();
+            const answer = riddleAnswer.value.trim().toLowerCase().replace(/^(a|an|the)\s+/, '').replace(/[.!?]+$/, '').trim();
+            riddleFeedback.textContent = riddles[riddleIndex].answers.includes(answer)
+                ? 'You got it! Ready for another?'
+                : 'Not quite. Give it another try, or reveal the answer.';
+        });
+        document.getElementById('reveal-answer').addEventListener('click', () => {
+            riddleFeedback.textContent = `The answer is ${riddles[riddleIndex].reveal}.`;
+        });
+        document.getElementById('next-riddle').addEventListener('click', () => {
+            riddleIndex = (riddleIndex + 1) % riddles.length;
+            riddleQuestion.textContent = riddles[riddleIndex].question;
+            riddleAnswer.value = '';
+            riddleFeedback.textContent = '';
         });
 
-        let pulseCount = 0;
-        document.getElementById('center-node').addEventListener('click', () => {
-            pulseCount++;
-            const chord = [293.66, 369.99, 440.00, 587.33];
-            playChord(chord, null, 2.5);
-            printTerm(`Harmonic power pulse #${pulseCount} emitted from core node.`);
-        });
-
-        const pCanvas = document.getElementById('particle-canvas');
-        const mCanvas = document.getElementById('matrix-canvas');
-        const mCtx = mCanvas.getContext('2d');
-        let matrixActive = false;
-        let matrixInterval;
-
-        function resizeMatrix() {
-            mCanvas.width = window.innerWidth;
-            mCanvas.height = window.innerHeight;
+        const timerDisplay = document.getElementById('timer-display');
+        const timerStart = document.getElementById('timer-start');
+        const timerFeedback = document.getElementById('timer-feedback');
+        const timerModes = document.querySelectorAll('[data-minutes]');
+        let duration = 25 * 60;
+        let remaining = duration;
+        let deadline = 0;
+        let timerInterval = null;
+        function renderTimer() {
+            const minutes = Math.floor(remaining / 60);
+            const seconds = remaining % 60;
+            timerDisplay.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
         }
-        window.addEventListener('resize', resizeMatrix);
-        resizeMatrix();
-
-        const chars = "0110100101010101010SEETHINGWORD01010101";
-        const fontSize = 14;
-        let columns = Math.floor(mCanvas.width / fontSize);
-        let drops = Array(columns).fill(1);
-
-        function drawMatrix() {
-            mCtx.fillStyle = 'rgba(9, 10, 15, 0.08)';
-            mCtx.fillRect(0, 0, mCanvas.width, mCanvas.height);
-            mCtx.fillStyle = '#00f5d4';
-            mCtx.font = fontSize + 'px monospace';
-
-            for (let i = 0; i < drops.length; i++) {
-                const text = chars.charAt(Math.floor(Math.random() * chars.length));
-                mCtx.fillText(text, i * fontSize, drops[i] * fontSize);
-                if (drops[i] * fontSize > mCanvas.height && Math.random() > 0.975) {
-                    drops[i] = 0;
+        function stopTimer() {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            timerStart.textContent = 'Start timer';
+        }
+        function updateTimer() {
+            remaining = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+            renderTimer();
+            if (remaining === 0) {
+                stopTimer();
+                timerFeedback.textContent = 'Time is up. Nice work taking a moment for yourself.';
+            }
+        }
+        timerModes.forEach(button => button.addEventListener('click', () => {
+            stopTimer();
+            duration = Number(button.dataset.minutes) * 60;
+            remaining = duration;
+            timerModes.forEach(mode => mode.setAttribute('aria-pressed', String(mode === button)));
+            timerFeedback.textContent = 'Ready when you are. Keep this page open.';
+            renderTimer();
+        }));
+        timerStart.addEventListener('click', () => {
+            if (timerInterval !== null) {
+                updateTimer();
+                if (remaining > 0) {
+                    stopTimer();
+                    timerFeedback.textContent = 'Timer paused.';
                 }
-                drops[i]++;
+                return;
             }
-        }
-
-        document.getElementById('toggle-matrix').addEventListener('click', (e) => {
-            matrixActive = !matrixActive;
-            const card = e.currentTarget;
-            if (matrixActive) {
-                mCanvas.style.display = 'block';
-                pCanvas.style.display = 'none';
-                card.classList.add('active-mode');
-                columns = Math.floor(mCanvas.width / fontSize);
-                drops = Array(columns).fill(1);
-                matrixInterval = setInterval(drawMatrix, 33);
-                printTerm("Matrix rain visual filter: ACTIVE");
-            } else {
-                mCanvas.style.display = 'none';
-                pCanvas.style.display = 'block';
-                card.classList.remove('active-mode');
-                clearInterval(matrixInterval);
-                printTerm("Matrix rain visual filter: DISABLED");
-            }
+            if (remaining === 0) remaining = duration;
+            deadline = Date.now() + remaining * 1000;
+            timerInterval = setInterval(updateTimer, 250);
+            timerStart.textContent = 'Pause timer';
+            timerFeedback.textContent = 'Timer running. Keep this page open.';
+            renderTimer();
+        });
+        document.getElementById('timer-reset').addEventListener('click', () => {
+            stopTimer();
+            remaining = duration;
+            timerFeedback.textContent = 'Timer reset.';
+            renderTimer();
         });
 
-        const pCtx = pCanvas.getContext('2d');
-        let particles = [];
-
-        function resizeParticles() {
-            pCanvas.width = window.innerWidth;
-            pCanvas.height = window.innerHeight;
+        const note = document.getElementById('quick-note');
+        const noteFeedback = document.getElementById('note-feedback');
+        const noteKey = 'seethingword.quick-note.v1';
+        try {
+            note.value = localStorage.getItem(noteKey) || '';
+        } catch (error) {
+            noteFeedback.textContent = 'Saved notes are unavailable in this browser.';
         }
-        window.addEventListener('resize', resizeParticles);
-        resizeParticles();
-
-        class Particle {
-            constructor() { this.reset(); }
-            reset() {
-                this.x = Math.random() * pCanvas.width;
-                this.y = Math.random() * pCanvas.height;
-                this.size = Math.random() * 1.8 + 0.5;
-                this.speedX = (Math.random() - 0.5) * 0.3;
-                this.speedY = (Math.random() - 0.5) * 0.3;
-                this.alpha = Math.random() * 0.5 + 0.2;
+        document.getElementById('save-note').addEventListener('click', () => {
+            try {
+                localStorage.setItem(noteKey, note.value);
+                noteFeedback.textContent = 'Saved in this browser on this device.';
+            } catch (error) {
+                noteFeedback.textContent = 'Could not save your note. Browser storage may be unavailable or full.';
             }
-            update() {
-                this.x += this.speedX;
-                this.y += this.speedY;
-                if (this.x < 0 || this.x > pCanvas.width || this.y < 0 || this.y > pCanvas.height) this.reset();
+        });
+        document.getElementById('clear-note').addEventListener('click', () => {
+            try {
+                localStorage.removeItem(noteKey);
+                note.value = '';
+                noteFeedback.textContent = 'Note cleared.';
+            } catch (error) {
+                noteFeedback.textContent = 'Could not clear the saved note. Browser storage may be unavailable.';
             }
-            draw() {
-                pCtx.fillStyle = `rgba(0, 245, 212, ${this.alpha})`;
-                pCtx.beginPath();
-                pCtx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                pCtx.fill();
-            }
-        }
-
-        for (let i = 0; i < 50; i++) particles.push(new Particle());
-
-        function animateParticles() {
-            pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
-            particles.forEach(p => { p.update(); p.draw(); });
-            requestAnimationFrame(animateParticles);
-        }
-        animateParticles();
+        });
     </script>
 </body>
 </html>
